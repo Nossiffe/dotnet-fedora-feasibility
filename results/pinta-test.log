@@ -1,0 +1,91 @@
+=== Building the test image (Fedora 45 + .NET 10 SDK)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 197B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.fedoraproject.org/fedora:45
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.fedoraproject.org/fedora:45@sha256:d4a54bde257be1157916009e442b6c5152510a6edceabb921852b997e9af5d16
+#4 resolve registry.fedoraproject.org/fedora:45@sha256:d4a54bde257be1157916009e442b6c5152510a6edceabb921852b997e9af5d16 0.0s done
+#4 DONE 0.0s
+
+#5 [2/2] RUN dnf -y install dotnet-sdk-10.0 git findutils && dnf clean all
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 exporting manifest sha256:a19aa96e98f6304732ce651a980b12a5b309e814398a0c921c4608434de821dd done
+#6 exporting config sha256:38a847f7af64a4eab1d8c30cf71f5c30814d9d21f2c52562c1ab1c44879c13bc done
+#6 exporting attestation manifest sha256:c89b7bb215f6c98d5863ac4432abbeb9eb6578bac4a47f41d81cd4096e628abd done
+#6 exporting manifest list sha256:fb7841cfed6a46b10d6e9b087380e5fd183391a79f29d66011bb9da130bd83c1 done
+#6 naming to docker.io/library/pinta-feasibility:fedora45 done
+#6 unpacking to docker.io/library/pinta-feasibility:fedora45 done
+#6 DONE 0.0s
+=== Phase 1: clone and lock dependencies (network allowed)
+  Determining projects to restore...
+  Restored /work/pinta/Pinta.Resources/Pinta.Resources.csproj (in 2.15 sec).
+  Restored /work/pinta/Pinta.Gui.Addins/Pinta.Gui.Addins.csproj (in 2.15 sec).
+  Restored /work/pinta/Pinta.Core/Pinta.Core.csproj (in 2.15 sec).
+  Restored /work/pinta/Pinta.Tools/Pinta.Tools.csproj (in 2.15 sec).
+  Restored /work/pinta/Pinta.Gui.Widgets/Pinta.Gui.Widgets.csproj (in 2.15 sec).
+  Restored /work/pinta/Pinta.Docking/Pinta.Docking.csproj (in 2.15 sec).
+  Restored /work/pinta/Pinta.Effects/Pinta.Effects.csproj (in 2.15 sec).
+  Restored /work/pinta/Pinta/Pinta.csproj (in 2.15 sec).
+packages in local feed: 23
+=== Phase 2: restore and build WITHOUT network
+network check: api.nuget.org is unreachable, as expected
+  Determining projects to restore...
+  Restored /work/pinta/Pinta.Resources/Pinta.Resources.csproj (in 404 ms).
+  Restored /work/pinta/Pinta.Gui.Widgets/Pinta.Gui.Widgets.csproj (in 404 ms).
+  Restored /work/pinta/Pinta.Gui.Addins/Pinta.Gui.Addins.csproj (in 404 ms).
+  Restored /work/pinta/Pinta.Tools/Pinta.Tools.csproj (in 404 ms).
+  Restored /work/pinta/Pinta.Docking/Pinta.Docking.csproj (in 404 ms).
+  Restored /work/pinta/Pinta.Effects/Pinta.Effects.csproj (in 404 ms).
+  Restored /work/pinta/Pinta.Core/Pinta.Core.csproj (in 404 ms).
+  Restored /work/pinta/Pinta/Pinta.csproj (in 404 ms).
+  Pinta.Resources -> /work/out/Pinta.Resources.dll
+  Pinta.Core -> /work/out/Pinta.Core.dll
+  Pinta.Docking -> /work/out/Pinta.Docking.dll
+  Pinta.Gui.Addins -> /work/out/Pinta.Gui.Addins.dll
+  Pinta.Tools -> /work/out/Pinta.Tools.dll
+  Pinta.Gui.Widgets -> /work/out/Pinta.Gui.Widgets.dll
+  Pinta.Effects -> /work/out/Pinta.Effects.dll
+  Pinta -> /work/out/Pinta.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.78
+native libraries in output: 0
+assemblies in output: 46
+PHASE 2 OK: Pinta builds offline from the local feed
+=== Phase 3: rebuild SharpZipLib 1.3.3 from its source commit and compare
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  AssemblyShape -> /work/shape/AssemblyShape.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.48
+  Determining projects to restore...
+  Restored /work/sharpziplib/src/ICSharpCode.SharpZipLib/ICSharpCode.SharpZipLib.csproj (in 1.23 sec).
+  ICSharpCode.SharpZipLib -> /work/sharpziplib/src/ICSharpCode.SharpZipLib/bin/Release/netstandard2.1/ICSharpCode.SharpZipLib.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.57
+upstream: types=156 methods=1402 il_bytes=93973 public_members=946 public_surface=904492F4FDDCC666
+rebuilt : types=156 methods=1402 il_bytes=93963 public_members=946 public_surface=904492F4FDDCC666
+PHASE 3 done: same public_surface value means the same public API

@@ -1,0 +1,12 @@
+# Comparison of GLib-2.0.dll (GirCore 0.9.0-preview.2, net10.0): published on nuget.org vs rebuilt
+# offline on Fedora 45 from the GIR files (see gircore-test.log, phase 2).
+# Command, run in the working folder of test-gircore-fedora.sh:
+
+docker run --rm -v ~/essais-pinta/gircore-feasibility:/work gircore-feasibility:fedora45 bash -euc '
+dotnet build /work/AssemblyShape/AssemblyShape.csproj -c Release -o /work/shape -p:UseAppHost=false > /dev/null
+echo "published: $(dotnet /work/shape/AssemblyShape.dll /work/published/gircore.glib-2.0/0.9.0-preview.2/lib/net10.0/GLib-2.0.dll)"
+echo "rebuilt  : $(dotnet /work/shape/AssemblyShape.dll /work/gircore/src/Libs/GLib-2.0/bin/Release/net10.0/GLib-2.0.dll)"'
+
+# Output:
+published: types=1224 methods=8601 il_bytes=180491 public_members=7136 public_surface=139C1659BAD6BAE6
+rebuilt  : types=1224 methods=8601 il_bytes=180491 public_members=7136 public_surface=139C1659BAD6BAE6

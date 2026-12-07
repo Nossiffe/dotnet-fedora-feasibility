@@ -1,0 +1,1211 @@
+=== Building the test image (Fedora 45 + .NET 10 and .NET 11 SDKs)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 213B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.fedoraproject.org/fedora:45
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.fedoraproject.org/fedora:45@sha256:d4a54bde257be1157916009e442b6c5152510a6edceabb921852b997e9af5d16
+#4 resolve registry.fedoraproject.org/fedora:45@sha256:d4a54bde257be1157916009e442b6c5152510a6edceabb921852b997e9af5d16 0.0s done
+#4 CACHED
+
+#5 [2/2] RUN dnf -y install dotnet-sdk-10.0 dotnet-sdk-11.0 git findutils && dnf clean all
+#5 0.235 Updating and loading repositories:
+#5 1.120  Fedora 45 openh264 (From Cisco) - x86_ 100% |   6.4 KiB/s |   5.3 KiB |  00m01s
+#5 1.917  Fedora 45 - x86_64 - Updates           100% |   4.1 MiB/s |   6.6 MiB |  00m02s
+#5 4.600  Fedora 45 - x86_64                     100% |  10.0 MiB/s |  43.1 MiB |  00m04s
+#5 6.514 Repositories loaded.
+#5 7.585 Package "findutils-1:4.11.0-2.fc45.x86_64" is already installed.
+#5 7.585
+#5 7.585 Package                         Arch   Version                   Repository      Size
+#5 7.585 Installing:
+#5 7.585  dotnet-sdk-10.0                x86_64 0:10.0.115-1.fc45         updates    239.3 MiB
+#5 7.585  dotnet-sdk-11.0                x86_64 0:11.0.100-1.fc45         updates    262.6 MiB
+#5 7.585  git                            x86_64 0:2.56.1-1.fc45           updates     57.7 KiB
+#5 7.585 Installing dependencies:
+#5 7.585  aspnetcore-runtime-10.0        x86_64 0:10.0.15-1.fc45          updates     23.0 MiB
+#5 7.585  aspnetcore-runtime-11.0        x86_64 0:11.0.0-1.fc45           updates     23.2 MiB
+#5 7.585  aspnetcore-targeting-pack-10.0 x86_64 0:10.0.15-1.fc45          updates     45.2 MiB
+#5 7.585  aspnetcore-targeting-pack-11.0 x86_64 0:11.0.0-1.fc45           updates     46.4 MiB
+#5 7.585  dotnet-apphost-pack-10.0       x86_64 0:10.0.15-1.fc45          updates     11.6 MiB
+#5 7.585  dotnet-apphost-pack-11.0       x86_64 0:11.0.0-1.fc45           updates      9.4 MiB
+#5 7.585  dotnet-host                    x86_64 0:11.0.0-1.fc45           updates    258.0 KiB
+#5 7.585  dotnet-hostfxr-10.0            x86_64 0:10.0.15-1.fc45          updates    307.9 KiB
+#5 7.585  dotnet-hostfxr-11.0            x86_64 0:11.0.0-1.fc45           updates    327.3 KiB
+#5 7.585  dotnet-runtime-10.0            x86_64 0:10.0.15-1.fc45          updates     71.5 MiB
+#5 7.585  dotnet-runtime-11.0            x86_64 0:11.0.0-1.fc45           updates     73.2 MiB
+#5 7.585  dotnet-targeting-pack-10.0     x86_64 0:10.0.15-1.fc45          updates     38.8 MiB
+#5 7.585  dotnet-targeting-pack-11.0     x86_64 0:11.0.0-1.fc45           updates     41.5 MiB
+#5 7.585  dotnet-templates-10.0          x86_64 0:10.0.115-1.fc45         updates     10.0 MiB
+#5 7.585  dotnet-templates-11.0          x86_64 0:11.0.100-1.fc45         updates     10.1 MiB
+#5 7.585  expat                          x86_64 0:2.9.0-1.fc45            updates    349.6 KiB
+#5 7.585  git-core                       x86_64 0:2.56.1-1.fc45           updates     27.7 MiB
+#5 7.585  git-core-doc                   noarch 0:2.56.1-1.fc45           updates     19.1 MiB
+#5 7.585  groff-base                     x86_64 0:1.24.1-2.fc45           fedora       4.2 MiB
+#5 7.585  less                           x86_64 0:710-2.fc45              updates    488.7 KiB
+#5 7.585  libedit                        x86_64 0:3.1-60.20260512cvs.fc45 fedora     248.3 KiB
+#5 7.585  libgit2_1.9                    x86_64 0:1.9.7-3.fc45            fedora       1.4 MiB
+#5 7.585  libicu                         x86_64 0:78.3-9.fc45             updates     37.8 MiB
+#5 7.585  libssh2                        x86_64 0:1.11.1-10.fc45          fedora     334.6 KiB
+#5 7.585  llhttp                         x86_64 0:9.4.4-1.fc45            updates     97.2 KiB
+#5 7.585  mpdecimal                      x86_64 0:4.0.1-4.fc45            fedora     221.2 KiB
+#5 7.585  ncurses                        x86_64 0:6.6-3.fc45              fedora     611.5 KiB
+#5 7.585  oniguruma                      x86_64 0:6.9.10-5.fc45           fedora     771.0 KiB
+#5 7.585  openssh                        x86_64 0:10.6p1-1.fc45           updates      1.6 MiB
+#5 7.585  openssh-clients                x86_64 0:10.6p1-1.fc45           updates      2.6 MiB
+#5 7.585  openssl3-libs                  x86_64 1:3.5.9-1.fc45            updates      9.2 MiB
+#5 7.585  perl-AutoLoader                noarch 0:5.74-527.fc45           fedora      20.6 KiB
+#5 7.585  perl-B                         x86_64 0:1.92-527.fc45           fedora     513.5 KiB
+#5 7.585  perl-Carp                      noarch 0:1.54-527.fc45           fedora      46.6 KiB
+#5 7.585  perl-Class-Struct              noarch 0:0.68-527.fc45           fedora      25.4 KiB
+#5 7.585  perl-Data-Dumper               x86_64 0:2.192-528.fc45          fedora     115.5 KiB
+#5 7.585  perl-Digest                    noarch 0:1.20-527.fc45           fedora      35.2 KiB
+#5 7.585  perl-Digest-MD5                x86_64 0:2.59-527.fc45           fedora      59.5 KiB
+#5 7.585  perl-DynaLoader                x86_64 0:1.57-527.fc45           fedora      32.1 KiB
+#5 7.585  perl-Encode                    x86_64 4:3.24-527.fc45           fedora       4.7 MiB
+#5 7.585  perl-Errno                     x86_64 0:1.39-527.fc45           fedora       8.4 KiB
+#5 7.585  perl-Error                     noarch 1:0.17030-4.fc45          fedora      76.8 KiB
+#5 7.585  perl-Exporter                  noarch 0:5.79-527.fc45           fedora      54.2 KiB
+#5 7.585  perl-Fcntl                     x86_64 0:1.20-527.fc45           fedora      44.7 KiB
+#5 7.585  perl-File-Basename             noarch 0:2.86-527.fc45           fedora      14.0 KiB
+#5 7.585  perl-File-Path                 noarch 0:2.18-527.fc45           fedora      63.4 KiB
+#5 7.585  perl-File-Temp                 noarch 1:0.231.200-527.fc45      fedora     163.7 KiB
+#5 7.585  perl-File-stat                 noarch 0:1.15-527.fc45           fedora      13.7 KiB
+#5 7.585  perl-FileHandle                noarch 0:2.05-527.fc45           fedora       9.4 KiB
+#5 7.585  perl-Getopt-Long               noarch 1:2.58-527.fc45           fedora     144.5 KiB
+#5 7.585  perl-Getopt-Std                noarch 0:1.15-527.fc45           fedora      12.5 KiB
+#5 7.585  perl-Git                       noarch 0:2.56.1-1.fc45           updates     64.4 KiB
+#5 7.585  perl-HTTP-Tiny                 noarch 0:0.096-528.fc45          fedora     162.4 KiB
+#5 7.585  perl-IO                        x86_64 0:1.56-527.fc45           fedora     147.3 KiB
+#5 7.585  perl-IO-Socket-IP              noarch 0:0.44-527.fc45           fedora     100.5 KiB
+#5 7.585  perl-IO-Socket-SSL             noarch 0:2.099-2.fc45            fedora     726.9 KiB
+#5 7.585  perl-IPC-Open3                 noarch 0:1.24-527.fc45           fedora      27.7 KiB
+#5 7.585  perl-MIME-Base32               noarch 0:1.303-26.fc45           fedora      30.7 KiB
+#5 7.585  perl-MIME-Base64               x86_64 0:3.16-527.fc45           fedora      41.9 KiB
+#5 7.585  perl-Net-SSLeay                x86_64 0:1.96-5.fc45             fedora       1.3 MiB
+#5 7.585  perl-POSIX                     x86_64 0:2.26-527.fc45           fedora     229.3 KiB
+#5 7.585  perl-PathTools                 x86_64 0:3.95-527.fc45           fedora     180.0 KiB
+#5 7.585  perl-Pod-Escapes               noarch 1:1.07-527.fc45           fedora      24.9 KiB
+#5 7.585  perl-Pod-Perldoc               noarch 0:3.28.01-527.fc45        fedora     163.8 KiB
+#5 7.585  perl-Pod-Simple                noarch 1:3.48-527.fc45           fedora     565.2 KiB
+#5 7.585  perl-Pod-Usage                 noarch 4:2.05-527.fc45           fedora      86.3 KiB
+#5 7.585  perl-Scalar-List-Utils         x86_64 5:1.70-527.fc45           fedora     144.8 KiB
+#5 7.585  perl-SelectSaver               noarch 0:1.03-527.fc45           fedora       2.1 KiB
+#5 7.585  perl-Socket                    x86_64 4:2.043-1.fc45            fedora     121.7 KiB
+#5 7.585  perl-Storable                  x86_64 1:3.41-527.fc45           fedora     234.9 KiB
+#5 7.585  perl-Symbol                    noarch 0:1.09-527.fc45           fedora       6.8 KiB
+#5 7.585  perl-Term-ANSIColor            noarch 0:5.01-527.fc45           fedora      97.5 KiB
+#5 7.585  perl-Term-Cap                  noarch 0:1.18-527.fc45           fedora      29.3 KiB
+#5 7.585  perl-TermReadKey               x86_64 0:2.38-29.fc45            fedora      63.8 KiB
+#5 7.585  perl-Text-ParseWords           noarch 0:3.31-527.fc45           fedora      13.6 KiB
+#5 7.585  perl-Text-Tabs+Wrap            noarch 0:2024.001-527.fc45       fedora      22.6 KiB
+#5 7.585  perl-Time-HiRes                x86_64 4:1.9780-527.fc45         fedora     115.6 KiB
+#5 7.585  perl-Time-Local                noarch 2:1.350-527.fc45          fedora      69.0 KiB
+#5 7.585  perl-URI                       noarch 0:5.40-1.fc45             updates    278.2 KiB
+#5 7.585  perl-Unicode-Normalize         x86_64 0:1.32-527.fc45           fedora     486.1 KiB
+#5 7.585  perl-base                      noarch 0:2.27-527.fc45           fedora      12.6 KiB
+#5 7.585  perl-constant                  noarch 0:1.33-528.fc45           fedora      26.3 KiB
+#5 7.585  perl-if                        noarch 0:0.61.000-527.fc45       fedora       5.8 KiB
+#5 7.585  perl-interpreter               x86_64 4:5.44.0-527.fc45         fedora     119.8 KiB
+#5 7.585  perl-lib                       x86_64 0:0.65-527.fc45           fedora       8.5 KiB
+#5 7.585  perl-libnet                    noarch 0:3.17-1.fc45             updates    292.8 KiB
+#5 7.585  perl-libs                      x86_64 4:5.44.0-527.fc45         fedora      12.0 MiB
+#5 7.585  perl-locale                    noarch 0:1.13-527.fc45           fedora       6.1 KiB
+#5 7.585  perl-mro                       x86_64 0:1.30-527.fc45           fedora      41.4 KiB
+#5 7.585  perl-overload                  noarch 0:1.40-527.fc45           fedora      71.6 KiB
+#5 7.585  perl-overloading               noarch 0:0.03-527.fc45           fedora       4.8 KiB
+#5 7.586  perl-parent                    noarch 1:0.244-527.fc45          fedora      10.3 KiB
+#5 7.586  perl-podlators                 noarch 1:6.1.1-1.fc45            fedora     327.2 KiB
+#5 7.586  perl-vars                      noarch 0:1.05-527.fc45           fedora       3.9 KiB
+#5 7.586  python-pip-wheel               noarch 0:26.1.2-5.fc45           fedora       1.2 MiB
+#5 7.586  python3                        x86_64 0:3.15.2-1.fc45           updates     28.7 KiB
+#5 7.586  python3-libs                   x86_64 0:3.15.2-1.fc45           updates     48.3 MiB
+#5 7.586 Installing weak dependencies:
+#5 7.586  7zip                           x86_64 0:26.06-1.fc45            updates      3.3 MiB
+#5 7.586  bat                            x86_64 0:0.26.1-4.fc45           fedora       5.3 MiB
+#5 7.586  icu-tzdata                     noarch 0:2026f-1.fc45            updates      1.2 MiB
+#5 7.586  less-color                     x86_64 0:710-2.fc45              updates      2.4 KiB
+#5 7.586  perl-NDBM_File                 x86_64 0:1.18-527.fc45           fedora      28.3 KiB
+#5 7.586  python-unversioned-command     noarch 0:3.15.2-1.fc45           updates     23.0   B
+#5 7.586  python3-html2text              noarch 0:2025.4.15-8.fc45        fedora     290.6 KiB
+#5 7.586  unzip                          x86_64 0:6.0-71.fc45             fedora     441.8 KiB
+#5 7.586
+#5 7.586 Transaction Summary:
+#5 7.586  Installing:       108 packages
+#5 7.586
+#5 7.586 Total size of inbound packages is 304 MiB. Need to download 304 MiB.
+#5 7.586 After this operation, 1 GiB extra will be used (install 1 GiB, remove 0 B).
+#5 8.542 [  1/108] aspnetcore-targeting-pack-11. 100% |   4.4 MiB/s |   3.5 MiB |  00m01s
+#5 8.816 [  2/108] aspnetcore-runtime-11.0-0:11. 100% |   7.7 MiB/s |   8.2 MiB |  00m01s
+#5 10.58 [  3/108] dotnet-apphost-pack-11.0-0:11 100% |   1.7 MiB/s |   3.5 MiB |  00m02s
+#5 12.89 [  4/108] dotnet-targeting-pack-11.0-0: 100% |   1.5 MiB/s |   3.4 MiB |  00m02s
+#5 14.71 [  5/108] dotnet-templates-11.0-0:11.0. 100% |   1.6 MiB/s |   2.8 MiB |  00m02s
+#5 15.30 [  6/108] dotnet-runtime-11.0-0:11.0.0- 100% |   4.0 MiB/s |  25.8 MiB |  00m06s
+#5 16.14 [  7/108] dotnet-hostfxr-11.0-0:11.0.0- 100% | 106.1 KiB/s | 151.5 KiB |  00m01s
+#5 16.52 [  8/108] dotnet-host-0:11.0.0-1.fc45.x 100% | 177.9 KiB/s | 216.5 KiB |  00m01s
+#5 20.01 [  9/108] aspnetcore-runtime-10.0-0:10. 100% |   2.3 MiB/s |   8.1 MiB |  00m03s
+#5 20.69 [ 10/108] dotnet-sdk-11.0-0:11.0.100-1. 100% |   6.6 MiB/s |  85.0 MiB |  00m13s
+#5 21.79 [ 11/108] aspnetcore-targeting-pack-10. 100% |   1.9 MiB/s |   3.5 MiB |  00m02s
+#5 22.43 [ 12/108] dotnet-apphost-pack-10.0-0:10 100% |   2.3 MiB/s |   4.0 MiB |  00m02s
+#5 24.47 [ 13/108] dotnet-targeting-pack-10.0-0: 100% |   1.5 MiB/s |   3.1 MiB |  00m02s
+#5 26.27 [ 14/108] dotnet-templates-10.0-0:10.0. 100% |   1.6 MiB/s |   2.8 MiB |  00m02s
+#5 24.79 [ 15/108] dotnet-runtime-10.0-0:10.0.15 100% |   8.3 MiB/s |  24.9 MiB |  00m03s
+#5 25.09 [ 16/108] dotnet-hostfxr-10.0-0:10.0.15 100% | -121.2 KiB/ | 142.9 KiB |  00m01s
+#5 25.43 [ 17/108] dotnet-sdk-10.0-0:10.0.115-1. 100% |   7.9 MiB/s |  73.8 MiB |  00m09s
+#5 25.43 [ 18/108] git-0:2.56.1-1.fc45.x86_64    100% |  65.0 KiB/s |  41.2 KiB |  00m01s
+#5 25.82 [ 19/108] git-core-0:2.56.1-1.fc45.x86_ 100% |   8.0 MiB/s |   5.8 MiB |  00m01s
+#5 25.84 [ 20/108] perl-Git-0:2.56.1-1.fc45.noar 100% |  92.8 KiB/s |  37.7 KiB |  00m00s
+#5 25.87 [ 21/108] perl-File-Basename-0:2.86-527 100% | 701.8 KiB/s |  16.8 KiB |  00m00s
+#5 25.89 [ 22/108] perl-IPC-Open3-0:1.24-527.fc4 100% |   1.4 MiB/s |  23.7 KiB |  00m00s
+#5 25.90 [ 23/108] perl-Getopt-Long-1:2.58-527.f 100% |   1.7 MiB/s |  63.2 KiB |  00m00s
+#5 25.92 [ 24/108] perl-PathTools-0:3.95-527.fc4 100% |   3.4 MiB/s |  88.0 KiB |  00m00s
+#5 25.92 [ 25/108] perl-TermReadKey-0:2.38-29.fc 100% |   1.8 MiB/s |  35.1 KiB |  00m00s
+#5 25.94 [ 26/108] perl-interpreter-4:5.44.0-527 100% |   3.7 MiB/s |  72.7 KiB |  00m00s
+#5 25.94 [ 27/108] perl-lib-0:0.65-527.fc45.x86_ 100% | 913.5 KiB/s |  14.6 KiB |  00m00s
+#5 25.97 [ 28/108] perl-Error-1:0.17030-4.fc45.n 100% |   1.3 MiB/s |  40.4 KiB |  00m00s
+#5 25.97 [ 29/108] perl-Exporter-0:5.79-527.fc45 100% | 927.6 KiB/s |  30.6 KiB |  00m00s
+#5 25.99 [ 30/108] git-core-doc-0:2.56.1-1.fc45. 100% |   5.7 MiB/s |   3.2 MiB |  00m01s
+#5 25.99 [ 31/108] perl-constant-0:1.33-528.fc45 100% |   1.0 MiB/s |  22.7 KiB |  00m00s
+#5 26.02 [ 32/108] perl-Carp-0:1.54-527.fc45.noa 100% | 634.6 KiB/s |  28.6 KiB |  00m00s
+#5 26.02 [ 33/108] perl-Pod-Usage-4:2.05-527.fc4 100% |   1.3 MiB/s |  40.4 KiB |  00m00s
+#5 26.02 [ 34/108] perl-Text-ParseWords-0:3.31-5 100% | 522.3 KiB/s |  16.2 KiB |  00m00s
+#5 26.03 [ 35/108] perl-base-0:2.27-527.fc45.noa 100% |   1.1 MiB/s |  15.9 KiB |  00m00s
+#5 26.04 [ 36/108] perl-overload-0:1.40-527.fc45 100% |   2.9 MiB/s |  45.2 KiB |  00m00s
+#5 26.04 [ 37/108] perl-Fcntl-0:1.20-527.fc45.x8 100% |   1.7 MiB/s |  29.4 KiB |  00m00s
+#5 26.05 [ 38/108] perl-IO-0:1.56-527.fc45.x86_6 100% |   4.1 MiB/s |  83.0 KiB |  00m00s
+#5 26.06 [ 39/108] perl-POSIX-0:2.26-527.fc45.x8 100% |   3.8 MiB/s |  96.6 KiB |  00m00s
+#5 26.07 [ 40/108] perl-Symbol-0:1.09-527.fc45.n 100% | 603.9 KiB/s |  13.9 KiB |  00m00s
+#5 26.07 [ 41/108] perl-Errno-0:1.39-527.fc45.x8 100% |   1.1 MiB/s |  14.6 KiB |  00m00s
+#5 26.08 [ 42/108] perl-Scalar-List-Utils-5:1.70 100% |   3.7 MiB/s |  75.1 KiB |  00m00s
+#5 26.14 [ 43/108] perl-DynaLoader-0:1.57-527.fc 100% | 361.8 KiB/s |  25.7 KiB |  00m00s
+#5 26.34 [ 44/108] perl-libs-4:5.44.0-527.fc45.x 100% |   9.7 MiB/s |   2.6 MiB |  00m00s
+#5 26.34 [ 45/108] perl-vars-0:1.05-527.fc45.noa 100% |  49.9 KiB/s |  12.7 KiB |  00m00s
+#5 26.34 [ 46/108] perl-Pod-Perldoc-0:3.28.01-52 100% | 419.1 KiB/s |  84.7 KiB |  00m00s
+#5 26.39 [ 47/108] perl-podlators-1:6.1.1-1.fc45 100% |   2.5 MiB/s | 132.4 KiB |  00m00s
+#5 26.39 [ 48/108] perl-mro-0:1.30-527.fc45.x86_ 100% | 590.5 KiB/s |  29.5 KiB |  00m00s
+#5 26.39 [ 49/108] perl-overloading-0:0.03-527.f 100% | 255.8 KiB/s |  12.5 KiB |  00m00s
+#5 26.40 [ 50/108] perl-File-stat-0:1.15-527.fc4 100% |   1.7 MiB/s |  17.2 KiB |  00m00s
+#5 26.40 [ 51/108] perl-SelectSaver-0:1.03-527.f 100% |   1.1 MiB/s |  11.3 KiB |  00m00s
+#5 26.41 [ 52/108] perl-Socket-4:2.043-1.fc45.x8 100% |   3.2 MiB/s |  55.6 KiB |  00m00s
+#5 26.41 [ 53/108] perl-locale-0:1.13-527.fc45.n 100% | 941.8 KiB/s |  13.2 KiB |  00m00s
+#5 26.51 [ 54/108] groff-base-0:1.24.1-2.fc45.x8 100% |  11.1 MiB/s |   1.2 MiB |  00m00s
+#5 26.52 [ 55/108] perl-File-Temp-1:0.231.200-52 100% | 559.2 KiB/s |  59.3 KiB |  00m00s
+#5 26.52 [ 56/108] perl-HTTP-Tiny-0:0.096-528.fc 100% | 550.5 KiB/s |  58.4 KiB |  00m00s
+#5 26.55 [ 57/108] perl-Pod-Simple-1:3.48-527.fc 100% |   6.8 MiB/s | 222.0 KiB |  00m00s
+#5 26.55 [ 58/108] perl-parent-1:0.244-527.fc45. 100% | 475.2 KiB/s |  14.7 KiB |  00m00s
+#5 26.55 [ 59/108] perl-Term-ANSIColor-0:5.01-52 100% |   1.5 MiB/s |  47.3 KiB |  00m00s
+#5 26.56 [ 60/108] perl-Term-Cap-0:1.18-527.fc45 100% |   1.6 MiB/s |  21.7 KiB |  00m00s
+#5 26.56 [ 61/108] perl-Class-Struct-0:0.68-527. 100% |   1.6 MiB/s |  21.8 KiB |  00m00s
+#5 26.57 [ 62/108] perl-File-Path-0:2.18-527.fc4 100% |   2.4 MiB/s |  34.8 KiB |  00m00s
+#5 26.60 [ 63/108] perl-IO-Socket-SSL-0:2.099-2. 100% |   6.6 MiB/s | 236.2 KiB |  00m00s
+#5 26.60 [ 64/108] perl-MIME-Base64-0:3.16-527.f 100% | 821.5 KiB/s |  29.6 KiB |  00m00s
+#5 26.65 [ 65/108] perl-Net-SSLeay-0:1.96-5.fc45 100% |   4.7 MiB/s | 378.2 KiB |  00m00s
+#5 26.65 [ 66/108] perl-Time-HiRes-4:1.9780-527. 100% |   1.0 MiB/s |  56.8 KiB |  00m00s
+#5 26.65 [ 67/108] perl-Time-Local-2:1.350-527.f 100% | 622.3 KiB/s |  34.2 KiB |  00m00s
+#5 26.66 [ 68/108] perl-Pod-Escapes-1:1.07-527.f 100% |   1.6 MiB/s |  19.6 KiB |  00m00s
+#5 26.66 [ 69/108] perl-Text-Tabs+Wrap-0:2024.00 100% |   1.8 MiB/s |  21.5 KiB |  00m00s
+#5 26.67 [ 70/108] perl-if-0:0.61.000-527.fc45.n 100% |   1.1 MiB/s |  13.7 KiB |  00m00s
+#5 26.71 [ 71/108] ncurses-0:6.6-3.fc45.x86_64   100% |   7.8 MiB/s | 430.9 KiB |  00m00s
+#5 26.72 [ 72/108] perl-IO-Socket-IP-0:0.44-527. 100% | 778.3 KiB/s |  42.0 KiB |  00m00s
+#5 26.72 [ 73/108] perl-AutoLoader-0:5.74-527.fc 100% | 387.7 KiB/s |  20.9 KiB |  00m00s
+#5 26.84 [ 74/108] perl-Encode-4:3.24-527.fc45.x 100% |   8.6 MiB/s |   1.1 MiB |  00m00s
+#5 26.84 [ 75/108] perl-Getopt-Std-0:1.15-527.fc 100% | 128.0 KiB/s |  15.4 KiB |  00m00s
+#5 26.85 [ 76/108] perl-Storable-1:3.41-527.fc45 100% | 786.1 KiB/s | 100.6 KiB |  00m00s
+#5 26.86 [ 77/108] perl-Data-Dumper-0:2.192-528. 100% |   3.2 MiB/s |  56.4 KiB |  00m00s
+#5 26.86 [ 78/108] perl-MIME-Base32-0:1.303-26.f 100% |   1.5 MiB/s |  20.4 KiB |  00m00s
+#5 26.87 [ 79/108] perl-Unicode-Normalize-0:1.32 100% |   4.2 MiB/s |  73.8 KiB |  00m00s
+#5 26.89 [ 80/108] perl-B-0:1.92-527.fc45.x86_64 100% |   7.4 MiB/s | 181.8 KiB |  00m00s
+#5 26.90 [ 81/108] perl-URI-0:5.40-1.fc45.noarch 100% |   2.3 MiB/s | 151.9 KiB |  00m00s
+#5 26.90 [ 82/108] perl-Digest-MD5-0:2.59-527.fc 100% |   2.2 MiB/s |  35.6 KiB |  00m00s
+#5 26.91 [ 83/108] perl-FileHandle-0:2.05-527.fc 100% |   1.3 MiB/s |  15.2 KiB |  00m00s
+#5 26.92 [ 84/108] perl-Digest-0:1.20-527.fc45.n 100% |   2.0 MiB/s |  24.8 KiB |  00m00s
+#5 26.96 [ 85/108] perl-libnet-0:3.17-1.fc45.noa 100% |   1.5 MiB/s | 129.9 KiB |  00m00s
+#5 26.98 [ 86/108] expat-0:2.9.0-1.fc45.x86_64   100% |   1.9 MiB/s | 136.2 KiB |  00m00s
+#5 27.01 [ 87/108] less-0:710-2.fc45.x86_64      100% |   2.4 MiB/s | 231.7 KiB |  00m00s
+#5 27.03 [ 88/108] libedit-0:3.1-60.20260512cvs. 100% |   5.1 MiB/s | 110.0 KiB |  00m00s
+#5 27.11 [ 89/108] openssh-clients-0:10.6p1-1.fc 100% |   5.5 MiB/s | 830.4 KiB |  00m00s
+#5 27.14 [ 90/108] openssh-0:10.6p1-1.fc45.x86_6 100% |   2.5 MiB/s | 378.9 KiB |  00m00s
+#5 27.15 [ 91/108] perl-NDBM_File-0:1.18-527.fc4 100% |   1.4 MiB/s |  22.1 KiB |  00m00s
+#5 27.19 [ 92/108] unzip-0:6.0-71.fc45.x86_64    100% |   5.9 MiB/s | 199.6 KiB |  00m00s
+#5 27.60 [ 93/108] 7zip-0:26.06-1.fc45.x86_64    100% |   3.1 MiB/s |   1.3 MiB |  00m00s
+#5 27.63 [ 94/108] python3-html2text-0:2025.4.15 100% |   3.3 MiB/s |  81.2 KiB |  00m00s
+#5 27.99 [ 95/108] libicu-0:78.3-9.fc45.x86_64   100% |  11.7 MiB/s |  11.1 MiB |  00m01s
+#5 28.09 [ 96/108] openssl3-libs-1:3.5.9-1.fc45. 100% |   2.8 MiB/s |   2.8 MiB |  00m01s
+#5 28.09 [ 97/108] less-color-0:710-2.fc45.x86_6 100% |  23.6 KiB/s |  10.9 KiB |  00m00s
+#5 28.10 [ 98/108] icu-tzdata-0:2026f-1.fc45.noa 100% |   1.8 MiB/s | 198.2 KiB |  00m00s
+#5 28.11 [ 99/108] mpdecimal-0:4.0.1-4.fc45.x86_ 100% |   6.4 MiB/s |  98.5 KiB |  00m00s
+#5 28.15 [100/108] python3-0:3.15.2-1.fc45.x86_6 100% | 456.7 KiB/s |  27.9 KiB |  00m00s
+#5 28.19 [101/108] python-pip-wheel-0:26.1.2-5.f 100% |  14.9 MiB/s |   1.2 MiB |  00m00s
+#5 28.43 [102/108] bat-0:0.26.1-4.fc45.x86_64    100% |   9.0 MiB/s |   2.5 MiB |  00m00s
+#5 28.47 [103/108] libgit2_1.9-0:1.9.7-3.fc45.x8 100% |   2.1 MiB/s | 612.0 KiB |  00m00s
+#5 28.50 [104/108] oniguruma-0:6.9.10-5.fc45.x86 100% |   3.2 MiB/s | 223.0 KiB |  00m00s
+#5 28.51 [105/108] libssh2-0:1.11.1-10.fc45.x86_ 100% |   4.4 MiB/s | 148.9 KiB |  00m00s
+#5 28.92 [106/108] python3-libs-0:3.15.2-1.fc45. 100% |  13.6 MiB/s |  11.2 MiB |  00m01s
+#5 28.92 [107/108] python-unversioned-command-0: 100% |  23.6 KiB/s |  10.0 KiB |  00m00s
+#5 28.92 [108/108] llhttp-0:9.4.4-1.fc45.x86_64  100% |  92.8 KiB/s |  38.5 KiB |  00m00s
+#5 28.92 --------------------------------------------------------------------------------
+#5 28.92 [108/108] Total                         100% |  14.2 MiB/s | 303.8 MiB |  00m21s
+#5 28.92 Running transaction
+#5 31.13 [  1/110] Verify package files          100% | 140.0   B/s | 108.0   B |  00m01s
+#5 31.15 [  2/110] Prepare transaction           100% |   1.9 KiB/s | 108.0   B |  00m00s
+#5 31.18 [  3/110] Installing dotnet-host-0:11.0 100% |   9.5 MiB/s | 271.7 KiB |  00m00s
+#5 31.27 [  4/110] Installing libicu-0:78.3-9.fc 100% | 455.9 MiB/s |  37.8 MiB |  00m00s
+#5 31.28 [  5/110] Installing openssl3-libs-1:3. 100% | 368.6 MiB/s |   9.2 MiB |  00m00s
+#5 31.29 [  6/110] Installing less-0:710-2.fc45. 100% |  30.0 MiB/s | 492.0 KiB |  00m00s
+#5 31.34 [  7/110] Installing expat-0:2.9.0-1.fc 100% |  19.1 MiB/s | 351.7 KiB |  00m00s
+#5 31.38 [  8/110] Installing dotnet-apphost-pac 100% | 387.7 MiB/s |  11.6 MiB |  00m00s
+#5 31.44 [  9/110] Installing aspnetcore-targeti 100% | 566.4 MiB/s |  46.4 MiB |  00m00s
+#5 31.48 [ 10/110] Installing dotnet-apphost-pac 100% | 375.5 MiB/s |   9.4 MiB |  00m00s
+#5 31.54 [ 11/110] Installing dotnet-targeting-p 100% | 547.0 MiB/s |  41.6 MiB |  00m00s
+#5 31.54 [ 12/110] Installing dotnet-templates-1 100% | 776.6 MiB/s |  10.1 MiB |  00m00s
+#5 31.58 [ 13/110] Installing dotnet-hostfxr-11. 100% |  80.2 MiB/s | 328.3 KiB |  00m00s
+#5 31.78 [ 14/110] Installing dotnet-runtime-11. 100% | 408.9 MiB/s |  73.2 MiB |  00m00s
+#5 31.79 [ 15/110] Installing aspnetcore-runtime 100% | 369.1 MiB/s |  23.3 MiB |  00m00s
+#5 31.89 [ 16/110] Installing aspnetcore-targeti 100% | 566.6 MiB/s |  45.3 MiB |  00m00s
+#5 31.95 [ 17/110] Installing dotnet-targeting-p 100% | 564.1 MiB/s |  38.9 MiB |  00m00s
+#5 31.95 [ 18/110] Installing dotnet-templates-1 100% | 665.4 MiB/s |  10.0 MiB |  00m00s
+#5 31.99 [ 19/110] Installing dotnet-hostfxr-10. 100% |  75.4 MiB/s | 308.9 KiB |  00m00s
+#5 32.19 [ 20/110] Installing dotnet-runtime-10. 100% | 403.9 MiB/s |  71.5 MiB |  00m00s
+#5 32.20 [ 21/110] Installing aspnetcore-runtime 100% | 344.2 MiB/s |  23.1 MiB |  00m00s
+#5 32.20 [ 22/110] Installing llhttp-0:9.4.4-1.f 100% |  48.1 MiB/s |  98.6 KiB |  00m00s
+#5 32.21 [ 23/110] Installing libssh2-0:1.11.1-1 100% | 109.5 MiB/s | 336.3 KiB |  00m00s
+#5 32.21 [ 24/110] Installing libgit2_1.9-0:1.9. 100% | 280.0 MiB/s |   1.4 MiB |  00m00s
+#5 32.22 [ 25/110] Installing oniguruma-0:6.9.10 100% | 151.0 MiB/s | 773.1 KiB |  00m00s
+#5 32.22 [ 26/110] Installing python-pip-wheel-0 100% | 415.5 MiB/s |   1.2 MiB |  00m00s
+#5 32.29 [ 27/110] Installing mpdecimal-0:4.0.1- 100% |  31.1 MiB/s | 222.7 KiB |  00m00s
+#5 32.42 [ 28/110] Installing python3-libs-0:3.1 100% | 259.0 MiB/s |  48.7 MiB |  00m00s
+#5 32.43 [ 29/110] Installing python3-0:3.15.2-1 100% |   2.0 MiB/s |  30.4 KiB |  00m00s
+#5 32.44 [ 30/110] Installing libedit-0:3.1-60.2 100% |  81.4 MiB/s | 250.0 KiB |  00m00s
+#5 32.46 [ 31/110] Installing openssh-0:10.6p1-1 100% |  88.9 MiB/s |   1.6 MiB |  00m00s
+#5 32.51 [ 32/110] Installing openssh-clients-0: 100% |  80.7 MiB/s |   2.6 MiB |  00m00s
+#5 32.57 [ 33/110] Installing git-core-0:2.56.1- 100% | 369.8 MiB/s |  27.7 MiB |  00m00s
+#5 32.59 [ 34/110] Installing git-core-doc-0:2.5 100% |   1.0 GiB/s |  19.3 MiB |  00m00s
+#5 32.61 [ 35/110] Installing ncurses-0:6.6-3.fc 100% |  21.6 MiB/s | 618.1 KiB |  00m00s
+#5 32.66 [ 36/110] Installing groff-base-0:1.24. 100% |  89.5 MiB/s |   4.2 MiB |  00m00s
+#5 32.66 [ 37/110] Installing perl-Digest-0:1.20 100% |   9.0 MiB/s |  37.0 KiB |  00m00s
+#5 32.67 [ 38/110] Installing perl-Digest-MD5-0: 100% |  15.0 MiB/s |  61.4 KiB |  00m00s
+#5 32.67 [ 39/110] Installing perl-FileHandle-0: 100% |   3.2 MiB/s |   9.8 KiB |  00m00s
+#5 32.68 [ 40/110] Installing perl-B-0:1.92-527. 100% | 101.0 MiB/s | 516.9 KiB |  00m00s
+#5 32.68 [ 41/110] Installing perl-libnet-0:3.17 100% |  58.2 MiB/s | 298.2 KiB |  00m00s
+#5 32.69 [ 42/110] Installing perl-Data-Dumper-0 100% |  22.9 MiB/s | 117.4 KiB |  00m00s
+#5 32.69 [ 43/110] Installing perl-Unicode-Norma 100% |  95.4 MiB/s | 488.4 KiB |  00m00s
+#5 32.70 [ 44/110] Installing perl-MIME-Base32-0 100% |   7.9 MiB/s |  32.2 KiB |  00m00s
+#5 32.70 [ 45/110] Installing perl-URI-0:5.40-1. 100% |  40.7 MiB/s | 292.0 KiB |  00m00s
+#5 32.71 [ 46/110] Installing perl-AutoLoader-0: 100% |   6.8 MiB/s |  21.0 KiB |  00m00s
+#5 32.71 [ 47/110] Installing perl-IO-Socket-IP- 100% |  33.3 MiB/s | 102.3 KiB |  00m00s
+#5 32.72 [ 48/110] Installing perl-IO-Socket-SSL 100% | 142.8 MiB/s | 731.0 KiB |  00m00s
+#5 32.72 [ 49/110] Installing perl-Net-SSLeay-0: 100% | 193.2 MiB/s |   1.4 MiB |  00m00s
+#5 32.72 [ 50/110] Installing perl-if-0:0.61.000 100% |   6.1 MiB/s |   6.2 KiB |  00m00s
+#5 32.73 [ 51/110] Installing perl-Text-Tabs+Wra 100% |  11.7 MiB/s |  23.9 KiB |  00m00s
+#5 32.73 [ 52/110] Installing perl-Pod-Escapes-1 100% |  12.6 MiB/s |  25.9 KiB |  00m00s
+#5 32.73 [ 53/110] Installing perl-Time-Local-2: 100% |  34.5 MiB/s |  70.6 KiB |  00m00s
+#5 32.73 [ 54/110] Installing perl-Time-HiRes-4: 100% |  57.5 MiB/s | 117.7 KiB |  00m00s
+#5 32.74 [ 55/110] Installing perl-File-Path-0:2 100% |  31.5 MiB/s |  64.4 KiB |  00m00s
+#5 32.74 [ 56/110] Installing perl-locale-0:1.13 100% |   6.4 MiB/s |   6.5 KiB |  00m00s
+#5 32.74 [ 57/110] Installing perl-HTTP-Tiny-0:0 100% |  80.3 MiB/s | 164.5 KiB |  00m00s
+#5 32.75 [ 58/110] Installing perl-Pod-Simple-1: 100% | 140.3 MiB/s | 574.8 KiB |  00m00s
+#5 32.75 [ 59/110] Installing perl-File-Temp-1:0 100% |  80.8 MiB/s | 165.5 KiB |  00m00s
+#5 32.75 [ 60/110] Installing perl-Class-Struct- 100% |  25.3 MiB/s |  25.9 KiB |  00m00s
+#5 32.75 [ 61/110] Installing perl-IPC-Open3-0:1 100% |  27.8 MiB/s |  28.5 KiB |  00m00s
+#5 32.75 [ 62/110] Installing perl-Term-Cap-0:1. 100% |  14.9 MiB/s |  30.6 KiB |  00m00s
+#5 32.76 [ 63/110] Installing perl-Term-ANSIColo 100% |  48.4 MiB/s |  99.1 KiB |  00m00s
+#5 32.76 [ 64/110] Installing perl-POSIX-0:2.26- 100% |  75.0 MiB/s | 230.5 KiB |  00m00s
+#5 32.77 [ 65/110] Installing perl-Pod-Perldoc-0 100% |  11.8 MiB/s | 169.4 KiB |  00m00s
+#5 32.79 [ 66/110] Installing perl-podlators-1:6 100% |  24.9 MiB/s | 331.1 KiB |  00m00s
+#5 32.79 [ 67/110] Installing perl-File-stat-0:1 100% |   6.9 MiB/s |  14.2 KiB |  00m00s
+#5 32.79 [ 68/110] Installing perl-Socket-4:2.04 100% |  60.4 MiB/s | 123.8 KiB |  00m00s
+#5 32.79 [ 69/110] Installing perl-SelectSaver-0 100% |   1.2 MiB/s |   2.5 KiB |  00m00s
+#5 32.80 [ 70/110] Installing perl-Symbol-0:1.09 100% |   7.1 MiB/s |   7.3 KiB |  00m00s
+#5 32.81 [ 71/110] Installing perl-Pod-Usage-4:2 100% |   6.6 MiB/s |  87.8 KiB |  00m00s
+#5 32.81 [ 72/110] Installing perl-IO-0:1.56-527 100% |  49.3 MiB/s | 151.5 KiB |  00m00s
+#5 32.82 [ 73/110] Installing perl-overloading-0 100% |   2.7 MiB/s |   5.5 KiB |  00m00s
+#5 32.82 [ 74/110] Installing perl-mro-0:1.30-52 100% |  20.8 MiB/s |  42.5 KiB |  00m00s
+#5 32.82 [ 75/110] Installing perl-Fcntl-0:1.20- 100% |  22.4 MiB/s |  45.8 KiB |  00m00s
+#5 32.82 [ 76/110] Installing perl-base-0:2.27-5 100% |  12.7 MiB/s |  13.0 KiB |  00m00s
+#5 32.82 [ 77/110] Installing perl-Text-ParseWor 100% |   7.1 MiB/s |  14.6 KiB |  00m00s
+#5 32.83 [ 78/110] Installing perl-File-Basename 100% |  14.3 MiB/s |  14.6 KiB |  00m00s
+#5 32.83 [ 79/110] Installing perl-Getopt-Long-1 100% |  71.9 MiB/s | 147.2 KiB |  00m00s
+#5 32.83 [ 80/110] Installing perl-Storable-1:3. 100% |  77.0 MiB/s | 236.5 KiB |  00m00s
+#5 32.83 [ 81/110] Installing perl-Getopt-Std-0: 100% |  12.7 MiB/s |  13.0 KiB |  00m00s
+#5 32.84 [ 82/110] Installing perl-MIME-Base64-0 100% |  21.5 MiB/s |  44.1 KiB |  00m00s
+#5 32.84 [ 83/110] Installing perl-parent-1:0.24 100% |  10.7 MiB/s |  11.0 KiB |  00m00s
+#5 32.84 [ 84/110] Installing perl-overload-0:1. 100% |  70.3 MiB/s |  72.0 KiB |  00m00s
+#5 32.84 [ 85/110] Installing perl-vars-0:1.05-5 100% |   4.2 MiB/s |   4.3 KiB |  00m00s
+#5 32.85 [ 86/110] Installing perl-Scalar-List-U 100% |  36.3 MiB/s | 148.6 KiB |  00m00s
+#5 32.85 [ 87/110] Installing perl-Errno-0:1.39- 100% |   8.6 MiB/s |   8.8 KiB |  00m00s
+#5 32.86 [ 88/110] Installing perl-constant-0:1. 100% |  26.8 MiB/s |  27.4 KiB |  00m00s
+#5 32.88 [ 89/110] Installing perl-Encode-4:3.24 100% | 180.5 MiB/s |   4.7 MiB |  00m00s
+#5 32.88 [ 90/110] Installing perl-DynaLoader-0: 100% |  15.9 MiB/s |  32.5 KiB |  00m00s
+#5 32.88 [ 91/110] Installing perl-PathTools-0:3 100% |  60.1 MiB/s | 184.5 KiB |  00m00s
+#5 32.88 [ 92/110] Installing perl-Carp-0:1.54-5 100% |  23.3 MiB/s |  47.7 KiB |  00m00s
+#5 32.91 [ 93/110] Installing perl-Exporter-0:5. 100% |  27.1 MiB/s |  55.5 KiB |  00m00s
+#5 32.94 [ 94/110] Installing perl-libs-4:5.44.0 100% | 223.9 MiB/s |  12.1 MiB |  00m00s
+#5 32.96 [ 95/110] Installing perl-interpreter-4 100% |   8.5 MiB/s | 121.4 KiB |  00m00s
+#5 32.96 [ 96/110] Installing perl-TermReadKey-0 100% |  21.5 MiB/s |  66.1 KiB |  00m00s
+#5 32.96 [ 97/110] Installing perl-lib-0:0.65-52 100% |   4.4 MiB/s |   8.9 KiB |  00m00s
+#5 32.97 [ 98/110] Installing perl-Error-1:0.170 100% |  26.0 MiB/s |  80.0 KiB |  00m00s
+#5 32.97 [ 99/110] Installing git-0:2.56.1-1.fc4 100% |  28.8 MiB/s |  59.0 KiB |  00m00s
+#5 32.97 [100/110] Installing perl-Git-0:2.56.1- 100% |  31.9 MiB/s |  65.4 KiB |  00m00s
+#5 32.97 [101/110] Installing perl-NDBM_File-0:1 100% |  14.4 MiB/s |  29.5 KiB |  00m00s
+#5 32.99 [102/110] Installing python3-html2text- 100% |  19.5 MiB/s | 299.2 KiB |  00m00s
+#5 33.01 [103/110] Installing python-unversioned 100% |  31.9 KiB/s | 424.0   B |  00m00s
+#5 33.03 [104/110] Installing bat-0:0.26.1-4.fc4 100% | 176.5 MiB/s |   5.3 MiB |  00m00s
+#5 33.74 [105/110] Installing dotnet-sdk-10.0-0: 100% | 358.5 MiB/s | 240.2 MiB |  00m01s
+#5 34.64 [106/110] Installing dotnet-sdk-11.0-0: 100% | 280.3 MiB/s | 263.8 MiB |  00m01s
+#5 34.66 [107/110] Installing less-color-0:710-2 100% | 156.0 KiB/s |   2.7 KiB |  00m00s
+#5 34.68 [108/110] Installing icu-tzdata-0:2026f 100% | 195.3 MiB/s |   1.2 MiB |  00m00s
+#5 34.70 [109/110] Installing 7zip-0:26.06-1.fc4 100% | 123.7 MiB/s |   3.3 MiB |  00m00s
+#5 35.09 [110/110] Installing unzip-0:6.0-71.fc4 100% |   1.1 MiB/s | 445.3 KiB |  00m00s
+#5 35.09 Complete!
+#5 35.13 Removed 18 files, 11 directories (total of 89 MiB). 0 errors occurred.
+#5 DONE 35.2s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 22.4s done
+#6 exporting manifest sha256:26a32dd6aaecdcfa482c70345dd0f2bcfe37901ae57f65f2e54860e9a3499f0b done
+#6 exporting config sha256:88f858f11ab8955d5a8a9088a8f973e9347b58984f124dbec6b92a62c4db53fd done
+#6 exporting attestation manifest sha256:48c8cf06f074fdd6eaefbe0a9c1a0697e591ec45870d8c4b3c66a2813e932c54 0.0s done
+#6 exporting manifest list sha256:5a9c11d3b5fcf503bc1578032571caad511293cf191e8e0971a545581ce246a8 done
+#6 naming to docker.io/library/gircore-feasibility:fedora45 done
+#6 unpacking to docker.io/library/gircore-feasibility:fedora45
+#6 unpacking to docker.io/library/gircore-feasibility:fedora45 4.6s done
+#6 DONE 27.1s
+=== Phase 1: clone sources and collect the generator dependencies (network allowed)
+  Determining projects to restore...
+  Restored /work/gircore/src/Generation/GirLoader/GirLoader.csproj (in 993 ms).
+  Restored /work/gircore/src/Generation/GirModel/GirModel.csproj (in 991 ms).
+  Restored /work/gircore/src/Generation/Generator/Generator.csproj (in 2.61 sec).
+  Restored /work/gircore/src/Generation/GirTool/GirTool.csproj (in 2.61 sec).
+generator packages in local feed: 8
+microsoft.codeanalysis.analyzers.3.11.0.nupkg
+microsoft.codeanalysis.common.5.0.0.nupkg
+microsoft.codeanalysis.csharp.5.0.0.nupkg
+oneof.3.0.271.nupkg
+serilog.4.3.1.nupkg
+serilog.sinks.console.6.1.1.nupkg
+stronginject.1.4.4.nupkg
+system.commandline.2.0.0-beta4.22272.1.nupkg
+  Determining projects to restore...
+  Restored /work/published-project/Published.csproj (in 404 ms).
+=== Phase 2: build the generator, regenerate GLib and GObject, build GLib WITHOUT network
+network check: api.nuget.org is unreachable, as expected
+  Determining projects to restore...
+  Restored /work/gircore/src/Generation/GirLoader/GirLoader.csproj (in 354 ms).
+  Restored /work/gircore/src/Generation/GirModel/GirModel.csproj (in 354 ms).
+  Restored /work/gircore/src/Generation/Generator/Generator.csproj (in 481 ms).
+  Restored /work/gircore/src/Generation/GirTool/GirTool.csproj (in 481 ms).
+  GirModel -> /work/girtool/GirModel.dll
+  GirLoader -> /work/girtool/GirLoader.dll
+  Generator -> /work/girtool/Generator.dll
+  GirTool -> /work/girtool/GirTool.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.69
+[18:48:05 INF] Initialising with 2 toplevel repositories
+[18:48:05 INF] Initialising with 2 toplevel repositories
+[18:48:05 INF] Initialising with 2 toplevel repositories
+[18:48:03 WRN] Could not render internal function "g_array_append_vals": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_copy": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_insert_vals": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_new": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_new_take": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_new_take_zero_terminated": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_prepend_vals": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_ref": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_remove_index": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_remove_index_fast": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_remove_range": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_set_size": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Could not render internal function "g_array_sized_new": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:03 WRN] Did not generate method 'BindingGroup.BindFull': GirModel.AnyTypeReference: GirModel.TypeReference: TypeReference: CTypeReference: GBindingTransformFunc, SymbolNameReference: BindingTransformFunc: Notified scope misses destroy index
+[18:48:03 INF] Record GLib.Array: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:03 INF] Record GLib.Array: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate internal method 'Object.Connect': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'Object.Disconnect': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'Object.Get': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'Object.Set': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate constructor 'New' / 'g_object_new': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate method 'Object.AddToggleRef': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Object.BindPropertyFull': GirModel.AnyTypeReference: GirModel.TypeReference: TypeReference: CTypeReference: GBindingTransformFunc, SymbolNameReference: BindingTransformFunc: Notified scope misses destroy index
+[18:48:04 WRN] Did not generate method 'Object.Connect': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'Object.Disconnect': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'Object.DupData': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Object.DupQdata': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Object.Get': Variadic parameters are not yet supported
+[18:48:04 INF] Record GLib.BookmarkFile: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.BookmarkFile: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate method 'Object.RemoveToggleRef': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Object.Set': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'Object.WeakRef': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Object.WeakUnref': Unknown parameter scope
+[18:48:04 WRN] Could not render internal function "g_byte_array_append": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_new": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_new_take": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_prepend": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_ref": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_remove_index": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_remove_index_fast": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_remove_range": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_set_size": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_sized_new": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 INF] Record GLib.ByteArray: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.ByteArray: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate internal method 'Bytes.UnrefToArray': Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Did not generate function 'GLib.Functions.New': Unknown parameter scope
+[18:48:04 INF] Record GLib.Checksum: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Checksum: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate method 'SignalGroup.Connect': GirModel.AnyTypeReference: GirModel.TypeReference: TypeReference: CTypeReference: GCallback, SymbolNameReference: Callback: Notified scope misses destroy index
+[18:48:04 WRN] Did not generate method 'SignalGroup.ConnectAfter': GirModel.AnyTypeReference: GirModel.TypeReference: TypeReference: CTypeReference: GCallback, SymbolNameReference: Callback: Notified scope misses destroy index
+[18:48:04 WRN] Did not generate method 'SignalGroup.ConnectData': Destroyparameter is not of type DestroyNotify
+[18:48:04 WRN] Did not generate method 'SignalGroup.ConnectObject': GirModel.AnyTypeReference: GirModel.TypeReference: TypeReference: CTypeReference: GCallback, SymbolNameReference: Callback: Notified scope misses destroy index
+[18:48:04 WRN] Did not generate property 'SignalGroup.target-type': Property SignalGroup.target-type is not supported
+[18:48:04 WRN] Did not generate method 'TypeModule.RegisterEnum': Test missing for untyped record array passed in via a ref
+[18:48:04 WRN] Did not generate method 'TypeModule.RegisterFlags': Test missing for untyped record array passed in via a ref
+[18:48:04 WRN] Did not render untyped record Completion field items: Public field "items" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Completion field func: Public field "func" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Completion field cache: Public field "cache" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Completion field strncmp_func: Public field "strncmp_func" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate function 'GLib.Functions.New': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Completion.SetCompare': Unknown parameter scope
+[18:48:04 WRN] Did not render untyped record Cond field p: Public field "p" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Cond field i: Public field "i" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GLib.Date: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Date: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record CClosure field closure: Public field "closure" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record CClosure field callback: Public field "callback" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GLib.DateTime: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.DateTime: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Dir: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Dir: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate constructor 'New' / 'g_error_new': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate function 'GObject.Functions.New': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.NewObject': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.NewObjectSwap': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.NewSwap': Unknown parameter scope
+[18:48:04 INF] Record GLib.Error: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Error: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate constructor 'Error.New': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not render typed record Error field domain: Public field "domain" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Could not render internal function "g_hash_table_get_keys": Unsupported transfer type Container for untyped record List
+[18:48:04 WRN] Could not render internal function "g_hash_table_get_keys_as_array": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_hash_table_get_values": Unsupported transfer type Container for untyped record List
+[18:48:04 INF] Record GLib.HashTable: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.HashTable: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.GetKeys': Can't return untyped record GirLoader.Output.ReturnValue with transfer mode container
+[18:48:04 WRN] Did not generate function 'GLib.Functions.GetValues': Can't return untyped record GirLoader.Output.ReturnValue with transfer mode container
+[18:48:04 WRN] Did not generate function 'GLib.Functions.New': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.NewFull': Unknown parameter scope
+[18:48:04 INF] Record GObject.Closure: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GObject.Closure: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render typed record Closure field marshal: Public field "marshal" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Closure field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Closure field notifiers: Public field "notifiers" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'Closure.AddFinalizeNotifier': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Closure.AddInvalidateNotifier': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Closure.AddMarshalGuards': Unknown parameter scope
+[18:48:04 WRN] Did not render untyped record HashTableIter field dummy1: Public field "dummy1" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record HashTableIter field dummy2: Public field "dummy2" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record HashTableIter field dummy3: Public field "dummy3" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record HashTableIter field dummy6: Public field "dummy6" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'Closure.RemoveFinalizeNotifier': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Closure.RemoveInvalidateNotifier': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Closure.SetMarshal': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Closure.SetMetaMarshal': Unknown parameter scope
+[18:48:04 INF] Record GLib.Hmac: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Hmac: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record ClosureNotifyData field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ClosureNotifyData field notify: Public field "notify" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record EnumClass field g_type_class: Public field "g_type_class" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record EnumClass field values: Public field "values" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Hook field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Hook field next: Public field "next" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Hook field prev: Public field "prev" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record FlagsClass field g_type_class: Public field "g_type_class" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record FlagsClass field values: Public field "values" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Hook field func: Public field "func" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Hook field destroy: Public field "destroy" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field g_type_class: Public field "g_type_class" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field construct_properties: Public field "construct_properties" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field constructor: Public field "constructor" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field set_property: Public field "set_property" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field get_property: Public field "get_property" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field dispose: Public field "dispose" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field finalize: Public field "finalize" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field dispatch_properties_changed: Public field "dispatch_properties_changed" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field notify: Public field "notify" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field constructed: Public field "constructed" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field pspecs: Public field "pspecs" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InitiallyUnownedClass field pdummy: Public field "pdummy" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InterfaceInfo field interface_init: Public field "interface_init" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InterfaceInfo field interface_finalize: Public field "interface_finalize" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record InterfaceInfo field interface_data: Public field "interface_data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record HookList field hooks: Public field "hooks" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record HookList field dummy3: Public field "dummy3" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record HookList field finalize_hook: Public field "finalize_hook" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record HookList field dummy: Public field "dummy" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field g_type_class: Public field "g_type_class" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field construct_properties: Public field "construct_properties" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field constructor: Public field "constructor" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field set_property: Public field "set_property" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field get_property: Public field "get_property" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field dispose: Public field "dispose" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field finalize: Public field "finalize" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field dispatch_properties_changed: Public field "dispatch_properties_changed" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field notify: Public field "notify" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field constructed: Public field "constructed" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field pspecs: Public field "pspecs" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectClass field pdummy: Public field "pdummy" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectConstructParam field pspec: Public field "pspec" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ObjectConstructParam field value: Public field "value" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Primitive value type 'terminator_pos' with nullable=true is likely an incorrect annotation
+[18:48:04 WRN] Did not render untyped record ParamSpecClass field g_type_class: Public field "g_type_class" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecClass field value_type: Public field "value_type" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecClass field finalize: Public field "finalize" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecClass field value_set_default: Public field "value_set_default" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecClass field value_validate: Public field "value_validate" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecClass field values_cmp: Public field "values_cmp" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecClass field value_is_valid: Public field "value_is_valid" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecClass field dummy: Public field "dummy" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate internal method 'ParamSpecPool.ListOwned': Unsupported transfer type Container for untyped record List
+[18:48:04 WRN] Did not generate method 'ParamSpecPool.ListOwned': Can't return untyped record GirLoader.Output.ReturnValue with transfer mode container
+[18:48:04 INF] Record GLib.IOChannel: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.IOChannel: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record ParamSpecTypeInfo field instance_init: Public field "instance_init" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecTypeInfo field value_type: Public field "value_type" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecTypeInfo field finalize: Public field "finalize" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecTypeInfo field value_set_default: Public field "value_set_default" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecTypeInfo field value_validate: Public field "value_validate" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field funcs: Public field "funcs" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ParamSpecTypeInfo field values_cmp: Public field "values_cmp" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field read_cd: Public field "read_cd" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field write_cd: Public field "write_cd" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field read_buf: Public field "read_buf" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field encoded_read_buf: Public field "encoded_read_buf" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field write_buf: Public field "write_buf" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field partial_write_buf: Public field "partial_write_buf" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field reserved1: Public field "reserved1" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Parameter field value: Public field "value" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record IOChannel field reserved2: Public field "reserved2" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SignalInvocationHint field detail: Public field "detail" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'IOChannel.ReadToEnd': Parameter str_return: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not render untyped record SignalQuery field itype: Public field "itype" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SignalQuery field return_type: Public field "return_type" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SignalQuery field param_types: Public field "param_types" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'IOChannel.WriteChars': Test missing
+[18:48:04 WRN] Did not render untyped record TypeClass field g_type: Public field "g_type" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record IOFuncs field io_read: Public field "io_read" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record IOFuncs field io_write: Public field "io_write" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record IOFuncs field io_seek: Public field "io_seek" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record IOFuncs field io_close: Public field "io_close" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record IOFuncs field io_create_watch: Public field "io_create_watch" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record IOFuncs field io_free: Public field "io_free" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record IOFuncs field io_set_flags: Public field "io_set_flags" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record IOFuncs field io_get_flags: Public field "io_get_flags" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInfo field base_init: Public field "base_init" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInfo field base_finalize: Public field "base_finalize" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInfo field class_init: Public field "class_init" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInfo field class_finalize: Public field "class_finalize" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInfo field class_data: Public field "class_data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInfo field instance_init: Public field "instance_init" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInfo field value_table: Public field "value_table" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInstance field g_class: Public field "g_class" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInterface field g_type: Public field "g_type" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeInterface field g_instance_type: Public field "g_instance_type" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GLib.KeyFile: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.KeyFile: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record TypeModuleClass field parent_class: Public field "parent_class" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeModuleClass field load: Public field "load" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeModuleClass field unload: Public field "unload" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeModuleClass field reserved1: Public field "reserved1" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeModuleClass field reserved2: Public field "reserved2" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeModuleClass field reserved3: Public field "reserved3" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeModuleClass field reserved4: Public field "reserved4" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypePluginClass field base_iface: Public field "base_iface" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypePluginClass field use_plugin: Public field "use_plugin" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypePluginClass field unuse_plugin: Public field "unuse_plugin" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypePluginClass field complete_type_info: Public field "complete_type_info" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypePluginClass field complete_interface_info: Public field "complete_interface_info" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeQuery field type: Public field "type" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeValueTable field value_init: Public field "value_init" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeValueTable field value_free: Public field "value_free" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeValueTable field value_copy: Public field "value_copy" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeValueTable field value_peek_pointer: Public field "value_peek_pointer" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeValueTable field collect_value: Public field "collect_value" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TypeValueTable field lcopy_value: Public field "lcopy_value" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record List field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record List field next: Public field "next" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record List field prev: Public field "prev" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GObject.Value: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GObject.Value: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render typed record Value field g_type: Public field "g_type" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Value field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate function 'GObject.Functions.RegisterTransformFunc': Unknown parameter scope
+[18:48:04 WRN] Did not render untyped record LogField field value: Public field "value" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Could not render internal function "g_main_context_pusher_free": Internal parameter "pusher" of type GirModel.AnyTypeReference: GirModel.TypeReference: TypeReference: CTypeReference: GMainContextPusher, SymbolNameReference: MainContextPusher can not be rendered
+[18:48:04 WRN] Did not generate internal method 'MainContext.GetPollFunc': Internal return type of type GirModel.TypeReference: TypeReference: CTypeReference: GPollFunc, SymbolNameReference: PollFunc can not be rendered
+[18:48:04 WRN] Did not generate internal method 'MainContext.PusherNew': Internal return type of type GirModel.TypeReference: TypeReference: CTypeReference: GMainContextPusher, SymbolNameReference: MainContextPusher can not be rendered
+[18:48:04 INF] Record GLib.MainContext: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.MainContext: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GObject.ValueArray: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GObject.ValueArray: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render typed record ValueArray field values: Public field "values" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'MainContext.Invoke': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'MainContext.Query': Parameter fds: This kind of typed record array is not yet supported
+[18:48:04 WRN] Did not generate method 'MainContext.SetPollFunc': Unknown parameter scope
+[18:48:04 INF] Record GLib.MainLoop: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.MainLoop: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.MappedFile: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.MappedFile: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.MarkupParseContext: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.MarkupParseContext: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record MarkupParser field start_element: Public field "start_element" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MarkupParser field end_element: Public field "end_element" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MarkupParser field text: Public field "text" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MarkupParser field passthrough: Public field "passthrough" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MarkupParser field error: Public field "error" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GLib.MatchInfo: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.MatchInfo: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record MemVTable field malloc: Public field "malloc" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MemVTable field realloc: Public field "realloc" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MemVTable field free: Public field "free" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MemVTable field calloc: Public field "calloc" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MemVTable field try_malloc: Public field "try_malloc" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record MemVTable field try_realloc: Public field "try_realloc" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Node field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Node field next: Public field "next" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Node field prev: Public field "prev" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Node field parent: Public field "parent" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Node field children: Public field "children" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Once field retval: Public field "retval" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'Once.Impl': Unknown parameter scope
+[18:48:04 WRN] Did not generate internal method 'OptionContext.ParseStrv': Unknown direction for parameter
+[18:48:04 WRN] Did not generate method 'OptionContext.AddMainEntries': Test missing for untyped record array passed in via a ref
+[18:48:04 WRN] Did not generate method 'OptionContext.ParseStrv': Unsupported direction InOut for utf8 string array.
+[18:48:04 WRN] Did not render untyped record OptionEntry field arg_data: Public field "arg_data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GLib.OptionGroup: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.OptionGroup: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate method 'OptionGroup.AddEntries': Test missing for untyped record array passed in via a ref
+[18:48:04 WRN] Did not generate method 'OptionGroup.SetErrorHook': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'OptionGroup.SetParseHooks': Unknown parameter scope
+[18:48:04 WRN] Did not generate internal method 'PathBuf.Free': Can't transfer ownership of untyped record
+[18:48:04 WRN] Did not generate internal method 'PathBuf.FreeToPath': Can't transfer ownership of untyped record
+[18:48:04 WRN] Did not render untyped record PathBuf field dummy: Public field "dummy" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'PathBuf.Free': Unknown transfer type for untyped record instance parameter
+[18:48:04 WRN] Did not generate method 'PathBuf.FreeToPath': Unknown transfer type for untyped record instance parameter
+[18:48:04 INF] Record GLib.PatternSpec: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.PatternSpec: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.PollFD: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.PollFD: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record Private field p: Public field "p" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Private field notify: Public field "notify" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Private field future: Public field "future" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Could not render internal function "g_ptr_array_extend_and_steal": ptrarray parameter type array: CallerAllocates=False Direction=In Transfer=Container not yet supported
+[18:48:04 WRN] Could not render internal function "g_ptr_array_free": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_ptr_array_steal": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference can not be rendered
+[18:48:04 INF] Record GLib.PtrArray: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.PtrArray: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render typed record PtrArray field pdata: Public field "pdata" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate function 'GLib.Functions.ExtendAndSteal': Can't detect call name for ptrarray parameter array
+[18:48:04 WRN] Did not generate function 'GLib.Functions.FindWithEqualFunc': Unknown parameter scope
+[18:48:04 WRN] Did not render untyped record Queue field head: Public field "head" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Queue field tail: Public field "tail" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record RWLock field p: Public field "p" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record RWLock field i: Public field "i" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GLib.Rand: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Rand: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record RecMutex field p: Public field "p" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record RecMutex field i: Public field "i" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GLib.Regex: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Regex: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate internal method 'Relation.Exists': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'Relation.Insert': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate method 'Relation.Exists': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'Relation.Index': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Relation.Insert': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not render untyped record SList field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SList field next: Public field "next" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate internal method 'Scanner.Error': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'Scanner.Warn': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not render untyped record Scanner field user_data: Public field "user_data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Scanner field qdata: Public field "qdata" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Scanner field config: Public field "config" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Scanner field value: Public field "value" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Scanner field next_value: Public field "next_value" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Scanner field symbol_table: Public field "symbol_table" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record Scanner field msg_handler: Public field "msg_handler" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'Scanner.Error': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'Scanner.Warn': Variadic parameters are not yet supported
+[18:48:04 WRN] Can not generate callback call handler for TypeValueCollectFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Can not generate callback async handler for TypeValueCollectFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Can not generate callback notified handler for TypeValueCollectFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Can not generate callback forever handler for TypeValueCollectFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Did not generate callback delegate TypeValueCollectFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 INF] Primitive value type 'ready_time' with caller-allocates=true is an incorrect annotation
+[18:48:04 INF] Record GLib.Source: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Source: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render typed record Source field callback_data: Public field "callback_data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Source field callback_funcs: Public field "callback_funcs" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Source field source_funcs: Public field "source_funcs" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Source field context: Public field "context" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Source field poll_fds: Public field "poll_fds" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Source field prev: Public field "prev" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Source field next: Public field "next" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Source field priv: Public field "priv" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Can not generate callback call handler for TypeValueLCopyFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Can not generate callback async handler for TypeValueLCopyFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Can not generate callback notified handler for TypeValueLCopyFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Did not generate method 'Source.SetDisposeFunction': Unknown parameter scope
+[18:48:04 WRN] Can not generate callback forever handler for TypeValueLCopyFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Did not generate callback delegate TypeValueLCopyFunc: Missing converter to convert from parameter Parameter collect_values (GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference) to managed
+[18:48:04 WRN] Did not render untyped record SourceCallbackFuncs field ref: Public field "ref" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SourceCallbackFuncs field unref: Public field "unref" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SourceCallbackFuncs field get: Public field "get" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SourceFuncs field prepare: Public field "prepare" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SourceFuncs field check: Public field "check" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SourceFuncs field dispatch: Public field "dispatch" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SourceFuncs field finalize: Public field "finalize" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SourceFuncs field closure_callback: Public field "closure_callback" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record SourceFuncs field closure_marshal: Public field "closure_marshal" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record StaticMutex field mutex: Public field "mutex" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record StaticRWLock field mutex: Public field "mutex" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record StaticRWLock field read_cond: Public field "read_cond" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record StaticRWLock field write_cond: Public field "write_cond" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record StaticRecMutex field mutex: Public field "mutex" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate internal method 'String.AppendPrintf': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'String.Printf': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 INF] Record GLib.String: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.String: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate method 'String.AppendPrintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'String.Printf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate internal method 'StrvBuilder.AddMany': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 INF] Record GLib.StrvBuilder: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.StrvBuilder: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate method 'StrvBuilder.AddMany': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not render untyped record TestLogBuffer field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record TestLogBuffer field msgs: Public field "msgs" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Could not render internal function "g_enum_complete_type_info": Unknown parameter direction for untyped record parameter info
+[18:48:04 WRN] Could not render internal function "g_flags_complete_type_info": Unknown parameter direction for untyped record parameter info
+[18:48:04 INF] Record GLib.Thread: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Thread: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render typed record Thread field func: Public field "func" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render typed record Thread field data: Public field "data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Create': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.CreateFull': Unknown parameter scope
+[18:48:04 WRN] Could not render internal function "g_signal_chain_from_overridden_handler": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_signal_emit": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_signal_emit_by_name": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_signal_emitv": Can't detect record parameter type return_value: CallerAllocates=False Direction=InOut Transfer=Full
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field mutex_new: Public field "mutex_new" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field mutex_lock: Public field "mutex_lock" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field mutex_trylock: Public field "mutex_trylock" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field mutex_unlock: Public field "mutex_unlock" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field mutex_free: Public field "mutex_free" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field cond_new: Public field "cond_new" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field cond_signal: Public field "cond_signal" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field cond_broadcast: Public field "cond_broadcast" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field cond_wait: Public field "cond_wait" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field cond_timed_wait: Public field "cond_timed_wait" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field cond_free: Public field "cond_free" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field private_new: Public field "private_new" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field private_get: Public field "private_get" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field private_set: Public field "private_set" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field thread_create: Public field "thread_create" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field thread_yield: Public field "thread_yield" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field thread_join: Public field "thread_join" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field thread_exit: Public field "thread_exit" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field thread_set_priority: Public field "thread_set_priority" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field thread_self: Public field "thread_self" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadFunctions field thread_equal: Public field "thread_equal" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Could not render internal function "g_signal_new": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_signal_new_class_handler": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not render untyped record ThreadPool field func: Public field "func" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record ThreadPool field user_data: Public field "user_data" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate function 'GLib.Functions.New': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'ThreadPool.SetSortFunction': Unknown parameter scope
+[18:48:04 INF] Record GLib.TimeZone: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.TimeZone: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not render untyped record TrashStack field next: Public field "next" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 INF] Record GLib.Tree: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Tree: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate constructor 'Tree.New': Unknown parameter scope
+[18:48:04 WRN] Did not generate constructor 'Tree.NewWithData': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.CclosureNew': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.CclosureNewObject': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.CclosureNewObjectSwap': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.CclosureNewSwap': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.EnumCompleteTypeInfo': Can't detect out call name for untyped parameter record parameter info
+[18:48:04 WRN] Did not generate function 'GObject.Functions.EnumRegisterStatic': Test missing for untyped record array passed in via a ref
+[18:48:04 WRN] Did not generate function 'GObject.Functions.FlagsCompleteTypeInfo': Can't detect out call name for untyped parameter record parameter info
+[18:48:04 WRN] Did not generate function 'GObject.Functions.FlagsRegisterStatic': Test missing for untyped record array passed in via a ref
+[18:48:04 INF] Record GLib.Uri: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.Uri: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate function 'GObject.Functions.SignalChainFromOverridden': Test missing for typed record array passed in via a ref
+[18:48:04 WRN] Did not generate function 'GObject.Functions.SignalChainFromOverriddenHandler': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GObject.Functions.SignalConnectData': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.SignalConnectObject': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.SignalEmit': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GObject.Functions.SignalEmitByName': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GObject.Functions.SignalEmitv': Test missing for typed record array passed in via a ref
+[18:48:04 WRN] Did not render untyped record UriParamsIter field dummy1: Public field "dummy1" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record UriParamsIter field dummy2: Public field "dummy2" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not render untyped record UriParamsIter field dummy3: Public field "dummy3" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate constructor 'New' / 'g_variant_new': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate constructor 'NewParsed' / 'g_variant_new_parsed': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate constructor 'NewPrintf' / 'g_variant_new_printf': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'Variant.Get': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'Variant.GetChild': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'Variant.GetFixedArray': Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference can not be rendered
+[18:48:04 WRN] Did not generate internal method 'Variant.Lookup': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate function 'GObject.Functions.TypeAddClassCacheFunc': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.TypeAddInterfaceCheck': Unknown parameter scope
+[18:48:04 WRN] Did not generate constructor 'Variant.New': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate constructor 'Variant.NewBytestring': Test missing
+[18:48:04 WRN] Did not generate constructor 'Variant.NewParsed': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate constructor 'Variant.NewPrintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GObject.Functions.TypeRegisterStaticSimple': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Variant.Get': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GObject.Functions.TypeRemoveClassCacheFunc': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GObject.Functions.TypeRemoveInterfaceCheck': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Variant.GetChild': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GObject.Functions.ValueRegisterTransformFunc': Unknown parameter scope
+[18:48:04 WRN] Did not generate method 'Variant.Lookup': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate internal method 'VariantBuilder.Add': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'VariantBuilder.AddParsed': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 INF] Record GLib.VariantBuilder: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.VariantBuilder: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate method 'VariantBuilder.Add': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'VariantBuilder.AddParsed': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate internal method 'VariantDict.Insert': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'VariantDict.Lookup': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 INF] Record GLib.VariantDict: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.VariantDict: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Did not generate method 'VariantDict.Insert': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'VariantDict.Lookup': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate internal method 'VariantIter.Free': Can't transfer ownership of untyped record
+[18:48:04 WRN] Did not generate internal method 'VariantIter.Loop': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not generate internal method 'VariantIter.Next': Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Did not render untyped record VariantIter field x: Public field "x" of type GirModel.AnyTypeReferenceOrCallback can not be rendered
+[18:48:04 WRN] Did not generate method 'VariantIter.Free': Unknown transfer type for untyped record instance parameter
+[18:48:04 WRN] Did not generate method 'VariantIter.Loop': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate method 'VariantIter.Next': Variadic parameters are not yet supported
+[18:48:04 INF] Record GLib.VariantType: Has no free-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 INF] Record GLib.VariantType: Has no copy-func annotation. Define it upstream to improve performance for this type.
+[18:48:04 WRN] Could not render internal function "g_array_new_take": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_array_new_take_zero_terminated": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_atomic_int_add": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_and": The type guint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_compare_and_exchange": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_compare_and_exchange_full": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_dec_and_test": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_exchange": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_exchange_and_add": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_get": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_inc": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_or": The type guint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_set": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_int_xor": The type guint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_atomic_pointer_add": The type gintptr / gintptr has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_bit_lock": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_bit_lock_and_get": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_bit_trylock": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_bit_unlock": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_bit_unlock_and_set": The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Could not render internal function "g_build_filename": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_build_path": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_byte_array_append": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_new": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_new_take": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_prepend": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_ref": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_remove_index": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_remove_index_fast": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_remove_range": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_set_size": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_byte_array_sized_new": Internal return type of type GirModel.ArrayTypeReference: GirLoader.Output.GLibByteArrayTypeReference can not be rendered
+[18:48:04 INF] Primitive value type 'length' with nullable=true is likely an incorrect annotation
+[18:48:04 WRN] Could not render internal function "g_fprintf": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_log": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_log_set_default_handler": Internal return type of type GirModel.TypeReference: TypeReference: CTypeReference: GLogFunc, SymbolNameReference: LogFunc can not be rendered
+[18:48:04 WRN] Could not render internal function "g_log_structured": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_log_structured_standard": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_markup_collect_attributes": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_markup_printf_escaped": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_prefix_error": Can't detect record parameter type err: CallerAllocates=False Direction=InOut Transfer=Full
+[18:48:04 WRN] Could not render internal function "g_prefix_error_literal": Can't detect record parameter type err: CallerAllocates=False Direction=InOut Transfer=Full
+[18:48:04 WRN] Could not render internal function "g_print": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_printerr": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_printf": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_propagate_error": Unknown parameter direction for typed record parameter dest
+[18:48:04 WRN] Could not render internal function "g_propagate_prefixed_error": Unknown parameter direction for typed record parameter dest
+[18:48:04 WRN] Could not render internal function "g_set_error": Unknown parameter direction for typed record parameter err
+[18:48:04 WRN] Could not render internal function "g_set_error_literal": Unknown parameter direction for typed record parameter err
+[18:48:04 WRN] Could not render internal function "g_set_print_handler": Internal return type of type GirModel.TypeReference: TypeReference: CTypeReference: GPrintFunc, SymbolNameReference: PrintFunc can not be rendered
+[18:48:04 WRN] Could not render internal function "g_set_printerr_handler": Internal return type of type GirModel.TypeReference: TypeReference: CTypeReference: GPrintFunc, SymbolNameReference: PrintFunc can not be rendered
+[18:48:04 WRN] Could not render internal function "g_snprintf": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_sort_array": Internal parameter "array" of type GirModel.AnyTypeReference: GirModel.ArrayTypeReference: GirLoader.Output.StandardArrayTypeReference can not be rendered
+[18:48:04 WRN] Could not render internal function "g_sprintf": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_strconcat": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_strdup_printf": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_strjoin": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_build_filename": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_fail_printf": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_get_filename": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_incomplete_printf": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_init": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_maximized_result": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_message": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_minimized_result": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 WRN] Could not render internal function "g_test_skip_printf": Parameter "..." of type GirModel.VarArgs: VarArgs { } can not be rendered as variadic parameters are not supported
+[18:48:04 INF] Primitive value type 'result' with caller-allocates=true is an incorrect annotation
+[18:48:04 WRN] Could not render internal function "g_utime": The type utimbuf / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntAdd': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntAnd': The type guint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntCompareAndExchange': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntCompareAndExchangeFull': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntDecAndTest': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntExchange': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntExchangeAndAdd': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntGet': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntInc': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntOr': The type guint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntSet': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicIntXor': The type guint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.AtomicPointerAdd': The type gintptr / gintptr has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Base64DecodeStep': Parameter out: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Base64EncodeClose': Parameter out: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Base64EncodeStep': Parameter out: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.BitLock': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.BitLockAndGet': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.BitTrylock': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.BitUnlock': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.BitUnlockAndSet': The type gint / gpointer has not been resolved.
+[18:48:04 WRN] Did not generate function 'GLib.Functions.BuildFilename': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.BuildPath': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.ChildWatchAdd': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.ClearHandleId': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.FileGetContents': Parameter contents: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Fprintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.IdleAdd': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.IdleAddOnce': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.IoAddWatch': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Log': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.LogSetDefaultHandler': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.LogSetHandler': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.LogStructured': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.LogStructuredStandard': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.MarkupCollectAttributes': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.MarkupPrintfEscaped': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Print': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Printerr': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Printf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.PropagateError': Can't detect call name for parameter record parameter dest
+[18:48:04 WRN] Did not generate function 'GLib.Functions.PropagatePrefixedError': Can't detect call name for parameter record parameter dest
+[18:48:04 WRN] Did not generate function 'GLib.Functions.PtrArrayFindWithEqualFunc': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.SetError': Can't detect call name for parameter record parameter err
+[18:48:04 WRN] Did not generate function 'GLib.Functions.SetErrorLiteral': Can't detect call name for parameter record parameter err
+[18:48:04 WRN] Did not generate function 'GLib.Functions.SetPrintHandler': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.SetPrinterrHandler': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Snprintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.SpawnCommandLineSync': Parameter standard_output: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.SpawnSync': Parameter standard_output: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Sprintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Strconcat': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.StrdupPrintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Strjoin': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.StrsplitSet': Test missing
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestAddVtable': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestBuildFilename': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestFailPrintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestGetFilename': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestIncompletePrintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestInit': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestLogSetFatalHandler': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestMaximizedResult': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestMessage': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestMinimizedResult': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TestSkipPrintf': Variadic parameters are not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.ThreadCreate': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.ThreadCreateFull': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TimeoutAdd': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TimeoutAddOnce': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TimeoutAddSeconds': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.TimeoutAddSecondsOnce': Unknown parameter scope
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Utf8Validate': Parameter end: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Utf8ValidateLen': Parameter end: This kind of primitive array is not yet supported
+[18:48:04 WRN] Did not generate function 'GLib.Functions.Utime': The type utimbuf / gpointer has not been resolved.
+[18:48:04 INF] Done
+generated GLib files: 766
+  Determining projects to restore...
+  Restored /work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj (in 13 ms).
+/work/gircore/src/Libs/GLib-2.0/Public/Uri.Generated.cs(563,15): warning CS0114: 'Uri.ToString()' hides inherited member 'object.ToString()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Variant.Generated.cs(755,25): warning CS0108: 'Variant.GetType()' hides inherited member 'object.GetType()'. Use the new keyword if hiding was intended. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/MainContext.Generated.cs(205,65): warning CS8604: Possible null reference argument for parameter 'function' in 'void MainContext.InvokeFull(MainContextHandle context, int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/MainContext.Generated.cs(205,110): warning CS8604: Possible null reference argument for parameter 'notify' in 'void MainContext.InvokeFull(MainContextHandle context, int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/OptionGroup.Generated.cs(78,61): warning CS8604: Possible null reference argument for parameter 'func' in 'void OptionGroup.SetTranslateFunc(OptionGroupHandle group, TranslateFunc func, nint data, DestroyNotify destroyNotify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/OptionGroup.Generated.cs(78,102): warning CS8604: Possible null reference argument for parameter 'destroyNotify' in 'void OptionGroup.SetTranslateFunc(OptionGroupHandle group, TranslateFunc func, nint data, DestroyNotify destroyNotify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/PtrArray.Generated.cs(71,61): warning CS8604: Possible null reference argument for parameter 'managed' in 'CopyFuncCallHandler.CopyFuncCallHandler(CopyFunc managed)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/PtrArray.Generated.cs(85,61): warning CS8604: Possible null reference argument for parameter 'managed' in 'CopyFuncCallHandler.CopyFuncCallHandler(CopyFunc managed)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/OptionContext.Generated.cs(264,63): warning CS8604: Possible null reference argument for parameter 'func' in 'void OptionContext.SetTranslateFunc(OptionContextHandle context, TranslateFunc func, nint data, DestroyNotify destroyNotify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/OptionContext.Generated.cs(264,104): warning CS8604: Possible null reference argument for parameter 'destroyNotify' in 'void OptionContext.SetTranslateFunc(OptionContextHandle context, TranslateFunc func, nint data, DestroyNotify destroyNotify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/ThreadPool.Generated.cs(88,58): warning CS8604: Possible null reference argument for parameter 'func' in 'ThreadPoolOwnedHandle ThreadPool.NewFull(Func func, nint userData, DestroyNotify itemFreeFunc, int maxThreads, bool exclusive, out ErrorOwnedHandle error)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/ThreadPool.Generated.cs(88,99): warning CS8604: Possible null reference argument for parameter 'itemFreeFunc' in 'ThreadPoolOwnedHandle ThreadPool.NewFull(Func func, nint userData, DestroyNotify itemFreeFunc, int maxThreads, bool exclusive, out ErrorOwnedHandle error)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionFunc.CallHandler.Generated.cs(35,40): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionFunc.NotifiedHandler.Generated.cs(49,40): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionHandle.Generated.cs(277,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('CompletionData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionHandle.Generated.cs(282,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('CompletionData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Source.Generated.cs(443,51): warning CS8604: Possible null reference argument for parameter 'func' in 'void Source.SetCallback(SourceHandle source, SourceFunc func, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Source.Generated.cs(443,92): warning CS8604: Possible null reference argument for parameter 'notify' in 'void Source.SetCallback(SourceHandle source, SourceFunc func, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(977,84): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.ChildWatchAdd(int priority, Pid pid, ChildWatchFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(977,129): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.ChildWatchAdd(int priority, Pid pid, ChildWatchFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionFunc.AsyncHandler.Generated.cs(36,40): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionFunc.ForeverHandler.Generated.cs(36,40): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(1237,69): warning CS8604: Possible null reference argument for parameter 'managed' in 'DuplicateFuncCallHandler.DuplicateFuncCallHandler(DuplicateFunc managed)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/TranslateFunc.CallHandler.Generated.cs(36,53): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/TranslateFunc.NotifiedHandler.Generated.cs(50,53): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadHandle.Generated.cs(215,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadHandle.Generated.cs(220,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/TranslateFunc.ForeverHandler.Generated.cs(37,53): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/TranslateFunc.AsyncHandler.Generated.cs(37,53): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadPoolHandle.Generated.cs(243,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadPoolData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadPoolHandle.Generated.cs(248,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadPoolData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadFunctionsHandle.Generated.cs(360,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadFunctionsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadFunctionsHandle.Generated.cs(365,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadFunctionsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/SourceFuncsHandle.Generated.cs(262,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('SourceFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/SourceFuncsHandle.Generated.cs(267,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('SourceFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/SourceCallbackFuncsHandle.Generated.cs(216,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('SourceCallbackFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/SourceCallbackFuncsHandle.Generated.cs(221,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('SourceCallbackFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ScannerHandle.Generated.cs(453,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ScannerData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ScannerHandle.Generated.cs(458,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ScannerData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(2989,67): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.IdleAdd(int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(2989,112): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.IdleAdd(int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/PrivateHandle.Generated.cs(195,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('PrivateData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/PrivateHandle.Generated.cs(200,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('PrivateData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3117,100): warning CS8604: Possible null reference argument for parameter 'func' in 'uint Functions.IoAddWatch(IOChannelHandle channel, int priority, IOCondition condition, IOFunc func, nint userData, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3117,141): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.IoAddWatch(IOChannelHandle channel, int priority, IOCondition condition, IOFunc func, nint userData, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3348,97): warning CS8604: Possible null reference argument for parameter 'logFunc' in 'uint Functions.LogSetHandler(NullableUtf8StringHandle logDomain, LogLevelFlags logLevels, LogFunc logFunc, nint userData, DestroyNotify destroy)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3348,141): warning CS8604: Possible null reference argument for parameter 'destroy' in 'uint Functions.LogSetHandler(NullableUtf8StringHandle logDomain, LogLevelFlags logLevels, LogFunc logFunc, nint userData, DestroyNotify destroy)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3362,46): warning CS8604: Possible null reference argument for parameter 'func' in 'void Functions.LogSetWriterFunc(LogWriterFunc func, nint userData, DestroyNotify userDataFree)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3362,87): warning CS8604: Possible null reference argument for parameter 'userDataFree' in 'void Functions.LogSetWriterFunc(LogWriterFunc func, nint userData, DestroyNotify userDataFree)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MemVTableHandle.Generated.cs(240,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('MemVTableData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MemVTableHandle.Generated.cs(245,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('MemVTableData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MarkupParserHandle.Generated.cs(232,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('MarkupParserData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MarkupParserHandle.Generated.cs(237,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('MarkupParserData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MainLoopSynchronizationContext.cs(27,60): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.IdleAdd(int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MainLoopSynchronizationContext.cs(27,95): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.IdleAdd(int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/IOFuncsHandle.Generated.cs(256,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('IOFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/IOFuncsHandle.Generated.cs(261,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('IOFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/HookListHandle.Generated.cs(311,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('HookListData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/HookListHandle.Generated.cs(316,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('HookListData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/HookHandle.Generated.cs(328,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('HookData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/HookHandle.Generated.cs(333,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('HookData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6142,75): warning CS8604: Possible null reference argument for parameter 'testFunc' in 'void Functions.TestAddDataFuncFull(NonNullableUtf8StringHandle testpath, nint testData, TestDataFunc testFunc, DestroyNotify dataFreeFunc)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6142,107): warning CS8604: Possible null reference argument for parameter 'dataFreeFunc' in 'void Functions.TestAddDataFuncFull(NonNullableUtf8StringHandle testpath, nint testData, TestDataFunc testFunc, DestroyNotify dataFreeFunc)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6868,83): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.TimeoutAdd(int priority, uint interval, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6868,128): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.TimeoutAdd(int priority, uint interval, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6884,97): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.TimeoutAddSeconds(int priority, uint interval, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6884,142): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.TimeoutAddSeconds(int priority, uint interval, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+  GLib-2.0 -> /work/gircore/src/Libs/GLib-2.0/bin/Release/net10.0/GLib-2.0.dll
+
+Build succeeded.
+
+/work/gircore/src/Libs/GLib-2.0/Public/Uri.Generated.cs(563,15): warning CS0114: 'Uri.ToString()' hides inherited member 'object.ToString()'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Variant.Generated.cs(755,25): warning CS0108: 'Variant.GetType()' hides inherited member 'object.GetType()'. Use the new keyword if hiding was intended. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/MainContext.Generated.cs(205,65): warning CS8604: Possible null reference argument for parameter 'function' in 'void MainContext.InvokeFull(MainContextHandle context, int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/MainContext.Generated.cs(205,110): warning CS8604: Possible null reference argument for parameter 'notify' in 'void MainContext.InvokeFull(MainContextHandle context, int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/OptionGroup.Generated.cs(78,61): warning CS8604: Possible null reference argument for parameter 'func' in 'void OptionGroup.SetTranslateFunc(OptionGroupHandle group, TranslateFunc func, nint data, DestroyNotify destroyNotify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/OptionGroup.Generated.cs(78,102): warning CS8604: Possible null reference argument for parameter 'destroyNotify' in 'void OptionGroup.SetTranslateFunc(OptionGroupHandle group, TranslateFunc func, nint data, DestroyNotify destroyNotify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/PtrArray.Generated.cs(71,61): warning CS8604: Possible null reference argument for parameter 'managed' in 'CopyFuncCallHandler.CopyFuncCallHandler(CopyFunc managed)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/PtrArray.Generated.cs(85,61): warning CS8604: Possible null reference argument for parameter 'managed' in 'CopyFuncCallHandler.CopyFuncCallHandler(CopyFunc managed)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/OptionContext.Generated.cs(264,63): warning CS8604: Possible null reference argument for parameter 'func' in 'void OptionContext.SetTranslateFunc(OptionContextHandle context, TranslateFunc func, nint data, DestroyNotify destroyNotify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/OptionContext.Generated.cs(264,104): warning CS8604: Possible null reference argument for parameter 'destroyNotify' in 'void OptionContext.SetTranslateFunc(OptionContextHandle context, TranslateFunc func, nint data, DestroyNotify destroyNotify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/ThreadPool.Generated.cs(88,58): warning CS8604: Possible null reference argument for parameter 'func' in 'ThreadPoolOwnedHandle ThreadPool.NewFull(Func func, nint userData, DestroyNotify itemFreeFunc, int maxThreads, bool exclusive, out ErrorOwnedHandle error)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/ThreadPool.Generated.cs(88,99): warning CS8604: Possible null reference argument for parameter 'itemFreeFunc' in 'ThreadPoolOwnedHandle ThreadPool.NewFull(Func func, nint userData, DestroyNotify itemFreeFunc, int maxThreads, bool exclusive, out ErrorOwnedHandle error)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionFunc.CallHandler.Generated.cs(35,40): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionFunc.NotifiedHandler.Generated.cs(49,40): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionHandle.Generated.cs(277,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('CompletionData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionHandle.Generated.cs(282,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('CompletionData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Source.Generated.cs(443,51): warning CS8604: Possible null reference argument for parameter 'func' in 'void Source.SetCallback(SourceHandle source, SourceFunc func, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Source.Generated.cs(443,92): warning CS8604: Possible null reference argument for parameter 'notify' in 'void Source.SetCallback(SourceHandle source, SourceFunc func, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(977,84): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.ChildWatchAdd(int priority, Pid pid, ChildWatchFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(977,129): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.ChildWatchAdd(int priority, Pid pid, ChildWatchFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionFunc.AsyncHandler.Generated.cs(36,40): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/CompletionFunc.ForeverHandler.Generated.cs(36,40): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(1237,69): warning CS8604: Possible null reference argument for parameter 'managed' in 'DuplicateFuncCallHandler.DuplicateFuncCallHandler(DuplicateFunc managed)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/TranslateFunc.CallHandler.Generated.cs(36,53): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/TranslateFunc.NotifiedHandler.Generated.cs(50,53): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadHandle.Generated.cs(215,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadHandle.Generated.cs(220,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/TranslateFunc.ForeverHandler.Generated.cs(37,53): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/TranslateFunc.AsyncHandler.Generated.cs(37,53): warning CS8600: Converting null literal or possible null value to non-nullable type. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadPoolHandle.Generated.cs(243,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadPoolData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadPoolHandle.Generated.cs(248,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadPoolData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadFunctionsHandle.Generated.cs(360,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadFunctionsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ThreadFunctionsHandle.Generated.cs(365,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ThreadFunctionsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/SourceFuncsHandle.Generated.cs(262,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('SourceFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/SourceFuncsHandle.Generated.cs(267,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('SourceFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/SourceCallbackFuncsHandle.Generated.cs(216,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('SourceCallbackFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/SourceCallbackFuncsHandle.Generated.cs(221,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('SourceCallbackFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ScannerHandle.Generated.cs(453,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ScannerData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/ScannerHandle.Generated.cs(458,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('ScannerData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(2989,67): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.IdleAdd(int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(2989,112): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.IdleAdd(int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/PrivateHandle.Generated.cs(195,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('PrivateData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/PrivateHandle.Generated.cs(200,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('PrivateData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3117,100): warning CS8604: Possible null reference argument for parameter 'func' in 'uint Functions.IoAddWatch(IOChannelHandle channel, int priority, IOCondition condition, IOFunc func, nint userData, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3117,141): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.IoAddWatch(IOChannelHandle channel, int priority, IOCondition condition, IOFunc func, nint userData, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3348,97): warning CS8604: Possible null reference argument for parameter 'logFunc' in 'uint Functions.LogSetHandler(NullableUtf8StringHandle logDomain, LogLevelFlags logLevels, LogFunc logFunc, nint userData, DestroyNotify destroy)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3348,141): warning CS8604: Possible null reference argument for parameter 'destroy' in 'uint Functions.LogSetHandler(NullableUtf8StringHandle logDomain, LogLevelFlags logLevels, LogFunc logFunc, nint userData, DestroyNotify destroy)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3362,46): warning CS8604: Possible null reference argument for parameter 'func' in 'void Functions.LogSetWriterFunc(LogWriterFunc func, nint userData, DestroyNotify userDataFree)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(3362,87): warning CS8604: Possible null reference argument for parameter 'userDataFree' in 'void Functions.LogSetWriterFunc(LogWriterFunc func, nint userData, DestroyNotify userDataFree)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MemVTableHandle.Generated.cs(240,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('MemVTableData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MemVTableHandle.Generated.cs(245,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('MemVTableData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MarkupParserHandle.Generated.cs(232,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('MarkupParserData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MarkupParserHandle.Generated.cs(237,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('MarkupParserData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MainLoopSynchronizationContext.cs(27,60): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.IdleAdd(int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/MainLoopSynchronizationContext.cs(27,95): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.IdleAdd(int priority, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/IOFuncsHandle.Generated.cs(256,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('IOFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/IOFuncsHandle.Generated.cs(261,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('IOFuncsData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/HookListHandle.Generated.cs(311,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('HookListData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/HookListHandle.Generated.cs(316,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('HookListData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/HookHandle.Generated.cs(328,20): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('HookData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Internal/HookHandle.Generated.cs(333,27): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('HookData') [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6142,75): warning CS8604: Possible null reference argument for parameter 'testFunc' in 'void Functions.TestAddDataFuncFull(NonNullableUtf8StringHandle testpath, nint testData, TestDataFunc testFunc, DestroyNotify dataFreeFunc)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6142,107): warning CS8604: Possible null reference argument for parameter 'dataFreeFunc' in 'void Functions.TestAddDataFuncFull(NonNullableUtf8StringHandle testpath, nint testData, TestDataFunc testFunc, DestroyNotify dataFreeFunc)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6868,83): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.TimeoutAdd(int priority, uint interval, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6868,128): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.TimeoutAdd(int priority, uint interval, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6884,97): warning CS8604: Possible null reference argument for parameter 'function' in 'uint Functions.TimeoutAddSeconds(int priority, uint interval, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+/work/gircore/src/Libs/GLib-2.0/Public/Functions.Generated.cs(6884,142): warning CS8604: Possible null reference argument for parameter 'notify' in 'uint Functions.TimeoutAddSeconds(int priority, uint interval, SourceFunc function, nint data, DestroyNotify notify)'. [/work/gircore/src/Libs/GLib-2.0/GLib-2.0.csproj::TargetFramework=net10.0]
+    67 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.95
+PHASE 2 OK: GLib-2.0 rebuilt offline from its GIR files
+=== Phase 3: compare the rebuilt GLib-2.0 with the published one
+  Determining projects to restore...
+/work/AssemblyShape/AssemblyShape.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json.
+/work/AssemblyShape/AssemblyShape.csproj : error NU1301:   Resource temporarily unavailable (api.nuget.org:443)
+/work/AssemblyShape/AssemblyShape.csproj : error NU1301:   Resource temporarily unavailable
+/work/AssemblyShape/AssemblyShape.csproj : warning NU1900: Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.
+  Failed to restore /work/AssemblyShape/AssemblyShape.csproj (in 11.07 sec).
+
+Build FAILED.
+
+/work/AssemblyShape/AssemblyShape.csproj : warning NU1900: Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.
+/work/AssemblyShape/AssemblyShape.csproj : error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json.
+/work/AssemblyShape/AssemblyShape.csproj : error NU1301:   Resource temporarily unavailable (api.nuget.org:443)
+/work/AssemblyShape/AssemblyShape.csproj : error NU1301:   Resource temporarily unavailable
+    1 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:11.48
