@@ -1,0 +1,543 @@
+Fedora's packages: reusing /home/pierr/essais-pinta/pinta-deps-feasibility/fedora-feed
+=== Building the test image (Fedora 45 + .NET 10 and .NET 11 SDKs)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 233B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.fedoraproject.org/fedora:45
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5de5c34767b
+#4 resolve registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5de5c34767b 0.1s done
+#4 CACHED
+
+#5 [2/2] RUN dnf -y install dotnet-sdk-10.0 dotnet-sdk-11.0 git unzip findutils tar gzip cpio && dnf clean all
+#5 -1.722 Updating and loading repositories:
+#5 -1.342  Fedora 45 openh264 (From Cisco) - x86_ 100% |  16.9 KiB/s |   5.3 KiB |  00m00s
+#5 -0.898  Fedora 45 - x86_64 - Updates           100% |   9.0 MiB/s |   6.7 MiB |  00m01s
+#5 2.359  Fedora 45 - x86_64                     100% |   9.2 MiB/s |  36.9 MiB |  00m04s
+#5 4.143 Repositories loaded.
+#5 5.263 Package "findutils-1:4.11.0-2.fc45.x86_64" is already installed.
+#5 5.263 Package "tar-2:1.35-10.fc45.x86_64" is already installed.
+#5 5.263 Package "gzip-1.14-4.fc45.x86_64" is already installed.
+#5 5.263 
+#5 5.263 Package                         Arch   Version                   Repository      Size
+#5 5.263 Installing:
+#5 5.263  cpio                           x86_64 0:2.15-10.fc45            fedora       1.1 MiB
+#5 5.263  dotnet-sdk-10.0                x86_64 0:10.0.115-1.fc45         updates    239.3 MiB
+#5 5.263  dotnet-sdk-11.0                x86_64 0:11.0.100-1.fc45         updates    262.6 MiB
+#5 5.263  git                            x86_64 0:2.56.1-1.fc45           updates     57.7 KiB
+#5 5.263  unzip                          x86_64 0:6.0-71.fc45             fedora     441.8 KiB
+#5 5.263 Installing dependencies:
+#5 5.263  aspnetcore-runtime-10.0        x86_64 0:10.0.15-1.fc45          updates     23.0 MiB
+#5 5.263  aspnetcore-runtime-11.0        x86_64 0:11.0.0-1.fc45           updates     23.2 MiB
+#5 5.263  aspnetcore-targeting-pack-10.0 x86_64 0:10.0.15-1.fc45          updates     45.2 MiB
+#5 5.263  aspnetcore-targeting-pack-11.0 x86_64 0:11.0.0-1.fc45           updates     46.4 MiB
+#5 5.263  dotnet-apphost-pack-10.0       x86_64 0:10.0.15-1.fc45          updates     11.6 MiB
+#5 5.263  dotnet-apphost-pack-11.0       x86_64 0:11.0.0-1.fc45           updates      9.4 MiB
+#5 5.263  dotnet-host                    x86_64 0:11.0.0-1.fc45           updates    258.0 KiB
+#5 5.263  dotnet-hostfxr-10.0            x86_64 0:10.0.15-1.fc45          updates    307.9 KiB
+#5 5.263  dotnet-hostfxr-11.0            x86_64 0:11.0.0-1.fc45           updates    327.3 KiB
+#5 5.263  dotnet-runtime-10.0            x86_64 0:10.0.15-1.fc45          updates     71.5 MiB
+#5 5.263  dotnet-runtime-11.0            x86_64 0:11.0.0-1.fc45           updates     73.2 MiB
+#5 5.263  dotnet-targeting-pack-10.0     x86_64 0:10.0.15-1.fc45          updates     38.8 MiB
+#5 5.263  dotnet-targeting-pack-11.0     x86_64 0:11.0.0-1.fc45           updates     41.5 MiB
+#5 5.263  dotnet-templates-10.0          x86_64 0:10.0.115-1.fc45         updates     10.0 MiB
+#5 5.263  dotnet-templates-11.0          x86_64 0:11.0.100-1.fc45         updates     10.1 MiB
+#5 5.263  expat                          x86_64 0:2.9.0-1.fc45            updates    349.6 KiB
+#5 5.263  git-core                       x86_64 0:2.56.1-1.fc45           updates     27.7 MiB
+#5 5.263  git-core-doc                   noarch 0:2.56.1-1.fc45           updates     19.1 MiB
+#5 5.263  groff-base                     x86_64 0:1.24.1-2.fc45           fedora       4.2 MiB
+#5 5.263  less                           x86_64 0:710-2.fc45              updates    488.7 KiB
+#5 5.263  libedit                        x86_64 0:3.1-60.20260512cvs.fc45 fedora     248.3 KiB
+#5 5.263  libgit2_1.9                    x86_64 0:1.9.7-3.fc45            fedora       1.4 MiB
+#5 5.263  libicu                         x86_64 0:78.3-9.fc45             updates     37.8 MiB
+#5 5.263  libssh2                        x86_64 0:1.11.1-10.fc45          fedora     334.6 KiB
+#5 5.263  llhttp                         x86_64 0:9.4.4-1.fc45            updates     97.2 KiB
+#5 5.263  mpdecimal                      x86_64 0:4.0.1-4.fc45            fedora     221.2 KiB
+#5 5.263  ncurses                        x86_64 0:6.6-3.fc45              fedora     611.5 KiB
+#5 5.263  oniguruma                      x86_64 0:6.9.10-5.fc45           fedora     771.0 KiB
+#5 5.263  openssh                        x86_64 0:10.6p1-1.fc45           updates      1.6 MiB
+#5 5.263  openssh-clients                x86_64 0:10.6p1-1.fc45           updates      2.6 MiB
+#5 5.263  openssl3-libs                  x86_64 1:3.5.9-1.fc45            updates      9.2 MiB
+#5 5.263  perl-AutoLoader                noarch 0:5.74-527.fc45           fedora      20.6 KiB
+#5 5.263  perl-B                         x86_64 0:1.92-527.fc45           fedora     513.5 KiB
+#5 5.263  perl-Carp                      noarch 0:1.54-527.fc45           fedora      46.6 KiB
+#5 5.263  perl-Class-Struct              noarch 0:0.68-527.fc45           fedora      25.4 KiB
+#5 5.263  perl-Data-Dumper               x86_64 0:2.192-528.fc45          fedora     115.5 KiB
+#5 5.263  perl-Digest                    noarch 0:1.20-527.fc45           fedora      35.2 KiB
+#5 5.263  perl-Digest-MD5                x86_64 0:2.59-527.fc45           fedora      59.5 KiB
+#5 5.263  perl-DynaLoader                x86_64 0:1.57-527.fc45           fedora      32.1 KiB
+#5 5.263  perl-Encode                    x86_64 4:3.24-527.fc45           fedora       4.7 MiB
+#5 5.263  perl-Errno                     x86_64 0:1.39-527.fc45           fedora       8.4 KiB
+#5 5.263  perl-Error                     noarch 1:0.17030-4.fc45          fedora      76.8 KiB
+#5 5.263  perl-Exporter                  noarch 0:5.79-527.fc45           fedora      54.2 KiB
+#5 5.263  perl-Fcntl                     x86_64 0:1.20-527.fc45           fedora      44.7 KiB
+#5 5.263  perl-File-Basename             noarch 0:2.86-527.fc45           fedora      14.0 KiB
+#5 5.263  perl-File-Path                 noarch 0:2.18-527.fc45           fedora      63.4 KiB
+#5 5.263  perl-File-Temp                 noarch 1:0.231.200-527.fc45      fedora     163.7 KiB
+#5 5.263  perl-File-stat                 noarch 0:1.15-527.fc45           fedora      13.7 KiB
+#5 5.263  perl-FileHandle                noarch 0:2.05-527.fc45           fedora       9.4 KiB
+#5 5.263  perl-Getopt-Long               noarch 1:2.58-527.fc45           fedora     144.5 KiB
+#5 5.263  perl-Getopt-Std                noarch 0:1.15-527.fc45           fedora      12.5 KiB
+#5 5.263  perl-Git                       noarch 0:2.56.1-1.fc45           updates     64.4 KiB
+#5 5.263  perl-HTTP-Tiny                 noarch 0:0.096-528.fc45          fedora     162.4 KiB
+#5 5.263  perl-IO                        x86_64 0:1.56-527.fc45           fedora     147.3 KiB
+#5 5.263  perl-IO-Socket-IP              noarch 0:0.44-527.fc45           fedora     100.5 KiB
+#5 5.263  perl-IO-Socket-SSL             noarch 0:2.099-2.fc45            fedora     726.9 KiB
+#5 5.263  perl-IPC-Open3                 noarch 0:1.24-527.fc45           fedora      27.7 KiB
+#5 5.263  perl-MIME-Base32               noarch 0:1.303-26.fc45           fedora      30.7 KiB
+#5 5.263  perl-MIME-Base64               x86_64 0:3.16-527.fc45           fedora      41.9 KiB
+#5 5.263  perl-Net-SSLeay                x86_64 0:1.96-5.fc45             fedora       1.3 MiB
+#5 5.263  perl-POSIX                     x86_64 0:2.26-527.fc45           fedora     229.3 KiB
+#5 5.263  perl-PathTools                 x86_64 0:3.95-527.fc45           fedora     180.0 KiB
+#5 5.263  perl-Pod-Escapes               noarch 1:1.07-527.fc45           fedora      24.9 KiB
+#5 5.263  perl-Pod-Perldoc               noarch 0:3.28.01-527.fc45        fedora     163.8 KiB
+#5 5.263  perl-Pod-Simple                noarch 1:3.48-527.fc45           fedora     565.2 KiB
+#5 5.263  perl-Pod-Usage                 noarch 4:2.05-527.fc45           fedora      86.3 KiB
+#5 5.263  perl-Scalar-List-Utils         x86_64 5:1.70-527.fc45           fedora     144.8 KiB
+#5 5.263  perl-SelectSaver               noarch 0:1.03-527.fc45           fedora       2.1 KiB
+#5 5.263  perl-Socket                    x86_64 4:2.043-1.fc45            fedora     121.7 KiB
+#5 5.263  perl-Storable                  x86_64 1:3.41-527.fc45           fedora     234.9 KiB
+#5 5.263  perl-Symbol                    noarch 0:1.09-527.fc45           fedora       6.8 KiB
+#5 5.263  perl-Term-ANSIColor            noarch 0:5.01-527.fc45           fedora      97.5 KiB
+#5 5.263  perl-Term-Cap                  noarch 0:1.18-527.fc45           fedora      29.3 KiB
+#5 5.263  perl-TermReadKey               x86_64 0:2.38-29.fc45            fedora      63.8 KiB
+#5 5.263  perl-Text-ParseWords           noarch 0:3.31-527.fc45           fedora      13.6 KiB
+#5 5.263  perl-Text-Tabs+Wrap            noarch 0:2024.001-527.fc45       fedora      22.6 KiB
+#5 5.263  perl-Time-HiRes                x86_64 4:1.9780-527.fc45         fedora     115.6 KiB
+#5 5.263  perl-Time-Local                noarch 2:1.350-527.fc45          fedora      69.0 KiB
+#5 5.263  perl-URI                       noarch 0:5.40-1.fc45             updates    278.2 KiB
+#5 5.263  perl-Unicode-Normalize         x86_64 0:1.32-527.fc45           fedora     486.1 KiB
+#5 5.263  perl-base                      noarch 0:2.27-527.fc45           fedora      12.6 KiB
+#5 5.263  perl-constant                  noarch 0:1.33-528.fc45           fedora      26.3 KiB
+#5 5.263  perl-if                        noarch 0:0.61.000-527.fc45       fedora       5.8 KiB
+#5 5.263  perl-interpreter               x86_64 4:5.44.0-527.fc45         fedora     119.8 KiB
+#5 5.263  perl-lib                       x86_64 0:0.65-527.fc45           fedora       8.5 KiB
+#5 5.263  perl-libnet                    noarch 0:3.17-1.fc45             updates    292.8 KiB
+#5 5.263  perl-libs                      x86_64 4:5.44.0-527.fc45         fedora      12.0 MiB
+#5 5.263  perl-locale                    noarch 0:1.13-527.fc45           fedora       6.1 KiB
+#5 5.263  perl-mro                       x86_64 0:1.30-527.fc45           fedora      41.4 KiB
+#5 5.264  perl-overload                  noarch 0:1.40-527.fc45           fedora      71.6 KiB
+#5 5.264  perl-overloading               noarch 0:0.03-527.fc45           fedora       4.8 KiB
+#5 5.264  perl-parent                    noarch 1:0.244-527.fc45          fedora      10.3 KiB
+#5 5.264  perl-podlators                 noarch 1:6.1.1-1.fc45            fedora     327.2 KiB
+#5 5.264  perl-vars                      noarch 0:1.05-527.fc45           fedora       3.9 KiB
+#5 5.264  python-pip-wheel               noarch 0:26.1.2-5.fc45           fedora       1.2 MiB
+#5 5.264  python3                        x86_64 0:3.15.2-1.fc45           updates     28.7 KiB
+#5 5.264  python3-libs                   x86_64 0:3.15.2-1.fc45           updates     48.3 MiB
+#5 5.264 Installing weak dependencies:
+#5 5.264  7zip                           x86_64 0:26.06-1.fc45            updates      3.3 MiB
+#5 5.264  bat                            x86_64 0:0.26.1-4.fc45           fedora       5.3 MiB
+#5 5.264  icu-tzdata                     noarch 0:2026f-1.fc45            updates      1.2 MiB
+#5 5.264  less-color                     x86_64 0:710-2.fc45              updates      2.4 KiB
+#5 5.264  perl-NDBM_File                 x86_64 0:1.18-527.fc45           fedora      28.3 KiB
+#5 5.264  python-unversioned-command     noarch 0:3.15.2-1.fc45           updates     23.0   B
+#5 5.264  python3-html2text              noarch 0:2025.4.15-8.fc45        fedora     290.6 KiB
+#5 5.264 
+#5 5.264 Transaction Summary:
+#5 5.264  Installing:       109 packages
+#5 5.264 
+#5 5.264 Total size of inbound packages is 304 MiB. Need to download 304 MiB.
+#5 5.264 After this operation, 1 GiB extra will be used (install 1 GiB, remove 0 B).
+#5 5.358 [  1/109] unzip-0:6.0-71.fc45.x86_64    100% |   3.7 MiB/s | 199.6 KiB |  00m00s
+#5 5.366 [  2/109] cpio-0:2.15-10.fc45.x86_64    100% |   4.7 MiB/s | 292.5 KiB |  00m00s
+#5 13.41 [  3/109] dotnet-sdk-11.0-0:11.0.100-1. 100% |  10.5 MiB/s |  85.0 MiB |  00m08s
+#5 13.44 [  4/109] aspnetcore-targeting-pack-11. 100% | 442.8 KiB/s |   3.5 MiB |  00m08s
+#5 13.93 [  5/109] aspnetcore-runtime-11.0-0:11. 100% | 977.9 KiB/s |   8.2 MiB |  00m09s
+#5 14.13 [  6/109] dotnet-apphost-pack-11.0-0:11 100% |   4.9 MiB/s |   3.5 MiB |  00m01s
+#5 16.50 [  7/109] dotnet-runtime-11.0-0:11.0.0- 100% |   8.4 MiB/s |  25.8 MiB |  00m03s
+#5 16.62 [  8/109] dotnet-templates-11.0-0:11.0. 100% |   1.1 MiB/s |   2.8 MiB |  00m02s
+#5 16.85 [  9/109] dotnet-targeting-pack-11.0-0: 100% |   1.2 MiB/s |   3.4 MiB |  00m03s
+#5 16.85 [ 10/109] dotnet-hostfxr-11.0-0:11.0.0- 100% | 430.3 KiB/s | 151.5 KiB |  00m00s
+#5 16.86 [ 11/109] dotnet-host-0:11.0.0-1.fc45.x 100% | 898.5 KiB/s | 216.5 KiB |  00m00s
+#5 20.40 [ 12/109] aspnetcore-targeting-pack-10. 100% |   1.0 MiB/s |   3.5 MiB |  00m04s
+#5 20.96 [ 13/109] aspnetcore-runtime-10.0-0:10. 100% |   2.0 MiB/s |   8.1 MiB |  00m04s
+#5 25.48 [ 14/109] dotnet-apphost-pack-10.0-0:10 100% | 802.1 KiB/s |   4.0 MiB |  00m05s
+#5 25.78 [ 15/109] dotnet-sdk-10.0-0:10.0.115-1. 100% |   8.3 MiB/s |  73.8 MiB |  00m09s
+#5 26.13 [ 16/109] dotnet-runtime-10.0-0:10.0.15 100% |   4.8 MiB/s |  24.9 MiB |  00m05s
+#5 26.29 [ 17/109] dotnet-targeting-pack-10.0-0: 100% |   3.8 MiB/s |   3.1 MiB |  00m01s
+#5 26.52 [ 18/109] dotnet-templates-10.0-0:10.0. 100% |   3.8 MiB/s |   2.8 MiB |  00m01s
+#5 26.53 [ 19/109] dotnet-hostfxr-10.0-0:10.0.15 100% | 360.0 KiB/s | 142.9 KiB |  00m00s
+#5 26.53 [ 20/109] git-0:2.56.1-1.fc45.x86_64    100% | 176.7 KiB/s |  41.2 KiB |  00m00s
+#5 26.89 [ 21/109] perl-Git-0:2.56.1-1.fc45.noar 100% | 103.2 KiB/s |  37.7 KiB |  00m00s
+#5 26.92 [ 22/109] git-core-0:2.56.1-1.fc45.x86_ 100% |  14.5 MiB/s |   5.8 MiB |  00m00s
+#5 27.12 [ 23/109] git-core-doc-0:2.56.1-1.fc45. 100% |   5.4 MiB/s |   3.2 MiB |  00m01s
+#5 27.12 [ 24/109] perl-File-Basename-0:2.86-527 100% |  74.5 KiB/s |  16.8 KiB |  00m00s
+#5 27.12 [ 25/109] perl-Getopt-Long-1:2.58-527.f 100% | 311.3 KiB/s |  63.2 KiB |  00m00s
+#5 27.14 [ 26/109] perl-IPC-Open3-0:1.24-527.fc4 100% |   1.4 MiB/s |  23.7 KiB |  00m00s
+#5 27.15 [ 27/109] perl-PathTools-0:3.95-527.fc4 100% |   3.4 MiB/s |  88.0 KiB |  00m00s
+#5 27.15 [ 28/109] perl-TermReadKey-0:2.38-29.fc 100% |   1.4 MiB/s |  35.1 KiB |  00m00s
+#5 27.16 [ 29/109] perl-interpreter-4:5.44.0-527 100% |   3.2 MiB/s |  72.7 KiB |  00m00s
+#5 27.16 [ 30/109] perl-lib-0:0.65-527.fc45.x86_ 100% |   1.0 MiB/s |  14.6 KiB |  00m00s
+#5 27.17 [ 31/109] perl-Error-1:0.17030-4.fc45.n 100% |   2.6 MiB/s |  40.4 KiB |  00m00s
+#5 27.17 [ 32/109] perl-Exporter-0:5.79-527.fc45 100% |   2.0 MiB/s |  30.6 KiB |  00m00s
+#5 27.18 [ 33/109] perl-constant-0:1.33-528.fc45 100% |   1.5 MiB/s |  22.7 KiB |  00m00s
+#5 27.18 [ 34/109] perl-Carp-0:1.54-527.fc45.noa 100% |   1.9 MiB/s |  28.6 KiB |  00m00s
+#5 27.19 [ 35/109] perl-Pod-Usage-4:2.05-527.fc4 100% |   2.2 MiB/s |  40.4 KiB |  00m00s
+#5 27.19 [ 36/109] perl-Text-ParseWords-0:3.31-5 100% | 899.5 KiB/s |  16.2 KiB |  00m00s
+#5 27.20 [ 37/109] perl-base-0:2.27-527.fc45.noa 100% |   1.0 MiB/s |  15.9 KiB |  00m00s
+#5 27.21 [ 38/109] perl-overload-0:1.40-527.fc45 100% |   2.3 MiB/s |  45.2 KiB |  00m00s
+#5 27.21 [ 39/109] perl-Fcntl-0:1.20-527.fc45.x8 100% |   1.4 MiB/s |  29.4 KiB |  00m00s
+#5 27.22 [ 40/109] perl-IO-0:1.56-527.fc45.x86_6 100% |   3.1 MiB/s |  83.0 KiB |  00m00s
+#5 27.25 [ 41/109] perl-POSIX-0:2.26-527.fc45.x8 100% |   2.9 MiB/s |  96.6 KiB |  00m00s
+#5 27.25 [ 42/109] perl-Symbol-0:1.09-527.fc45.n 100% | 434.0 KiB/s |  13.9 KiB |  00m00s
+#5 27.25 [ 43/109] perl-Errno-0:1.39-527.fc45.x8 100% | 562.9 KiB/s |  14.6 KiB |  00m00s
+#5 27.27 [ 44/109] perl-Scalar-List-Utils-5:1.70 100% |   3.7 MiB/s |  75.1 KiB |  00m00s
+#5 27.45 [ 45/109] perl-libs-4:5.44.0-527.fc45.x 100% |  13.1 MiB/s |   2.6 MiB |  00m00s
+#5 27.45 [ 46/109] perl-vars-0:1.05-527.fc45.noa 100% |  68.9 KiB/s |  12.7 KiB |  00m00s
+#5 27.45 [ 47/109] perl-DynaLoader-0:1.57-527.fc 100% | 125.9 KiB/s |  25.7 KiB |  00m00s
+#5 27.48 [ 48/109] perl-Pod-Perldoc-0:3.28.01-52 100% |   3.3 MiB/s |  84.7 KiB |  00m00s
+#5 27.48 [ 49/109] perl-podlators-1:6.1.1-1.fc45 100% |   4.5 MiB/s | 132.4 KiB |  00m00s
+#5 27.48 [ 50/109] perl-mro-0:1.30-527.fc45.x86_ 100% |   1.0 MiB/s |  29.5 KiB |  00m00s
+#5 27.49 [ 51/109] perl-overloading-0:0.03-527.f 100% | 696.3 KiB/s |  12.5 KiB |  00m00s
+#5 27.50 [ 52/109] perl-File-stat-0:1.15-527.fc4 100% |   1.1 MiB/s |  17.2 KiB |  00m00s
+#5 27.50 [ 53/109] perl-SelectSaver-0:1.03-527.f 100% | 756.1 KiB/s |  11.3 KiB |  00m00s
+#5 27.51 [ 54/109] perl-Socket-4:2.043-1.fc45.x8 100% |   3.6 MiB/s |  55.6 KiB |  00m00s
+#5 27.51 [ 55/109] perl-locale-0:1.13-527.fc45.n 100% | 879.0 KiB/s |  13.2 KiB |  00m00s
+#5 27.61 [ 56/109] groff-base-0:1.24.1-2.fc45.x8 100% |  11.1 MiB/s |   1.2 MiB |  00m00s
+#5 27.61 [ 57/109] perl-File-Temp-1:0.231.200-52 100% | 586.9 KiB/s |  59.3 KiB |  00m00s
+#5 27.61 [ 58/109] perl-HTTP-Tiny-0:0.096-528.fc 100% | 572.1 KiB/s |  58.4 KiB |  00m00s
+#5 27.64 [ 59/109] perl-Pod-Simple-1:3.48-527.fc 100% |   7.2 MiB/s | 222.0 KiB |  00m00s
+#5 27.64 [ 60/109] perl-parent-1:0.244-527.fc45. 100% | 507.9 KiB/s |  14.7 KiB |  00m00s
+#5 27.65 [ 61/109] perl-Term-ANSIColor-0:5.01-52 100% |   1.5 MiB/s |  47.3 KiB |  00m00s
+#5 27.65 [ 62/109] perl-Term-Cap-0:1.18-527.fc45 100% |   1.6 MiB/s |  21.7 KiB |  00m00s
+#5 27.66 [ 63/109] perl-Class-Struct-0:0.68-527. 100% |   1.4 MiB/s |  21.8 KiB |  00m00s
+#5 27.66 [ 64/109] perl-File-Path-0:2.18-527.fc4 100% |   2.1 MiB/s |  34.8 KiB |  00m00s
+#5 27.69 [ 65/109] perl-IO-Socket-SSL-0:2.099-2. 100% |   6.6 MiB/s | 236.2 KiB |  00m00s
+#5 27.69 [ 66/109] perl-MIME-Base64-0:3.16-527.f 100% | 845.0 KiB/s |  29.6 KiB |  00m00s
+#5 27.72 [ 67/109] perl-Net-SSLeay-0:1.96-5.fc45 100% |   7.0 MiB/s | 378.2 KiB |  00m00s
+#5 27.72 [ 68/109] perl-Time-HiRes-4:1.9780-527. 100% |   2.0 MiB/s |  56.8 KiB |  00m00s
+#5 27.72 [ 69/109] perl-Time-Local-2:1.350-527.f 100% |   1.3 MiB/s |  34.2 KiB |  00m00s
+#5 27.73 [ 70/109] perl-Pod-Escapes-1:1.07-527.f 100% |   1.4 MiB/s |  19.6 KiB |  00m00s
+#5 27.73 [ 71/109] perl-Text-Tabs+Wrap-0:2024.00 100% |   1.4 MiB/s |  21.5 KiB |  00m00s
+#5 27.74 [ 72/109] perl-if-0:0.61.000-527.fc45.n 100% | 912.2 KiB/s |  13.7 KiB |  00m00s
+#5 27.79 [ 73/109] ncurses-0:6.6-3.fc45.x86_64   100% |   7.7 MiB/s | 430.9 KiB |  00m00s
+#5 27.79 [ 74/109] perl-IO-Socket-IP-0:0.44-527. 100% | 764.2 KiB/s |  42.0 KiB |  00m00s
+#5 27.79 [ 75/109] perl-AutoLoader-0:5.74-527.fc 100% | 380.6 KiB/s |  20.9 KiB |  00m00s
+#5 27.87 [ 76/109] perl-Encode-4:3.24-527.fc45.x 100% |  13.3 MiB/s |   1.1 MiB |  00m00s
+#5 27.87 [ 77/109] perl-Getopt-Std-0:1.15-527.fc 100% | 199.4 KiB/s |  15.4 KiB |  00m00s
+#5 27.87 [ 78/109] perl-Storable-1:3.41-527.fc45 100% |   1.3 MiB/s | 100.6 KiB |  00m00s
+#5 27.89 [ 79/109] perl-URI-0:5.40-1.fc45.noarch 100% |   6.7 MiB/s | 151.9 KiB |  00m00s
+#5 27.89 [ 80/109] perl-Data-Dumper-0:2.192-528. 100% |   2.5 MiB/s |  56.4 KiB |  00m00s
+#5 27.89 [ 81/109] perl-MIME-Base32-0:1.303-26.f 100% | 973.8 KiB/s |  20.4 KiB |  00m00s
+#5 27.91 [ 82/109] perl-Unicode-Normalize-0:1.32 100% |   3.8 MiB/s |  73.8 KiB |  00m00s
+#5 27.92 [ 83/109] perl-B-0:1.92-527.fc45.x86_64 100% |   7.1 MiB/s | 181.8 KiB |  00m00s
+#5 27.92 [ 84/109] perl-libnet-0:3.17-1.fc45.noa 100% |   4.2 MiB/s | 129.9 KiB |  00m00s
+#5 27.92 [ 85/109] perl-Digest-MD5-0:2.59-527.fc 100% |   2.3 MiB/s |  35.6 KiB |  00m00s
+#5 27.94 [ 86/109] perl-FileHandle-0:2.05-527.fc 100% | 660.3 KiB/s |  15.2 KiB |  00m00s
+#5 27.94 [ 87/109] perl-Digest-0:1.20-527.fc45.n 100% |   1.3 MiB/s |  24.8 KiB |  00m00s
+#5 27.95 [ 88/109] expat-0:2.9.0-1.fc45.x86_64   100% |   5.1 MiB/s | 136.2 KiB |  00m00s
+#5 27.98 [ 89/109] less-0:710-2.fc45.x86_64      100% |   6.3 MiB/s | 231.7 KiB |  00m00s
+#5 27.81 [ 90/109] openssh-clients-0:10.6p1-1.fc 100% |  -6.0 MiB/s | 830.4 KiB |  00m00s
+#5 25.85 [ 91/109] openssh-0:10.6p1-1.fc45.x86_6 100% | -180.4 KiB/ | 378.9 KiB |  00m02s
+#5 25.85 [ 92/109] libedit-0:3.1-60.20260512cvs. 100% | -51.9 KiB/s | 110.0 KiB |  00m02s
+#5 26.42 [ 93/109] perl-NDBM_File-0:1.18-527.fc4 100% |  39.2 KiB/s |  22.1 KiB |  00m01s
+#5 26.79 [ 94/109] libicu-0:78.3-9.fc45.x86_64   100% | -11.0 MiB/s |  11.1 MiB |  00m01s
+#5 26.99 [ 95/109] openssl3-libs-1:3.5.9-1.fc45. 100% |   2.4 MiB/s |   2.8 MiB |  00m01s
+#5 27.06 [ 96/109] 7zip-0:26.06-1.fc45.x86_64    100% |   2.0 MiB/s |   1.3 MiB |  00m01s
+#5 27.06 [ 97/109] python3-html2text-0:2025.4.15 100% | 298.5 KiB/s |  81.2 KiB |  00m00s
+#5 27.07 [ 98/109] less-color-0:710-2.fc45.x86_6 100% | 139.6 KiB/s |  10.9 KiB |  00m00s
+#5 27.09 [ 99/109] icu-tzdata-0:2026f-1.fc45.noa 100% |   6.2 MiB/s | 198.2 KiB |  00m00s
+#5 27.09 [100/109] python3-0:3.15.2-1.fc45.x86_6 100% |   1.2 MiB/s |  27.9 KiB |  00m00s
+#5 27.54 [101/109] mpdecimal-0:4.0.1-4.fc45.x86_ 100% | 219.4 KiB/s |  98.5 KiB |  00m00s
+#5 27.98 [102/109] python3-libs-0:3.15.2-1.fc45. 100% |  12.4 MiB/s |  11.2 MiB |  00m01s
+#5 28.02 [103/109] python-pip-wheel-0:26.1.2-5.f 100% |   1.3 MiB/s |   1.2 MiB |  00m01s
+#5 28.21 [104/109] bat-0:0.26.1-4.fc45.x86_64    100% |   3.7 MiB/s |   2.5 MiB |  00m01s
+#5 28.23 [105/109] libgit2_1.9-0:1.9.7-3.fc45.x8 100% |   2.3 MiB/s | 612.0 KiB |  00m00s
+#5 28.24 [106/109] oniguruma-0:6.9.10-5.fc45.x86 100% |   1.0 MiB/s | 223.0 KiB |  00m00s
+#5 28.27 [107/109] libssh2-0:1.11.1-10.fc45.x86_ 100% |   2.5 MiB/s | 148.9 KiB |  00m00s
+#5 28.27 [108/109] python-unversioned-command-0: 100% | 285.3 KiB/s |  10.0 KiB |  00m00s
+#5 28.27 [109/109] llhttp-0:9.4.4-1.fc45.x86_64  100% |   1.3 MiB/s |  38.5 KiB |  00m00s
+#5 28.27 --------------------------------------------------------------------------------
+#5 28.27 [109/109] Total                         100% |  13.2 MiB/s | 304.1 MiB |  00m23s
+#5 28.27 Running transaction
+#5 30.22 [  1/111] Verify package files          100% | 152.0   B/s | 109.0   B |  00m01s
+#5 30.23 [  2/111] Prepare transaction           100% |   2.0 KiB/s | 109.0   B |  00m00s
+#5 30.27 [  3/111] Installing dotnet-host-0:11.0 100% |  12.6 MiB/s | 271.7 KiB |  00m00s
+#5 30.34 [  4/111] Installing libicu-0:78.3-9.fc 100% | 485.2 MiB/s |  37.8 MiB |  00m00s
+#5 30.35 [  5/111] Installing openssl3-libs-1:3. 100% | 438.8 MiB/s |   9.2 MiB |  00m00s
+#5 30.36 [  6/111] Installing less-0:710-2.fc45. 100% |  32.0 MiB/s | 492.0 KiB |  00m00s
+#5 30.38 [  7/111] Installing expat-0:2.9.0-1.fc 100% |  24.5 MiB/s | 351.7 KiB |  00m00s
+#5 30.47 [  8/111] Installing dotnet-apphost-pac 100% | 430.8 MiB/s |  11.6 MiB |  00m00s
+#5 30.48 [  9/111] Installing aspnetcore-targeti 100% | 645.0 MiB/s |  46.4 MiB |  00m00s
+#5 30.56 [ 10/111] Installing dotnet-apphost-pac 100% | 391.1 MiB/s |   9.4 MiB |  00m00s
+#5 30.58 [ 11/111] Installing dotnet-targeting-p 100% | 639.5 MiB/s |  41.6 MiB |  00m00s
+#5 30.58 [ 12/111] Installing dotnet-templates-1 100% | 841.4 MiB/s |  10.1 MiB |  00m00s
+#5 30.68 [ 13/111] Installing dotnet-hostfxr-11. 100% |  80.2 MiB/s | 328.3 KiB |  00m00s
+#5 30.78 [ 14/111] Installing dotnet-runtime-11. 100% | 498.0 MiB/s |  73.2 MiB |  00m00s
+#5 30.78 [ 15/111] Installing aspnetcore-runtime 100% | 447.2 MiB/s |  23.3 MiB |  00m00s
+#5 30.89 [ 16/111] Installing aspnetcore-targeti 100% | 629.6 MiB/s |  45.3 MiB |  00m00s
+#5 30.93 [ 17/111] Installing dotnet-targeting-p 100% | 648.7 MiB/s |  38.9 MiB |  00m00s
+#5 30.93 [ 18/111] Installing dotnet-templates-1 100% | 907.4 MiB/s |  10.0 MiB |  00m00s
+#5 30.99 [ 19/111] Installing dotnet-hostfxr-10. 100% | 100.5 MiB/s | 308.9 KiB |  00m00s
+#5 31.09 [ 20/111] Installing dotnet-runtime-10. 100% | 500.0 MiB/s |  71.5 MiB |  00m00s
+#5 31.13 [ 21/111] Installing aspnetcore-runtime 100% | 411.8 MiB/s |  23.1 MiB |  00m00s
+#5 31.14 [ 22/111] Installing llhttp-0:9.4.4-1.f 100% |  32.1 MiB/s |  98.6 KiB |  00m00s
+#5 31.14 [ 23/111] Installing libssh2-0:1.11.1-1 100% | 109.5 MiB/s | 336.3 KiB |  00m00s
+#5 31.15 [ 24/111] Installing libgit2_1.9-0:1.9. 100% | 233.3 MiB/s |   1.4 MiB |  00m00s
+#5 31.15 [ 25/111] Installing oniguruma-0:6.9.10 100% | 188.7 MiB/s | 773.1 KiB |  00m00s
+#5 31.16 [ 26/111] Installing python-pip-wheel-0 100% | 415.5 MiB/s |   1.2 MiB |  00m00s
+#5 31.19 [ 27/111] Installing mpdecimal-0:4.0.1- 100% |  36.2 MiB/s | 222.7 KiB |  00m00s
+#5 31.32 [ 28/111] Installing python3-libs-0:3.1 100% | 318.2 MiB/s |  48.7 MiB |  00m00s
+#5 31.33 [ 29/111] Installing python3-0:3.15.2-1 100% |   2.0 MiB/s |  30.4 KiB |  00m00s
+#5 31.34 [ 30/111] Installing libedit-0:3.1-60.2 100% |  61.0 MiB/s | 250.0 KiB |  00m00s
+#5 31.36 [ 31/111] Installing openssh-0:10.6p1-1 100% |  94.2 MiB/s |   1.6 MiB |  00m00s
+#5 31.39 [ 32/111] Installing openssh-clients-0: 100% | 103.3 MiB/s |   2.6 MiB |  00m00s
+#5 31.44 [ 33/111] Installing git-core-0:2.56.1- 100% | 533.4 MiB/s |  27.7 MiB |  00m00s
+#5 31.45 [ 34/111] Installing git-core-doc-0:2.5 100% |   1.4 GiB/s |  19.3 MiB |  00m00s
+#5 31.48 [ 35/111] Installing ncurses-0:6.6-3.fc 100% |  30.2 MiB/s | 618.1 KiB |  00m00s
+#5 31.50 [ 36/111] Installing groff-base-0:1.24. 100% | 116.9 MiB/s |   4.2 MiB |  00m00s
+#5 31.50 [ 37/111] Installing perl-Digest-0:1.20 100% |  18.1 MiB/s |  37.0 KiB |  00m00s
+#5 31.51 [ 38/111] Installing perl-Digest-MD5-0: 100% |  20.0 MiB/s |  61.4 KiB |  00m00s
+#5 31.51 [ 39/111] Installing perl-FileHandle-0: 100% |   4.8 MiB/s |   9.8 KiB |  00m00s
+#5 31.51 [ 40/111] Installing perl-B-0:1.92-527. 100% | 168.3 MiB/s | 516.9 KiB |  00m00s
+#5 31.52 [ 41/111] Installing perl-libnet-0:3.17 100% |  97.1 MiB/s | 298.2 KiB |  00m00s
+#5 31.52 [ 42/111] Installing perl-Data-Dumper-0 100% |  57.3 MiB/s | 117.4 KiB |  00m00s
+#5 31.52 [ 43/111] Installing perl-Unicode-Norma 100% | 159.0 MiB/s | 488.4 KiB |  00m00s
+#5 31.53 [ 44/111] Installing perl-MIME-Base32-0 100% |  15.7 MiB/s |  32.2 KiB |  00m00s
+#5 31.53 [ 45/111] Installing perl-URI-0:5.40-1. 100% |  71.3 MiB/s | 292.0 KiB |  00m00s
+#5 31.53 [ 46/111] Installing perl-AutoLoader-0: 100% |  20.5 MiB/s |  21.0 KiB |  00m00s
+#5 31.54 [ 47/111] Installing perl-IO-Socket-IP- 100% |  49.9 MiB/s | 102.3 KiB |  00m00s
+#5 31.54 [ 48/111] Installing perl-IO-Socket-SSL 100% | 238.0 MiB/s | 731.0 KiB |  00m00s
+#5 31.54 [ 49/111] Installing perl-Net-SSLeay-0: 100% | 225.4 MiB/s |   1.4 MiB |  00m00s
+#5 31.55 [ 50/111] Installing perl-if-0:0.61.000 100% |   3.0 MiB/s |   6.2 KiB |  00m00s
+#5 31.55 [ 51/111] Installing perl-Text-Tabs+Wra 100% |  11.7 MiB/s |  23.9 KiB |  00m00s
+#5 31.55 [ 52/111] Installing perl-Pod-Escapes-1 100% |  12.6 MiB/s |  25.9 KiB |  00m00s
+#5 31.55 [ 53/111] Installing perl-Time-Local-2: 100% |  34.5 MiB/s |  70.6 KiB |  00m00s
+#5 31.56 [ 54/111] Installing perl-Time-HiRes-4: 100% |  57.5 MiB/s | 117.7 KiB |  00m00s
+#5 31.56 [ 55/111] Installing perl-File-Path-0:2 100% |  31.5 MiB/s |  64.4 KiB |  00m00s
+#5 31.56 [ 56/111] Installing perl-locale-0:1.13 100% |   6.4 MiB/s |   6.5 KiB |  00m00s
+#5 31.56 [ 57/111] Installing perl-HTTP-Tiny-0:0 100% |  80.3 MiB/s | 164.5 KiB |  00m00s
+#5 31.57 [ 58/111] Installing perl-Pod-Simple-1: 100% | 140.3 MiB/s | 574.8 KiB |  00m00s
+#5 31.57 [ 59/111] Installing perl-File-Temp-1:0 100% |  53.9 MiB/s | 165.5 KiB |  00m00s
+#5 31.57 [ 60/111] Installing perl-Class-Struct- 100% |  12.7 MiB/s |  25.9 KiB |  00m00s
+#5 31.57 [ 61/111] Installing perl-IPC-Open3-0:1 100% |  13.9 MiB/s |  28.5 KiB |  00m00s
+#5 31.58 [ 62/111] Installing perl-Term-Cap-0:1. 100% |  14.9 MiB/s |  30.6 KiB |  00m00s
+#5 31.58 [ 63/111] Installing perl-Term-ANSIColo 100% |  48.4 MiB/s |  99.1 KiB |  00m00s
+#5 31.58 [ 64/111] Installing perl-POSIX-0:2.26- 100% |  75.0 MiB/s | 230.5 KiB |  00m00s
+#5 31.60 [ 65/111] Installing perl-Pod-Perldoc-0 100% |  11.8 MiB/s | 169.4 KiB |  00m00s
+#5 31.61 [ 66/111] Installing perl-podlators-1:6 100% |  24.9 MiB/s | 331.1 KiB |  00m00s
+#5 31.61 [ 67/111] Installing perl-File-stat-0:1 100% |   6.9 MiB/s |  14.2 KiB |  00m00s
+#5 31.61 [ 68/111] Installing perl-Socket-4:2.04 100% |  60.4 MiB/s | 123.8 KiB |  00m00s
+#5 31.62 [ 69/111] Installing perl-SelectSaver-0 100% |   2.5 MiB/s |   2.5 KiB |  00m00s
+#5 31.62 [ 70/111] Installing perl-Symbol-0:1.09 100% |   7.1 MiB/s |   7.3 KiB |  00m00s
+#5 31.63 [ 71/111] Installing perl-Pod-Usage-4:2 100% |   7.1 MiB/s |  87.8 KiB |  00m00s
+#5 31.64 [ 72/111] Installing perl-IO-0:1.56-527 100% |  49.3 MiB/s | 151.5 KiB |  00m00s
+#5 31.64 [ 73/111] Installing perl-overloading-0 100% |   2.7 MiB/s |   5.5 KiB |  00m00s
+#5 31.64 [ 74/111] Installing perl-mro-0:1.30-52 100% |  20.8 MiB/s |  42.5 KiB |  00m00s
+#5 31.64 [ 75/111] Installing perl-Fcntl-0:1.20- 100% |  22.4 MiB/s |  45.8 KiB |  00m00s
+#5 31.64 [ 76/111] Installing perl-base-0:2.27-5 100% |  12.7 MiB/s |  13.0 KiB |  00m00s
+#5 31.65 [ 77/111] Installing perl-Text-ParseWor 100% |  14.2 MiB/s |  14.6 KiB |  00m00s
+#5 31.65 [ 78/111] Installing perl-File-Basename 100% |  14.3 MiB/s |  14.6 KiB |  00m00s
+#5 31.65 [ 79/111] Installing perl-Getopt-Long-1 100% |  71.9 MiB/s | 147.2 KiB |  00m00s
+#5 31.65 [ 80/111] Installing perl-Storable-1:3. 100% | 115.5 MiB/s | 236.5 KiB |  00m00s
+#5 31.65 [ 81/111] Installing perl-Getopt-Std-0: 100% |  12.7 MiB/s |  13.0 KiB |  00m00s
+#5 31.66 [ 82/111] Installing perl-MIME-Base64-0 100% |  21.5 MiB/s |  44.1 KiB |  00m00s
+#5 31.66 [ 83/111] Installing perl-parent-1:0.24 100% |  10.7 MiB/s |  11.0 KiB |  00m00s
+#5 31.66 [ 84/111] Installing perl-overload-0:1. 100% |  70.3 MiB/s |  72.0 KiB |  00m00s
+#5 31.66 [ 85/111] Installing perl-vars-0:1.05-5 100% |   4.2 MiB/s |   4.3 KiB |  00m00s
+#5 31.67 [ 86/111] Installing perl-Scalar-List-U 100% |  48.4 MiB/s | 148.6 KiB |  00m00s
+#5 31.67 [ 87/111] Installing perl-Errno-0:1.39- 100% |   8.6 MiB/s |   8.8 KiB |  00m00s
+#5 31.68 [ 88/111] Installing perl-constant-0:1. 100% |  26.8 MiB/s |  27.4 KiB |  00m00s
+#5 31.69 [ 89/111] Installing perl-Encode-4:3.24 100% | 187.8 MiB/s |   4.7 MiB |  00m00s
+#5 31.70 [ 90/111] Installing perl-DynaLoader-0: 100% |  15.9 MiB/s |  32.5 KiB |  00m00s
+#5 31.70 [ 91/111] Installing perl-PathTools-0:3 100% |  60.1 MiB/s | 184.5 KiB |  00m00s
+#5 31.70 [ 92/111] Installing perl-Carp-0:1.54-5 100% |  23.3 MiB/s |  47.7 KiB |  00m00s
+#5 31.71 [ 93/111] Installing perl-Exporter-0:5. 100% |  18.1 MiB/s |  55.5 KiB |  00m00s
+#5 31.75 [ 94/111] Installing perl-libs-4:5.44.0 100% | 257.2 MiB/s |  12.1 MiB |  00m00s
+#5 31.77 [ 95/111] Installing perl-interpreter-4 100% |   9.1 MiB/s | 121.4 KiB |  00m00s
+#5 31.77 [ 96/111] Installing perl-TermReadKey-0 100% |  21.5 MiB/s |  66.1 KiB |  00m00s
+#5 31.77 [ 97/111] Installing perl-lib-0:0.65-52 100% |   8.7 MiB/s |   8.9 KiB |  00m00s
+#5 31.77 [ 98/111] Installing perl-Error-1:0.170 100% |  39.0 MiB/s |  80.0 KiB |  00m00s
+#5 31.78 [ 99/111] Installing git-0:2.56.1-1.fc4 100% |  57.6 MiB/s |  59.0 KiB |  00m00s
+#5 31.78 [100/111] Installing perl-Git-0:2.56.1- 100% |  31.9 MiB/s |  65.4 KiB |  00m00s
+#5 31.78 [101/111] Installing perl-NDBM_File-0:1 100% |  14.4 MiB/s |  29.5 KiB |  00m00s
+#5 31.80 [102/111] Installing python3-html2text- 100% |  20.9 MiB/s | 299.2 KiB |  00m00s
+#5 31.81 [103/111] Installing python-unversioned 100% |  34.5 KiB/s | 424.0   B |  00m00s
+#5 31.91 [104/111] Installing bat-0:0.26.1-4.fc4 100% | 196.1 MiB/s |   5.3 MiB |  00m00s
+#5 32.53 [105/111] Installing dotnet-sdk-10.0-0: 100% | 385.0 MiB/s | 240.2 MiB |  00m01s
+#5 33.13 [106/111] Installing dotnet-sdk-11.0-0: 100% | 393.1 MiB/s | 263.8 MiB |  00m01s
+#5 33.15 [107/111] Installing less-color-0:710-2 100% | 204.0 KiB/s |   2.7 KiB |  00m00s
+#5 33.16 [108/111] Installing icu-tzdata-0:2026f 100% | 234.4 MiB/s |   1.2 MiB |  00m00s
+#5 33.17 [109/111] Installing 7zip-0:26.06-1.fc4 100% | 175.8 MiB/s |   3.3 MiB |  00m00s
+#5 33.19 [110/111] Installing cpio-0:2.15-10.fc4 100% |  78.8 MiB/s |   1.1 MiB |  00m00s
+#5 33.56 [111/111] Installing unzip-0:6.0-71.fc4 100% |   1.2 MiB/s | 445.3 KiB |  00m00s
+#5 33.56 Complete!
+#5 33.59 Removed 18 files, 11 directories (total of 89 MiB). 0 errors occurred.
+#5 DONE 33.6s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 22.1s done
+#6 exporting manifest sha256:86f05980e062579a858484c2e09043dd50f5ad3fe134e438c0faa8a04c1cd00f done
+#6 exporting config sha256:e916f9b3a6b65d71b792cd949db179f8b77fa9b588afecb5262704bf50b6c3e7 done
+#6 exporting attestation manifest sha256:4c61557862fad0fd57215bcbc8384be1b8df124f4be837d12ecc5cb4f0c12ed7 done
+#6 exporting manifest list sha256:d04e430ea2fbd56a28855cbe9668d887556025f13ee54db1c06479cbdd604e05 done
+#6 naming to docker.io/library/gircore-libs-feasibility:fedora45 done
+#6 unpacking to docker.io/library/gircore-libs-feasibility:fedora45
+#6 unpacking to docker.io/library/gircore-libs-feasibility:fedora45 4.5s done
+#6 DONE 24.7s
+=== Phase 1: sources, published packages, Fedora's packages, GirTool's packages (network allowed)
+=== Sources (the commit recorded in the published packages, and the GIR files used with it)
+source gircore: https://github.com/gircore/gir.core @ 7a4bb23b39f3fba529f137e1fec9fcf1446a2af8
+source gir-files: https://github.com/Gir-Core/gir-files.git @ 520c994d143786b6c65e5bffdb6caa7ebcb1eac2
+=== NuGet packages of GirTool (from nuget.org: GirTool with Fedora's packages only is step B)
+microsoft.codeanalysis.analyzers.3.11.0.nupkg
+microsoft.codeanalysis.common.5.0.0.nupkg
+microsoft.codeanalysis.csharp.5.0.0.nupkg
+oneof.3.0.271.nupkg
+serilog.4.3.1.nupkg
+serilog.sinks.console.6.1.1.nupkg
+stronginject.1.4.4.nupkg
+system.commandline.2.0.0-beta4.22272.1.nupkg
+=== Published packages (only to compare the public API)
+published gircore.glib-2.0 0.9.0-preview.2
+published gircore.gobject-2.0 0.9.0-preview.2
+published gircore.gio-2.0 0.9.0-preview.2
+published gircore.cairo-1.0 0.9.0-preview.2
+published gircore.freetype2-2.0 0.9.0-preview.2
+published gircore.harfbuzz-0.0 0.9.0-preview.2
+published gircore.pango-1.0 0.9.0-preview.2
+published gircore.pangocairo-1.0 0.9.0-preview.2
+published gircore.gdkpixbuf-2.0 0.9.0-preview.2
+published gircore.graphene-1.0 0.9.0-preview.2
+published gircore.gdk-4.0 0.9.0-preview.2
+published gircore.gsk-4.0 0.9.0-preview.2
+published gircore.gtk-4.0 0.9.0-preview.2
+published gircore.adw-1 0.9.0-preview.2
+=== Fedora's packages
+reused from test-pinta-deps-fedora.sh: /cache/fedora-feed
+packages in Fedora's source-built artifacts: 713
+PREPARE OK
+=== Phase 2: generate the code, then build the 14 libraries with Fedora's packages only, WITHOUT network
+network check: api.nuget.org is unreachable, as expected
+=== GirTool (built from the nuget.org packages of the prepare phase, see step B)
+GirTool built
+=== Code generation, like gir.core's scripts/GenerateLibs.fsx (29 GIR files)
+generated files: 15053
+hash of all generated files: 98358d699209d943
+=== Patches (a Fedora packager would carry the same ones)
+- /work/fedora-only/src/gircore/properties/GirCore.Integrations.props: Microsoft.CodeAnalysis.CSharp set to 5.0.0-2.26529.108 (the version of the C# compiler in Fedora's .NET 10 SDK, which runs the generators; the published packages used 5.0.0)
+=== Package sources (and nothing else)
+Fedora's source-built packages: 713
+packages inside Fedora's SDK (/usr/lib64/dotnet/library-packs): microsoft.dotnet.ilcompiler.10.0.15 microsoft.dotnet.ilcompiler.11.0.0 microsoft.net.illink.tasks.10.0.15 microsoft.net.illink.tasks.11.0.0 
+SDK used for the libraries: 11.0.100
+=== GLib-2.0 (net10.0)
+published: types=1224 methods=8601 il_bytes=180491 public_members=10387 public_surface=D7F152137BF20133
+rebuilt  : types=1224 methods=8601 il_bytes=180491 public_members=10387 public_surface=D7F152137BF20133 (/work/fedora-only/src/gircore/src/Libs/GLib-2.0/bin/Release/net10.0/GLib-2.0.dll)
+packages used:
+  (none)
+=== GObject-2.0 (net10.0)
+published: types=669 methods=3171 il_bytes=77842 public_members=3903 public_surface=753A4FB5877CDBCE
+rebuilt  : types=669 methods=3171 il_bytes=77842 public_members=3903 public_surface=753A4FB5877CDBCE (/work/fedora-only/src/gircore/src/Libs/GObject-2.0/bin/Release/net10.0/GObject-2.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Gio-2.0 (net10.0)
+published: types=3381 methods=17895 il_bytes=350885 public_members=21510 public_surface=C307A49212180D27
+rebuilt  : types=3381 methods=17895 il_bytes=350885 public_members=21510 public_surface=C307A49212180D27 (/work/fedora-only/src/gircore/src/Libs/Gio-2.0/bin/Release/net10.0/Gio-2.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== cairo-1.0 (net10.0)
+published: types=139 methods=819 il_bytes=13304 public_members=1094 public_surface=233D26D6A22D1C16
+rebuilt  : types=139 methods=819 il_bytes=13304 public_members=1094 public_surface=233D26D6A22D1C16 (/work/fedora-only/src/gircore/src/Libs/cairo-1.0/bin/Release/net10.0/cairo-1.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== freetype2-2.0 (net10.0)
+published: types=34 methods=111 il_bytes=2729 public_members=120 public_surface=4E5AA315C43E7BE6
+rebuilt  : types=34 methods=111 il_bytes=2729 public_members=120 public_surface=4E5AA315C43E7BE6 (/work/fedora-only/src/gircore/src/Libs/freetype2-2.0/bin/Release/net10.0/freetype2-2.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== HarfBuzz-0.0 (net10.0)
+published: types=572 methods=3082 il_bytes=66856 public_members=4424 public_surface=16E7914CBF4EE663
+rebuilt  : types=572 methods=3082 il_bytes=66856 public_members=4424 public_surface=16E7914CBF4EE663 (/work/fedora-only/src/gircore/src/Libs/HarfBuzz-0.0/bin/Release/net10.0/HarfBuzz-0.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Pango-1.0 (net10.0)
+published: types=508 methods=3124 il_bytes=66065 public_members=3896 public_surface=54758FC233A327FF
+rebuilt  : types=508 methods=3124 il_bytes=66065 public_members=3896 public_surface=54758FC233A327FF (/work/fedora-only/src/gircore/src/Libs/Pango-1.0/bin/Release/net10.0/Pango-1.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== PangoCairo-1.0 (net10.0)
+published: types=23 methods=110 il_bytes=2149 public_members=113 public_surface=169D7D9B1ED174B6
+rebuilt  : types=23 methods=110 il_bytes=2149 public_members=113 public_surface=169D7D9B1ED174B6 (/work/fedora-only/src/gircore/src/Libs/PangoCairo-1.0/bin/Release/net10.0/PangoCairo-1.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== GdkPixbuf-2.0 (net10.0)
+published: types=235 methods=1044 il_bytes=28728 public_members=1235 public_surface=C142EEAE962D977A
+rebuilt  : types=235 methods=1044 il_bytes=28728 public_members=1235 public_surface=C142EEAE962D977A (/work/fedora-only/src/gircore/src/Libs/GdkPixbuf-2.0/bin/Release/net10.0/GdkPixbuf-2.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Graphene-1.0 (net10.0)
+published: types=204 methods=1616 il_bytes=29034 public_members=1762 public_surface=8323792A4578878B
+rebuilt  : types=204 methods=1616 il_bytes=29034 public_members=1762 public_surface=8323792A4578878B (/work/fedora-only/src/gircore/src/Libs/Graphene-1.0/bin/Release/net10.0/Graphene-1.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Gdk-4.0 (net10.0)
+published: types=597 methods=3610 il_bytes=64421 public_members=6759 public_surface=BAC88FBF71F56FA3
+rebuilt  : types=597 methods=3610 il_bytes=64421 public_members=6759 public_surface=BAC88FBF71F56FA3 (/work/fedora-only/src/gircore/src/Libs/Gdk-4.0/bin/Release/net10.0/Gdk-4.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Gsk-4.0 (net10.0)
+published: types=328 methods=1566 il_bytes=26759 public_members=1919 public_surface=F0A923A95768DD02
+rebuilt  : types=328 methods=1566 il_bytes=26759 public_members=1919 public_surface=F0A923A95768DD02 (/work/fedora-only/src/gircore/src/Libs/Gsk-4.0/bin/Release/net10.0/Gsk-4.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Gtk-4.0 (net10.0)
+published: types=4440 methods=30127 il_bytes=614335 public_members=34788 public_surface=6E4B595050113268
+rebuilt  : types=4440 methods=30127 il_bytes=614335 public_members=34788 public_surface=6E4B595050113268 (/work/fedora-only/src/gircore/src/Libs/Gtk-4.0/bin/Release/net10.0/Gtk-4.0.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Adw-1 (net10.0)
+published: types=1387 methods=10179 il_bytes=225978 public_members=11334 public_surface=037BA6CFE4483737
+rebuilt  : types=1387 methods=10179 il_bytes=225978 public_members=11334 public_surface=037BA6CFE4483737 (/work/fedora-only/src/gircore/src/Libs/Adw-1/bin/Release/net10.0/Adw-1.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Source generators shipped with GObject-2.0 and Gtk-4.0
+published: types=31 methods=164 il_bytes=8560 public_members=7 public_surface=CD5977B1D413A832
+rebuilt  : types=31 methods=164 il_bytes=8560 public_members=7 public_surface=CD5977B1D413A832 (/work/fedora-only/src/gircore/src/Integrations/GObject-2.0.Integration/bin/Release/net10.0/GObject-2.0.Integration.dll)
+published: types=29 methods=162 il_bytes=7314 public_members=7 public_surface=FD259CB01D36F134
+rebuilt  : types=29 methods=162 il_bytes=7314 public_members=7 public_surface=FD259CB01D36F134 (/work/fedora-only/src/gircore/src/Integrations/Gtk-4.0.Integration/bin/Release/net10.0/Gtk-4.0.Integration.dll)
+
+=== Patches
+- /work/fedora-only/src/gircore/properties/GirCore.Integrations.props: Microsoft.CodeAnalysis.CSharp set to 5.0.0-2.26529.108 (the version of the C# compiler in Fedora's .NET 10 SDK, which runs the generators; the published packages used 5.0.0)
+
+=== Summary (net10.0)
+library                    build   public API packages: Fedora/SDK/rebuilt/other NuGet picked a newer version
+GLib-2.0                   OK      same       0/0/0/0                            0
+GObject-2.0                OK      same       2/0/0/0                            0
+Gio-2.0                    OK      same       2/0/0/0                            0
+cairo-1.0                  OK      same       2/0/0/0                            0
+freetype2-2.0              OK      same       2/0/0/0                            0
+HarfBuzz-0.0               OK      same       2/0/0/0                            0
+Pango-1.0                  OK      same       2/0/0/0                            0
+PangoCairo-1.0             OK      same       2/0/0/0                            0
+GdkPixbuf-2.0              OK      same       2/0/0/0                            0
+Graphene-1.0               OK      same       2/0/0/0                            0
+Gdk-4.0                    OK      same       2/0/0/0                            0
+Gsk-4.0                    OK      same       2/0/0/0                            0
+Gtk-4.0                    OK      same       2/0/0/0                            0
+Adw-1                      OK      same       2/0/0/0                            0
+GObject-2.0.Integration    OK      same       (built with GObject-2.0)
+Gtk-4.0.Integration        OK      same       (built with Gtk-4.0)
+BUILD DONE
+Detailed logs: /home/pierr/essais-pinta/gircore-libs-feasibility/report
