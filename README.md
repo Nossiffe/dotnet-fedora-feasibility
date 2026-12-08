@@ -19,6 +19,7 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
    including GirTool, the tool that generates their code?
 4. Step 4 (8 December 2026): does Pinta build from all these rebuilt packages, with the same result
    as with the packages from nuget.org?
+5. Step 5 (8 December 2026): does the user interface of this Pinta work?
 
 ## Step 1 (7 December 2026)
 
@@ -190,14 +191,38 @@ Limits:
   built with Fedora's packages generates the same files.
 - The rebuilt packages only contain net10.0 assemblies. The published GirCore packages also have
   net11.0 ([GirCore.Libraries.props](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/properties/GirCore.Libraries.props#L4)).
-- I only ran `Pinta --version` in the container. I did not start the user interface: the container
-  has no display.
+- This step only runs `Pinta --version`. Step 5 tests the user interface.
 - Both SDKs are installed in the test image. To build with the .NET 10 SDK, the test writes a
   `global.json` and runs `dotnet` from its folder: the `dotnet` command looks for `global.json` from
   the current folder, not from the project folder
   ([global.json overview](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json)). The
   native launcher then comes from the SDK's `packs` folder
   (Microsoft.NETCore.App.Host.fedora.45-x64, [line 19](results/pinta-from-source-fedora-only.log#L19)), with no NuGet package.
+
+## Step 5: Pinta's user interface (8 December 2026)
+
+[test-pinta-gui.sh](scripts/test-pinta-gui.sh) starts the Pinta built in step 4 with the rebuilt
+packages. It runs in a Fedora 45 container that only has the .NET 10 runtime (no SDK), GTK 4 and
+libadwaita ([log, lines 31-34](results/pinta-gui.log#L31-L34)). The container has no network, Pinta's folder is
+read-only like an installed package, and the window is shown on my Windows 11 desktop with WSLg (X11).
+
+I checked by hand, in two runs:
+
+- the window, the menus, the icons and the text show correctly;
+- the paintbrush, the rectangle, the text tool and the "Add Noise" effect work;
+- I saved the image in a folder mounted from the host, closed it and opened it again: the drawing is
+  the same. The saved files are JPEG images, 800x600 (checked with the `file` command);
+- Pinta closes with exit code 0 ([log, line 47](results/pinta-gui.log#L47)).
+
+The log is from the second run, with the final script.
+
+Limits:
+
+- I only tried a few tools, one effect and one file format.
+- GTK draws with the CPU: the container has no access to the GPU ([log, lines 40-41](results/pinta-gui.log#L40-L41)).
+- The container has no D-Bus session ([log, line 43](results/pinta-gui.log#L43)). Features that use D-Bus were not
+  tested, for example the screenshot, which uses the desktop portal
+  ([NewScreenshotAction.cs](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta/Actions/File/NewScreenshotAction.cs#L139-L141)).
 
 ## What I learned
 
@@ -214,6 +239,9 @@ Limits:
 - A source generator built for netstandard2.0 needs packages that Fedora does not have.
 - For each source generator, I used the Roslyn version of the C# compiler that runs it: Fedora's
   .NET 10 SDK for the GirCore generators used by Pinta, Fedora's .NET 11 SDK for GirTool.
+- With Docker Desktop on WSL, in my first runs, mounting `/mnt/wslg` or `/mnt/wslg/.X11-unix` in a
+  container failed ("timed out waiting for /mnt/wslg to be automounted"). Mounting `/tmp/.X11-unix`
+  works ([log, lines 35-37](results/pinta-gui.log#L35-L37)).
 
 ## About the comparison
 
@@ -231,7 +259,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 ## Not done yet
 
-- Start Pinta's user interface from the build with the rebuilt packages.
+- Test more of Pinta's user interface: other tools, effects and file formats, and the features that
+  use D-Bus.
 - A build in Copr or Koji, from an RPM spec file.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
 
@@ -255,6 +284,9 @@ You need Docker or Podman on x86_64.
 
 # Step 4, from the same folder
 ./scripts/test-pinta-from-source-fedora-only.sh docker 2>&1 | tee pinta-from-source-fedora-only.log
+
+# Step 5, from the same folder, on a desktop with an X11 display (for example WSLg on Windows 11)
+./scripts/test-pinta-gui.sh docker 2>&1 | tee pinta-gui.log
 ```
 
 The GirCore log in `results/` comes from an older version of the script: its last step failed

@@ -1,0 +1,47 @@
+=== Building the image (Fedora 45 + .NET 10 runtime + GTK 4 + libadwaita, no SDK)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 240B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.fedoraproject.org/fedora:45
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5de5c34767b
+#4 resolve registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5de5c34767b 0.0s done
+#4 DONE 0.0s
+
+#5 [2/2] RUN dnf -y install dotnet-runtime-10.0 gtk4 libadwaita adwaita-icon-theme dejavu-sans-fonts && dnf clean all
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 exporting manifest sha256:1bafe8c60def23064f311510d79e714ecb5def9d982738abecf39f90dd27051c done
+#6 exporting config sha256:2910a92833ad7d6ab36871cf4cc17ecdc4e56fe5d4b15e9e9a1ffc7829e28839 done
+#6 exporting attestation manifest sha256:d8c22ff09ca37f83105d0ee3c550e6983b5158b4e9c42069f8dc6fb5647ef55f done
+#6 exporting manifest list sha256:095d08f77c36b335fd5bb065ef8f086b5e8768645ac256ab171e3fc85ef3a751 done
+#6 naming to docker.io/library/pinta-gui-test:fedora45 done
+#6 unpacking to docker.io/library/pinta-gui-test:fedora45 done
+#6 DONE 0.0s
+=== Versions in the image
+Microsoft.NETCore.App 10.0.15 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+gtk4-4.24.2-1.fc45.x86_64
+libadwaita-1.10.0-2.fc45.x86_64
+container engine: Docker Desktop (containerized)
+=== X11 socket folder that the container can use (DISPLAY=:0)
+using /tmp/.X11-unix
+=== Starting Pinta (fedora-only build). Close its window to end the test.
+Images: open and save them in /files (on the host: /home/pierr/essais-pinta/pinta-gui-files)
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(dotnet:1): Gtk-WARNING **: 17:59:21.925: Unable to acquire session bus: Failed to execute child process “dbus-launch” (No such file or directory)
+WARNING: Glycin running without sandbox. Bubblewrap (bwrap) doesn't work in the environment.
+
+(dotnet:1): Gdk-WARNING **: 17:59:35.227: gdk_frame_timings_submitted() called on submitted frame.
+=== Pinta exited with code 0
