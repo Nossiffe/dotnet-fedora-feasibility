@@ -1,0 +1,273 @@
+diff --git a/src/Generation/GirTool/CleanCommand.cs b/src/Generation/GirTool/CleanCommand.cs
+index f6206fd..0f7f61a 100644
+--- a/src/Generation/GirTool/CleanCommand.cs
++++ b/src/Generation/GirTool/CleanCommand.cs
+@@ -1,7 +1,5 @@
+ using System;
+ using System.CommandLine;
+-using System.CommandLine.Binding;
+-using System.CommandLine.Invocation;
+ using System.IO;
+ using System.Linq;
+ 
+@@ -13,24 +11,23 @@ public class CleanCommand : Command
+         name: "clean",
+         description: "Cleans the output directories")
+     {
+-        var target = new Argument<string>(
+-            name: "target",
+-            description: "Target folder to clean of all generated C# files (*.Generated.cs)"
+-        );
+-        AddArgument(target);
++        var target = new Argument<string>("target")
++        {
++            Description = "Target folder to clean of all generated C# files (*.Generated.cs)"
++        };
++        Add(target);
+ 
+-        this.SetHandler(context => Execute(
+-            folder: context.ParseResult.GetValueForArgument(target),
+-            invocationContext: context
++        SetAction(parseResult => Execute(
++            folder: parseResult.GetRequiredValue(target)
+         ));
+     }
+ 
+-    private static void Execute(string folder, InvocationContext invocationContext)
++    private static int Execute(string folder)
+     {
+         try
+         {
+-            if (!VerifyFolderExits(folder, invocationContext))
+-                return;
++            if (!VerifyFolderExits(folder))
++                return 1;
+ 
+             var deletedFiles = 0;
+             var searchedFolders = 0;
+@@ -47,22 +44,24 @@ public class CleanCommand : Command
+             }
+ 
+             Log.Information($"Deleted {deletedFiles} files in {searchedFolders} folders");
++
++            return 0;
+         }
+         catch (Exception ex)
+         {
+             Log.Exception(ex);
+             Log.Error("An error occurred while cleaning files. Please save a copy of your log output and open an issue at: https://github.com/gircore/gir.core/issues/new");
+-            invocationContext.ExitCode = 1;
++
++            return 1;
+         }
+     }
+ 
+-    private static bool VerifyFolderExits(string folder, InvocationContext invocationContext)
++    private static bool VerifyFolderExits(string folder)
+     {
+         if (Directory.Exists(folder))
+             return true;
+ 
+         Log.Error($"Folder {folder} does not exist");
+-        invocationContext.ExitCode = 1;
+         return false;
+     }
+ 
+diff --git a/src/Generation/GirTool/GenerateCommand.Definition.cs b/src/Generation/GirTool/GenerateCommand.Definition.cs
+index 2381166..d080391 100644
+--- a/src/Generation/GirTool/GenerateCommand.Definition.cs
++++ b/src/Generation/GirTool/GenerateCommand.Definition.cs
+@@ -1,6 +1,5 @@
+ using System;
+ using System.CommandLine;
+-using System.CommandLine.Invocation;
+ 
+ namespace GirTool;
+ 
+@@ -11,61 +10,60 @@ public partial class GenerateCommand : Command
+         description: "Generate C# bindings from gir files"
+     )
+     {
+-        var inputArgument = new Argument<string[]>(
+-            name: "input",
+-            description: "The names of gir files which should be processed"
+-        );
++        var inputArgument = new Argument<string[]>("input")
++        {
++            Description = "The names of gir files which should be processed"
++        };
+ 
+-        var outputOption = new Option<string>(
+-            aliases: new[] { "-o", "--output" },
+-            description: "The directory to write the generated C# files to",
+-            getDefaultValue: () => "./Libs"
+-        );
++        var outputOption = new Option<string>("--output", "-o")
++        {
++            Description = "The directory to write the generated C# files to",
++            DefaultValueFactory = _ => "./Libs"
++        };
+ 
+-        var searchPathOptionLinux = new Option<string>(
+-            aliases: new[] { "-sl", "--search-path-linux" },
+-            description: "The directory which is searched for dependent linux gir files"
+-        );
++        var searchPathOptionLinux = new Option<string>("--search-path-linux", "-sl")
++        {
++            Description = "The directory which is searched for dependent linux gir files"
++        };
+ 
+-        var searchPathOptionMacos = new Option<string>(
+-            aliases: new[] { "-sm", "--search-path-macos" },
+-            description: "The directory which is searched for dependent macos gir files"
+-        );
++        var searchPathOptionMacos = new Option<string>("--search-path-macos", "-sm")
++        {
++            Description = "The directory which is searched for dependent macos gir files"
++        };
+ 
+-        var searchPathOptionWindows = new Option<string>(
+-            aliases: new[] { "-sw", "--search-path-windows" },
+-            description: "The directory which is searched for dependent windows gir files"
+-        );
++        var searchPathOptionWindows = new Option<string>("--search-path-windows", "-sw")
++        {
++            Description = "The directory which is searched for dependent windows gir files"
++        };
+ 
+-        var disableAsyncOption = new Option<bool>(
+-            aliases: new[] { "-d", "--disable-async" },
+-            getDefaultValue: () => false,
+-            description: "Generate files synchronously - useful for debugging"
+-        );
++        var disableAsyncOption = new Option<bool>("--disable-async", "-d")
++        {
++            Description = "Generate files synchronously - useful for debugging",
++            DefaultValueFactory = _ => false
++        };
+ 
+-        var logLevelOption = new Option<LogLevel>(
+-            aliases: new[] { "-l", "--log-level" },
+-            getDefaultValue: () => LogLevel.Standard,
+-            description: "Set the log level"
+-        );
++        var logLevelOption = new Option<LogLevel>("--log-level", "-l")
++        {
++            Description = "Set the log level",
++            DefaultValueFactory = _ => LogLevel.Standard
++        };
+ 
+-        AddArgument(inputArgument);
+-        AddOption(outputOption);
+-        AddOption(searchPathOptionLinux);
+-        AddOption(searchPathOptionMacos);
+-        AddOption(searchPathOptionWindows);
+-        AddOption(disableAsyncOption);
+-        AddOption(logLevelOption);
++        Add(inputArgument);
++        Add(outputOption);
++        Add(searchPathOptionLinux);
++        Add(searchPathOptionMacos);
++        Add(searchPathOptionWindows);
++        Add(disableAsyncOption);
++        Add(logLevelOption);
+ 
+-        this.SetHandler(context => Execute(
+-            input: context.ParseResult.GetValueForArgument(inputArgument),
+-            output: context.ParseResult.GetValueForOption(outputOption) ?? throw new Exception("Output unknown"),
+-            searchPathLinux: context.ParseResult.GetValueForOption(searchPathOptionLinux),
+-            searchPathMacos: context.ParseResult.GetValueForOption(searchPathOptionMacos),
+-            searchPathWindows: context.ParseResult.GetValueForOption(searchPathOptionWindows),
+-            disableAsync: context.ParseResult.GetValueForOption(disableAsyncOption),
+-            logLevel: context.ParseResult.GetValueForOption(logLevelOption),
+-            invocationContext: context
++        SetAction(parseResult => Execute(
++            input: parseResult.GetValue(inputArgument) ?? [],
++            output: parseResult.GetValue(outputOption) ?? throw new Exception("Output unknown"),
++            searchPathLinux: parseResult.GetValue(searchPathOptionLinux),
++            searchPathMacos: parseResult.GetValue(searchPathOptionMacos),
++            searchPathWindows: parseResult.GetValue(searchPathOptionWindows),
++            disableAsync: parseResult.GetValue(disableAsyncOption),
++            logLevel: parseResult.GetValue(logLevelOption)
+         ));
+     }
+ }
+diff --git a/src/Generation/GirTool/GenerateCommand.cs b/src/Generation/GirTool/GenerateCommand.cs
+index 8d67dca..8443af4 100644
+--- a/src/Generation/GirTool/GenerateCommand.cs
++++ b/src/Generation/GirTool/GenerateCommand.cs
+@@ -1,7 +1,6 @@
+ using System;
+ using System.Collections.Generic;
+ using System.CommandLine;
+-using System.CommandLine.Invocation;
+ using System.IO;
+ using System.Linq;
+ using System.Threading.Tasks;
+@@ -13,14 +12,16 @@ namespace GirTool;
+ 
+ public partial class GenerateCommand : Command
+ {
+-    private void Execute(string[] input, string output, string? searchPathLinux, string? searchPathMacos, string? searchPathWindows, bool disableAsync, LogLevel logLevel, InvocationContext invocationContext)
++    private int Execute(string[] input, string output, string? searchPathLinux, string? searchPathMacos, string? searchPathWindows, bool disableAsync, LogLevel logLevel)
+     {
++        var exitCode = 0;
++
+         try
+         {
+             Configuration.SetupLogLevel(logLevel);
+ 
+             var (allNamespaces, generatedNamespaces) = GetNamespaces(
+-                searchPathLinux, searchPathMacos, searchPathWindows, disableAsync, input, invocationContext);
++                searchPathLinux, searchPathMacos, searchPathWindows, disableAsync, input, ref exitCode);
+ 
+             if (disableAsync)
+             {
+@@ -42,11 +43,13 @@ public partial class GenerateCommand : Command
+         {
+             Log.Exception(ex);
+             Log.Error("An error occurred while writing files. Please save a copy of your log output and open an issue at: https://github.com/gircore/gir.core/issues/new");
+-            invocationContext.ExitCode = 1;
++            exitCode = 1;
+         }
++
++        return exitCode;
+     }
+ 
+-    private static (IEnumerable<Namespace>, IEnumerable<Namespace>) GetNamespaces(string? searchPathLinux, string? searchPathMacos, string? searchPathWindows, bool disableAsync, string[] input, InvocationContext invocationContext)
++    private static (IEnumerable<Namespace>, IEnumerable<Namespace>) GetNamespaces(string? searchPathLinux, string? searchPathMacos, string? searchPathWindows, bool disableAsync, string[] input, ref int exitCode)
+     {
+         try
+         {
+@@ -100,7 +103,7 @@ public partial class GenerateCommand : Command
+             Log.Exception(fileNotFoundException);
+             Log.Error("Please make sure that the given input files are readable.");
+ 
+-            invocationContext.ExitCode = 1;
++            exitCode = 1;
+         }
+ 
+         return (Enumerable.Empty<Namespace>(), Enumerable.Empty<Namespace>());
+diff --git a/src/Generation/GirTool/GirTool.csproj b/src/Generation/GirTool/GirTool.csproj
+index bcf9224..684f67f 100644
+--- a/src/Generation/GirTool/GirTool.csproj
++++ b/src/Generation/GirTool/GirTool.csproj
+@@ -5,7 +5,7 @@
+   </PropertyGroup>
+   
+   <ItemGroup>
+-    <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
++    <PackageReference Include="System.CommandLine" Version="2.0.15" />
+     <ProjectReference Include="../Generator/Generator.csproj" />
+     <ProjectReference Include="../GirLoader/GirLoader.csproj" />
+   </ItemGroup>
+diff --git a/src/Generation/GirTool/Program.cs b/src/Generation/GirTool/Program.cs
+index 43d51d5..58498d6 100644
+--- a/src/Generation/GirTool/Program.cs
++++ b/src/Generation/GirTool/Program.cs
+@@ -7,4 +7,4 @@ var rootCommand = new RootCommand("GirTool generates C# bindings from GIR files.
+     new CleanCommand()
+ };
+ 
+-return rootCommand.Invoke(args);
++return rootCommand.Parse(args).Invoke();

@@ -234,3 +234,78 @@ set_package_reference_version() {
     sed -i -E "s#(<PackageReference Include=\"${package//./\\.}\" Version=\")[^\"]+#\\1$version#" "$file"
     echo "- $file: $package set to $version ($reason)" | tee -a "$patches_file"
 }
+
+# Removes the lines that contain a text, and fails when no line contains it:
+# a patch must never silently do nothing.
+remove_lines() {
+    local file="$1"
+    local text="$2"
+    local reason="$3"
+    local patches_file="$4"
+
+    if ! grep -qF -- "$text" "$file"; then
+        echo "ERROR: patch not applied, '$text' not found in $file"
+        exit 1
+    fi
+
+    grep -vF -- "$text" "$file" > "$file.patched"
+    mv "$file.patched" "$file"
+    echo "- $file: removed $text ($reason)" | tee -a "$patches_file"
+}
+
+# A project that is only used to run 'dotnet pack' with a .nuspec file.
+create_packer_project() {
+    local packer_dir="$1"
+
+    mkdir -p "$packer_dir"
+    cat > "$packer_dir/Packer.csproj" <<'PROJECT'
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Only used to run 'dotnet pack' with a .nuspec file: it packs the rebuilt assembly, nothing of its own. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+PROJECT
+}
+
+# Packs a rebuilt assembly as a NuGet package, with the id and version that other builds reference.
+# Usage: pack_assembly <packer dir> <feed dir> <id> <version> <assembly> <target framework> <log> [<dependency id> <dependency version>]...
+pack_assembly() {
+    local packer_dir="$1"
+    local feed_dir="$2"
+    local package_id="$3"
+    local package_version="$4"
+    local assembly="$5"
+    local target_framework="$6"
+    local log="$7"
+    shift 7
+    local nuspec="$packer_dir/$package_id.nuspec"
+    local dependencies=""
+
+    while [ "$#" -ge 2 ]; do
+        dependencies+="        <dependency id=\"$1\" version=\"$2\" />"$'\n'
+        shift 2
+    done
+
+    cat > "$nuspec" <<NUSPEC
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>$package_id</id>
+    <version>$package_version</version>
+    <authors>rebuilt from source for this test</authors>
+    <description>$package_id $package_version rebuilt from source with Fedora's packages only.</description>
+    <dependencies>
+      <group targetFramework="$target_framework">
+$dependencies      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="$(basename "$assembly")" target="lib/$target_framework" />
+  </files>
+</package>
+NUSPEC
+
+    dotnet pack "$packer_dir/Packer.csproj" -p:NuspecFile="$nuspec" -p:NuspecBasePath="$(dirname "$assembly")" \
+        -o "$feed_dir" --source "$feed_dir" >> "$log" 2>&1
+}
