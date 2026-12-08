@@ -1,0 +1,53 @@
+# Lines of pinta-rpm-mock-build.log.gz (the build.log of mock), with their line numbers, made with:
+# zcat pinta-rpm-mock-build.log.gz | grep -n -E '^Executing\(%|^C# compiler|^=== |^configure: (Found dotnet|Using target framework)|^  Pinta -> |^\+ (desktop-file-validate|appstream-util|dotnet )|: OK$|^3\.2$|^Wrote: |^Child return code'
+# Counts in the whole log: 14784 lines, 5792 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+6:Wrote: /builddir/build/SRPMS/pinta-3.2~20261201git4152e12-1.fc45.src.rpm
+7:Child return code was: 0
+12:Wrote: /builddir/build/SRPMS/pinta-3.2~20261201git4152e12-1.fc45.src.rpm
+13:Child return code was: 0
+47:Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.EnFHnZ
+156:Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.xS9PRL
+2339:C# compiler of the .NET 10 SDK: 5.0.0-2.26529.108, of the .NET 11 SDK: 5.12.0-1.26529.118
+2340:=== Mono.Cecil 0.10.1
+2355:=== SharpZipLib 1.3.3
+2382:=== Clipper
+2388:=== Mono.Addins
+2400:=== Mono.Addins.CecilReflector
+2409:=== Mono.Addins.Setup
+2420:=== Tmds.DBus.Protocol
+2430:=== Tmds.DBus.Generator
+2493:=== OneOf 3.0.271
+2508:=== Serilog 4.3.1
+2521:=== Serilog.Sinks.Console 6.1.1
+2537:=== GirTool
+2552:=== GirCore code generation (29 GIR files)
+8517:=== GLib-2.0
+8590:=== GObject-2.0
+8647:=== Gio-2.0
+9192:=== cairo-1.0
+9202:=== freetype2-2.0
+9212:=== HarfBuzz-0.0
+9233:=== Pango-1.0
+9295:=== PangoCairo-1.0
+9361:=== GdkPixbuf-2.0
+9425:=== Graphene-1.0
+9435:=== Gdk-4.0
+9587:=== Gsk-4.0
+9645:=== Gtk-4.0
+12640:=== Adw-1
+14403:=== Rebuilt feed: 25 packages, missing: 0
+14525:configure: Found dotnet 10.0.115
+14526:configure: Using target framework net10.0
+14626:  Pinta -> /builddir/build/BUILD/pinta-3.2_20261201git4152e12-build/pinta-3.2~20261201git4152e12-build/Pinta/build/bin/Pinta.dll
+14627:  Pinta -> /builddir/build/BUILD/pinta-3.2_20261201git4152e12-build/pinta-3.2~20261201git4152e12-build/Pinta/publish/
+14632:Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.Fw5aT8
+14712:Executing(%check): /bin/sh -e /var/tmp/rpm-tmp.f3gd4Y
+14736:+ desktop-file-validate /builddir/build/BUILD/pinta-3.2_20261201git4152e12-build/BUILDROOT/usr/share/applications/com.github.PintaProject.Pinta.desktop
+14737:+ appstream-util validate-relax --nonet /builddir/build/BUILD/pinta-3.2_20261201git4152e12-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml
+14738:/builddir/build/BUILD/pinta-3.2_20261201git4152e12-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+14739:+ dotnet /builddir/build/BUILD/pinta-3.2_20261201git4152e12-build/BUILDROOT/usr/lib64/pinta/Pinta.dll --version
+14740:3.2
+14745:Executing(%doc): /bin/sh -e /var/tmp/rpm-tmp.q0vAc1
+14759:Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.tzCV44
+14783:Wrote: /builddir/build/RPMS/pinta-3.2~20261201git4152e12-1.fc45.x86_64.rpm
+14784:Child return code was: 0

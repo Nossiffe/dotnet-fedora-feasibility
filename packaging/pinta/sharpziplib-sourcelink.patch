@@ -1,0 +1,21 @@
+Remove Microsoft.SourceLink.GitHub: the .NET SDK includes Source Link since .NET 8.
+This patch also removes the byte order mark at the start of the file.
+
+diff --git a/src/ICSharpCode.SharpZipLib/ICSharpCode.SharpZipLib.csproj b/src/ICSharpCode.SharpZipLib/ICSharpCode.SharpZipLib.csproj
+index ca37ba1..036faed 100644
+--- a/src/ICSharpCode.SharpZipLib/ICSharpCode.SharpZipLib.csproj
++++ b/src/ICSharpCode.SharpZipLib/ICSharpCode.SharpZipLib.csproj
+@@ -1,4 +1,4 @@
+-﻿<Project Sdk="Microsoft.NET.Sdk">
++<Project Sdk="Microsoft.NET.Sdk">
+ 
+   <PropertyGroup>
+     <TargetFrameworks>netstandard2.0;netstandard2.1;net45</TargetFrameworks>
+@@ -31,7 +31,6 @@ Please see https://github.com/icsharpcode/SharpZipLib/wiki/Release-1.3.3 for mor
+   </PropertyGroup>
+ 
+ 	<ItemGroup>
+-		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.0.0" PrivateAssets="All" />
+ 	</ItemGroup>
+ 	 
+ 	 <ItemGroup>

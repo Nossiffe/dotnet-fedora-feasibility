@@ -1,33 +1,51 @@
 #!/usr/bin/env bash
 # Feasibility test, step 5: does Pinta's user interface start and work, when Pinta is built from the
-# rebuilt packages (step 4)?
+# rebuilt packages (step 4)? Also used in step 6, with the RPM built by mock.
 #
 # It starts Pinta in a Fedora 45 container that has only what a user would install: the .NET 10
-# runtime (no SDK), GTK 4 and libadwaita. The container has no network, and Pinta's folder is
-# mounted read-only, like an installed package. The window is shown on the host's display.
+# runtime (no SDK), GTK 4 and libadwaita. With 'rpm', the container has the RPM of step 6, installed
+# with dnf, and only the packages that this RPM asks for. The container has no network, and Pinta's
+# folder is read-only, like an installed package. The window is shown on the host's display.
 #
-# Needs the folder of step 4 (test-pinta-from-source-fedora-only.sh), run from the same folder.
+# Needs the folder of step 4 (test-pinta-from-source-fedora-only.sh), or with 'rpm' the folder of
+# step 6 (test-pinta-rpm.sh), run from the same folder.
 # Display: X11 (DISPLAY must be set). The script mounts the first X11 socket folder that the container
 # engine can mount: /tmp/.X11-unix, then /mnt/wslg/.X11-unix (WSLg, Windows 11). Docker Desktop
 # reads paths under /mnt as Windows drives, so it cannot mount /mnt/wslg.
 #
 # Files: the host folder ./pinta-gui-files is mounted as /files, to open and save images.
 #
-# Usage: ./test-pinta-gui.sh [podman|docker] [fedora-only|published]
+# Usage: ./test-pinta-gui.sh [podman|docker] [fedora-only|published|rpm]
 #   fedora-only : Pinta built from the rebuilt packages and Fedora's packages (default)
 #   published   : Pinta built from the packages of nuget.org, to compare if something fails
+#   rpm         : the RPM of step 6 (pinta-rpm/results), installed with dnf
 set -euo pipefail
 
 engine="${1:-podman}"
 build_name="${2:-fedora-only}"
 
-pinta_bin_dir="$(pwd)/pinta-from-source/fedora-only/$build_name/pinta/build/bin"
 files_dir="$(pwd)/pinta-gui-files"
-image_name="pinta-gui-test:fedora45"
 
-if [ ! -f "$pinta_bin_dir/Pinta.dll" ]; then
-    echo "ERROR: $pinta_bin_dir/Pinta.dll is missing. Run test-pinta-from-source-fedora-only.sh first, from this folder."
-    exit 1
+if [ "$build_name" = rpm ]; then
+    rpm_file="$(find "$(pwd)/pinta-rpm/results" -name 'pinta-*.x86_64.rpm' 2> /dev/null | head -n 1)"
+
+    if [ -z "$rpm_file" ]; then
+        echo "ERROR: no Pinta RPM in pinta-rpm/results. Run test-pinta-rpm.sh first, from this folder."
+        exit 1
+    fi
+
+    image_name="pinta-rpm-gui-test:fedora45"
+    pinta_command=(pinta)
+else
+    pinta_bin_dir="$(pwd)/pinta-from-source/fedora-only/$build_name/pinta/build/bin"
+
+    if [ ! -f "$pinta_bin_dir/Pinta.dll" ]; then
+        echo "ERROR: $pinta_bin_dir/Pinta.dll is missing. Run test-pinta-from-source-fedora-only.sh first, from this folder."
+        exit 1
+    fi
+
+    image_name="pinta-gui-test:fedora45"
+    pinta_command=(dotnet /pinta/Pinta.dll)
 fi
 
 if [ -z "${DISPLAY:-}" ]; then
@@ -41,14 +59,27 @@ display_number="${display_number%%.*}"
 
 mkdir -p "$files_dir"
 
-echo "=== Building the image (Fedora 45 + .NET 10 runtime + GTK 4 + libadwaita, no SDK)"
 build_context="$(mktemp -d)"
-"$engine" build -t "$image_name" -f - "$build_context" <<'CONTAINERFILE'
+
+if [ "$build_name" = rpm ]; then
+    echo "=== Building the image (Fedora 45 + $(basename "$rpm_file"), installed with dnf)"
+    cp "$rpm_file" "$build_context/pinta.rpm"
+    "$engine" build -t "$image_name" -f - "$build_context" <<'CONTAINERFILE'
+FROM registry.fedoraproject.org/fedora:45
+COPY pinta.rpm /tmp/pinta.rpm
+RUN dnf -y install /tmp/pinta.rpm && dnf clean all && rm /tmp/pinta.rpm
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+CONTAINERFILE
+else
+    echo "=== Building the image (Fedora 45 + .NET 10 runtime + GTK 4 + libadwaita, no SDK)"
+    "$engine" build -t "$image_name" -f - "$build_context" <<'CONTAINERFILE'
 FROM registry.fedoraproject.org/fedora:45
 RUN dnf -y install dotnet-runtime-10.0 gtk4 libadwaita adwaita-icon-theme dejavu-sans-fonts && dnf clean all
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 CONTAINERFILE
-rmdir "$build_context"
+fi
+
+rm -rf "$build_context"
 
 # The :Z volume label is only needed on hosts with SELinux (Fedora); WSL has none.
 label=""
@@ -63,7 +94,6 @@ options=(
     --network none
     --user "$(id -u):$(id -g)"
     -e HOME=/tmp
-    -v "$pinta_bin_dir:/pinta:ro$label"
     -v "$files_dir:/files$label"
     -w /files
     -e "DISPLAY=$DISPLAY"
@@ -76,8 +106,13 @@ options+=(-e "GSK_RENDERER=${GSK_RENDERER:-cairo}")
 # The container has no D-Bus session, so dconf cannot save GTK's settings: keep them in memory instead.
 options+=(-e GSETTINGS_BACKEND=memory)
 
+# The build folder of step 4, read-only like an installed package (with 'rpm', Pinta is in the image).
+if [ "$build_name" != rpm ]; then
+    options+=(-v "$pinta_bin_dir:/pinta:ro$label")
+fi
+
 echo "=== Versions in the image"
-"$engine" run --rm "$image_name" bash -c 'dotnet --list-runtimes; rpm -q gtk4 libadwaita'
+"$engine" run --rm "$image_name" bash -c 'dotnet --list-runtimes; rpm -q gtk4 libadwaita; rpm -q pinta || true'
 echo "container engine: $("$engine" info --format '{{.OperatingSystem}}' 2> /dev/null || echo "$engine")"
 
 echo "=== X11 socket folder that the container can use (DISPLAY=$DISPLAY)"
@@ -108,5 +143,5 @@ options+=(-v "$x11_socket_dir:/tmp/.X11-unix:ro")
 echo "=== Starting Pinta ($build_name build). Close its window to end the test."
 echo "Images: open and save them in /files (on the host: $files_dir)"
 exit_code=0
-"$engine" run "${options[@]}" "$image_name" dotnet /pinta/Pinta.dll || exit_code=$?
+"$engine" run "${options[@]}" "$image_name" "${pinta_command[@]}" || exit_code=$?
 echo "=== Pinta exited with code $exit_code"

@@ -1,0 +1,20 @@
+Remove Microsoft.SourceLink.GitHub: the .NET SDK includes Source Link since .NET 8.
+This patch also removes the byte order mark at the start of the file.
+
+diff --git a/OneOf/OneOf.csproj b/OneOf/OneOf.csproj
+index 4bd8b36..60c1231 100644
+--- a/OneOf/OneOf.csproj
++++ b/OneOf/OneOf.csproj
+@@ -1,4 +1,4 @@
+-﻿<Project Sdk="Microsoft.NET.Sdk">
++<Project Sdk="Microsoft.NET.Sdk">
+ 
+   <PropertyGroup>
+     <TargetFrameworks>net35;net45;netstandard1.3;netstandard2.0</TargetFrameworks>
+@@ -23,6 +23,5 @@
+   </PropertyGroup>
+ 
+   <ItemGroup>
+-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.0.0" PrivateAssets="All" />
+   </ItemGroup>
+ </Project>

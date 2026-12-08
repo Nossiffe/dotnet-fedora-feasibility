@@ -20,6 +20,8 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
 4. Step 4 (8 December 2026): does Pinta build from all these rebuilt packages, with the same result
    as with the packages from nuget.org?
 5. Step 5 (8 December 2026): does the user interface of this Pinta work?
+6. Step 6 (8 December 2026): can all of this be one RPM package, built with mock and without
+   network?
 
 ## Step 1 (7 December 2026)
 
@@ -214,7 +216,7 @@ I checked by hand, in two runs:
   the same. The saved files are JPEG images, 800x600 (checked with the `file` command);
 - Pinta closes with exit code 0 ([log, line 47](results/pinta-gui.log#L47)).
 
-The log is from the second run, with the final script.
+The log is from the second run. After it, I added the `rpm` mode of step 6 to the script.
 
 Limits:
 
@@ -223,6 +225,111 @@ Limits:
 - The container has no D-Bus session ([log, line 43](results/pinta-gui.log#L43)). Features that use D-Bus were not
   tested, for example the screenshot, which uses the desktop portal
   ([NewScreenshotAction.cs](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta/Actions/File/NewScreenshotAction.cs#L139-L141)).
+
+## Step 6: an RPM package (8 December 2026)
+
+[pinta.spec](packaging/pinta/pinta.spec) builds Pinta and the NuGet packages of steps 2 to 4 from
+source, in one RPM. Its folder, [packaging/pinta](packaging/pinta), also has:
+
+- [build-dependencies.sh](packaging/pinta/build-dependencies.sh): it builds the packages in order,
+  into a local package source, like the scripts of steps 2 to 4. It also builds OneOf, Serilog and
+  Serilog.Sinks.Console, only for GirTool: Pinta does not use them
+  ([step 4 log, lines 51-74](results/pinta-from-source-fedora-only.log#L51-L74)).
+- 8 patch files, with the changes of steps 2 and 3 to the source files. Each patch gives its reason
+  at the top. The other changes of steps 2 and 3 (removing the `global.json` of Mono.Addins, setting
+  package versions) are in the spec and in build-dependencies.sh.
+- [Clipper.csproj](packaging/pinta/Clipper.csproj), the project file for ParagonClipper (step 2).
+
+The spec:
+
+- downloads the source archives of the commits used in steps 1 to 4 (12 sources);
+- uses only two package sources: Fedora's source-built packages, from the two
+  `-source-built-artifacts` packages in BuildRequires, and the packages it builds
+  ([spec, lines 181-190](packaging/pinta/pinta.spec#L181-L190));
+- builds Pinta with Pinta's autotools files (`configure`, `make`, `make install`). A `global.json`
+  in Pinta's folder is enough to use the .NET 10 SDK ([spec, lines 169-178](packaging/pinta/pinta.spec#L169-L178));
+- asks for dotnet-runtime-10.0, gtk4 and libadwaita at run time, with the versions of Pinta's
+  [configure.ac](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/configure.ac#L50-L51)
+  ([spec, lines 91-94](packaging/pinta/pinta.spec#L91-L94));
+- lists 22 NuGet packages with `Provides: bundled(nuget-...)`
+  ([spec, lines 96-117](packaging/pinta/pinta.spec#L96-L117)): the packages that Pinta uses in
+  step 4 ([log, lines 51-74](results/pinta-from-source-fedora-only.log#L51-L74)), without
+  Tmds.DBus.Generator, which only runs during the build;
+- checks the .desktop and AppStream files, and runs `Pinta --version`
+  ([spec, lines 225-229](packaging/pinta/pinta.spec#L225-L229)).
+
+The version is `3.2~20261201git4152e12`: the commit is not a release, and `Pinta --version` gives 3.2.
+
+### Build with mock
+
+[test-pinta-rpm.sh](scripts/test-pinta-rpm.sh) runs in a privileged Fedora 45 container (mock makes
+a chroot). spectool downloads the 12 sources ([log, lines 35-47](results/pinta-rpm-mock.log#L35-L47)),
+rpmbuild makes the source RPM, and mock 6.9 rebuilds it with `--isolation=simple` (a plain chroot).
+mock installs the BuildRequires from Fedora's repositories
+([installed packages, lines 528-532](results/pinta-rpm-mock-installed-packages.log#L528-L532)).
+Mock is the tool that [Copr](https://docs.copr.fedorainfracloud.org/user_documentation/reproducing_builds.html)
+and [Koji](https://docs.fedoraproject.org/en-US/package-maintainers/Using_the_Koji_Build_System/)
+use to build packages.
+
+Results:
+
+| Check | Result |
+|---|---|
+| mock build | OK, 6 minutes 32 seconds ([log, lines 298-305](results/pinta-rpm-mock.log#L298-L305)) |
+| NuGet packages built | 25: the 22 of step 4, and 3 for GirTool. None missing ([summary, lines 11-38](results/pinta-rpm-mock-build-summary.log#L11-L38)) |
+| Pinta's build | .NET SDK 10.0.115, net10.0 ([summary, lines 39-42](results/pinta-rpm-mock-build-summary.log#L39-L42)) |
+| `%check` | .desktop and AppStream files OK, `--version` gives 3.2 ([summary, lines 44-49](results/pinta-rpm-mock-build-summary.log#L44-L49)) |
+| Errors, mentions of nuget.org in the build log | none ([summary, line 3](results/pinta-rpm-mock-build-summary.log#L3)) |
+| RPM installed with dnf in a new Fedora 45 container | 312 files, `pinta --version` gives 3.2 ([log, lines 306-314](results/pinta-rpm-mock.log#L306-L314)) |
+
+The full build log of mock is [pinta-rpm-mock-build.log.gz](results/pinta-rpm-mock-build.log.gz)
+(14784 lines). [pinta-rpm-mock-build-summary.log](results/pinta-rpm-mock-build-summary.log) has its
+main lines, with their line numbers, and the command that made it.
+
+### Build without network
+
+I do not know if mock removed the network in my container: `mock --debug-config` did not show its
+`rpmbuild_networking` setting ([log, lines 51-52](results/pinta-rpm-mock.log#L51-L52)). So
+[test-pinta-rpm-offline.sh](scripts/test-pinta-rpm-offline.sh) rebuilds the same source RPM with
+rpmbuild, in a container started with `--network none`. The BuildRequires are installed before,
+when the image is built (`dnf builddep`, [log, line 392](results/pinta-rpm-offline.log#L392)).
+
+- api.nuget.org cannot be reached from the container ([log, line 1969](results/pinta-rpm-offline.log#L1969)).
+- rpmbuild works ([log, lines 1968-2002](results/pinta-rpm-offline.log#L1968-L2002)).
+- This RPM has the same file list (312 lines), Requires (9) and Provides (52) as the RPM built by
+  mock ([log, lines 2003-2006](results/pinta-rpm-offline.log#L2003-L2006)).
+
+### User interface, from the RPM
+
+`test-pinta-gui.sh docker rpm` is the test of step 5, with the RPM. dnf installs it in a new
+Fedora 45 container, with the packages it needs: 294 packages in all
+([log, line 340](results/pinta-rpm-gui.log#L340)), with the .NET 10 runtime and no SDK
+([log, lines 71-73](results/pinta-rpm-gui.log#L71-L73)). Versions in the container:
+[log, lines 1087-1091](results/pinta-rpm-gui.log#L1087-L1091). Pinta starts with the `pinta`
+command.
+
+I checked by hand, in one run:
+
+- the window, the menus, the icons and the text show correctly;
+- the paintbrush, the rectangle, the text tool and the "Add Noise" effect work;
+- Pinta closes with exit code 0 ([log, line 1104](results/pinta-rpm-gui.log#L1104)).
+
+### Limits
+
+- This spec is a test, not a package for review. I did not run rpmlint.
+- I did not review the licenses in detail. After the runs above, I added CC-BY-3.0 to the License
+  tag: Pinta's readme says that the Silk and Fugue icons use this license
+  ([readme.md, lines 23-32](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/readme.md?plain=1#L23-L32)). The same lines say that some
+  icons come from Paint.NET 3.0, under the MIT license, and Paint.NET's license has an exception
+  for its logo and icon artwork ([license-pdn.txt, lines 5-7](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/license-pdn.txt#L5-L7)). I
+  did not check this. I also changed some comments in the spec and in the scripts, and the
+  explanations at the top of 4 patches. These changes do not change the build.
+- The build needs both .NET SDKs (10 for Pinta, 11 for GirTool) and the two `-source-built-artifacts`
+  packages. These two use 2.2 GB once installed
+  ([installed packages, lines 531-532](results/pinta-rpm-mock-installed-packages.log#L531-L532), third column).
+- Only x86_64.
+- The user interface test has the same limits as in step 5.
+- Not built in Copr or Koji yet.
 
 ## What I learned
 
@@ -261,7 +368,7 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 - Test more of Pinta's user interface: other tools, effects and file formats, and the features that
   use D-Bus.
-- A build in Copr or Koji, from an RPM spec file.
+- A build of the spec in Copr, then rpmlint and a review of the licenses.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
 
 ## Run it yourself
@@ -287,6 +394,11 @@ You need Docker or Podman on x86_64.
 
 # Step 5, from the same folder, on a desktop with an X11 display (for example WSLg on Windows 11)
 ./scripts/test-pinta-gui.sh docker 2>&1 | tee pinta-gui.log
+
+# Step 6 needs nothing from the earlier steps. mock needs a privileged container.
+./scripts/test-pinta-rpm.sh docker 2>&1 | tee pinta-rpm-mock.log
+./scripts/test-pinta-rpm-offline.sh docker 2>&1 | tee pinta-rpm-offline.log
+./scripts/test-pinta-gui.sh docker rpm 2>&1 | tee pinta-rpm-gui.log
 ```
 
 The GirCore log in `results/` comes from an older version of the script: its last step failed

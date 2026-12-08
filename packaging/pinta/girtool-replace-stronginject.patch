@@ -1,0 +1,109 @@
+Replace StrongInject, which Fedora does not ship, with plain code that creates the same objects.
+
+diff --git a/src/Generation/GirLoader/GirLoader.csproj b/src/Generation/GirLoader/GirLoader.csproj
+index 8b23a18..c520a9e 100644
+--- a/src/Generation/GirLoader/GirLoader.csproj
++++ b/src/Generation/GirLoader/GirLoader.csproj
+@@ -4,7 +4,6 @@
+   </PropertyGroup>
+ 
+   <ItemGroup>
+-    <PackageReference Include="StrongInject" Version="1.4.4" />
+     <PackageReference Include="OneOf" Version="3.0.271" />
+     
+     <ProjectReference Include="..\GirModel\GirModel.csproj" />
+diff --git a/src/Generation/GirLoader/InputRepositoryConverter/InputRepositoriesConverter.cs b/src/Generation/GirLoader/InputRepositoryConverter/InputRepositoriesConverter.cs
+index 8138964..042c496 100644
+--- a/src/Generation/GirLoader/InputRepositoryConverter/InputRepositoriesConverter.cs
++++ b/src/Generation/GirLoader/InputRepositoryConverter/InputRepositoriesConverter.cs
+@@ -1,6 +1,5 @@
+ using System.Collections.Generic;
+ using System.Linq;
+-using StrongInject;
+ 
+ namespace GirLoader;
+ 
+@@ -8,7 +7,7 @@ internal static class InputRepositoriesConverter
+ {
+     public static IEnumerable<Output.Repository> CreateOutputRepositories(this IEnumerable<Input.Repository> inputRepositories, ResolveInclude resolveInclude)
+     {
+-        var repositoryFactory = new OutputRepositoryFactoryContainer().Resolve().Value;
++        var repositoryFactory = OutputRepositoryFactoryContainer.CreateRepositoryFactory();
+         var repositoryConverter = new InputRepositoryConverter(resolveInclude, repositoryFactory);
+ 
+         return inputRepositories.Select(repositoryConverter.CreateOutputRepository);
+diff --git a/src/Generation/GirLoader/InputRepositoryConverter/OutputRepositoryFactoryContainer.cs b/src/Generation/GirLoader/InputRepositoryConverter/OutputRepositoryFactoryContainer.cs
+index 9890965..3f2ea03 100644
+--- a/src/Generation/GirLoader/InputRepositoryConverter/OutputRepositoryFactoryContainer.cs
++++ b/src/Generation/GirLoader/InputRepositoryConverter/OutputRepositoryFactoryContainer.cs
+@@ -1,32 +1,42 @@
+-using StrongInject;
+-
+ namespace GirLoader;
+ 
+-[Register(typeof(Output.NamespaceFactory))]
+-[Register(typeof(Output.TypeReferenceFactory))]
+-[Register(typeof(Output.IncludeFactory))]
+-[Register(typeof(Output.ClassFactory))]
+-[Register(typeof(Output.AliasFactory))]
+-[Register(typeof(Output.ReturnValueFactory))]
+-[Register(typeof(Output.SingleParameterFactory))]
+-[Register(typeof(Output.InstanceParameterFactory))]
+-[Register(typeof(Output.ParameterListFactory))]
+-[Register(typeof(Output.CallbackFactory))]
+-[Register(typeof(Output.EnumerationFactory))]
+-[Register(typeof(Output.BitfieldFactory))]
+-[Register(typeof(Output.InterfaceFactory))]
+-[Register(typeof(Output.RecordFactory))]
+-[Register(typeof(Output.MethodFactory))]
+-[Register(typeof(Output.ConstructorFactory))]
+-[Register(typeof(Output.FunctionFactory))]
+-[Register(typeof(Output.TransferFactory))]
+-[Register(typeof(Output.MemberFactory))]
+-[Register(typeof(Output.PropertyFactory))]
+-[Register(typeof(Output.FieldFactory))]
+-[Register(typeof(Output.SignalFactory))]
+-[Register(typeof(Output.ConstantFactory))]
+-[Register(typeof(Output.UnionFactory))]
+-[Register(typeof(Output.RepositoryFactory))]
+-internal partial class OutputRepositoryFactoryContainer : IContainer<Output.RepositoryFactory>
++/// <summary>
++/// Creates the repository factory and the factories it needs, one instance of each,
++/// like the StrongInject container used before (scope: one instance per resolution).
++/// </summary>
++internal static class OutputRepositoryFactoryContainer
+ {
++    public static Output.RepositoryFactory CreateRepositoryFactory()
++    {
++        var typeReferenceFactory = new Output.TypeReferenceFactory();
++        var transferFactory = new Output.TransferFactory();
++        var returnValueFactory = new Output.ReturnValueFactory(typeReferenceFactory, transferFactory);
++        var memberFactory = new Output.MemberFactory();
++        var includeFactory = new Output.IncludeFactory();
++
++        var singleParameterFactory = new Output.SingleParameterFactory(typeReferenceFactory, transferFactory);
++        var instanceParameterFactory = new Output.InstanceParameterFactory(typeReferenceFactory, transferFactory);
++        var parameterListFactory = new Output.ParameterListFactory(singleParameterFactory, instanceParameterFactory);
++
++        var callbackFactory = new Output.CallbackFactory(returnValueFactory, parameterListFactory);
++        var methodFactory = new Output.MethodFactory(returnValueFactory, parameterListFactory);
++        var constructorFactory = new Output.ConstructorFactory(returnValueFactory, parameterListFactory);
++        var functionFactory = new Output.FunctionFactory(returnValueFactory, parameterListFactory);
++        var signalFactory = new Output.SignalFactory(returnValueFactory, parameterListFactory);
++        var propertyFactory = new Output.PropertyFactory(transferFactory, typeReferenceFactory);
++        var fieldFactory = new Output.FieldFactory(typeReferenceFactory, callbackFactory);
++
++        var classFactory = new Output.ClassFactory(typeReferenceFactory, methodFactory, propertyFactory, fieldFactory, signalFactory, constructorFactory, functionFactory, callbackFactory);
++        var aliasFactory = new Output.AliasFactory(typeReferenceFactory);
++        var enumerationFactory = new Output.EnumerationFactory(memberFactory);
++        var bitfieldFactory = new Output.BitfieldFactory(memberFactory);
++        var interfaceFactory = new Output.InterfaceFactory(typeReferenceFactory, methodFactory, propertyFactory, functionFactory, signalFactory);
++        var recordFactory = new Output.RecordFactory(typeReferenceFactory, methodFactory, fieldFactory, constructorFactory, functionFactory);
++        var constantFactory = new Output.ConstantFactory(typeReferenceFactory);
++        var unionFactory = new Output.UnionFactory(methodFactory, fieldFactory, constructorFactory, functionFactory);
++
++        var namespaceFactory = new Output.NamespaceFactory(classFactory, aliasFactory, callbackFactory, enumerationFactory, bitfieldFactory, interfaceFactory, recordFactory, functionFactory, constantFactory, unionFactory);
++
++        return new Output.RepositoryFactory(namespaceFactory, includeFactory);
++    }
+ }

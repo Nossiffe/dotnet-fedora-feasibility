@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Builds clipper.cs from Clipper 6.4.2 as the ParagonClipper package that Pinta uses.
+       The Clipper archive only has an old .NET Framework project (clipper_library.csproj). -->
+  <PropertyGroup>
+    <AssemblyName>Clipper</AssemblyName>
+    <RootNamespace>ClipperLib</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="clipper.cs" />
+  </ItemGroup>
+</Project>

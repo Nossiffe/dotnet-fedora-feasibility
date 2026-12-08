@@ -1,0 +1,24 @@
+Remove Microsoft.CodeAnalysis.Analyzers: it only checks the generator's own code while it builds,
+it adds nothing to the output. The generator asks for version 3.11.0 (Directory.Packages.props),
+and Fedora's source-built packages only have 5.0.0-2.26529.108 and 5.12.0-1.26529.118.
+This patch also adds the missing newline at the end of the file.
+
+diff --git a/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj b/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj
+index 5b8f99b..1a28f00 100644
+--- a/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj
++++ b/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj
+@@ -17,7 +17,6 @@
+ 
+   <ItemGroup>
+     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+-    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+   </ItemGroup>
+ 
+   <!-- Directly use source files from Tmds.DBus.Protocol instead of taking a library dependency. -->
+@@ -44,4 +43,4 @@
+     <None Include="Tmds.DBus.Generator.props" Pack="true" PackagePath="build" Visible="false" />
+   </ItemGroup>
+ 
+-</Project>
+\ No newline at end of file
++</Project>
