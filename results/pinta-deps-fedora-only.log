@@ -1,0 +1,124 @@
+=== Phase 1: SharpZipLib, Pinta's D-Bus files, comparison tool (network allowed)
+=== SharpZipLib 1.3.3 (needed by Mono.Addins.Setup, not shipped by Fedora)
+source sharpziplib: https://github.com/icsharpcode/SharpZipLib @ 1b1ab013ce1df02d8f27cf582197759c614d9126
+published sharpziplib 1.3.3 (only to compare the public API)
+=== Pinta's D-Bus files (Pinta @ 4152e12c0e30be98db5ee2b21e188abde29ad650)
+fetched org.freedesktop.portal.Request.xml
+fetched org.freedesktop.portal.Screenshot.xml
+=== Comparison tool (now compares full signatures)
+built /work/shape/AssemblyShape.dll
+FETCH OK
+=== Phase 2: rebuild with Fedora's packages only, WITHOUT network
+network check: api.nuget.org is unreachable, as expected
+C# compiler in Fedora's SDK: 5.0.0-2.26529.108
+=== Patches (a Fedora packager would carry the same ones)
+- mono-addins/global.json: removed by test-pinta-deps-fedora.sh (it pins the .NET 5 SDK)
+- clipper/Clipper.csproj: written by test-pinta-deps-fedora.sh (the archive only has an old .NET Framework project, clipper_library.csproj; the test builds clipper.cs with a minimal SDK project)
+- mono-addins/Mono.Addins/Mono.Addins.csproj: removed <PackageReference Include="Microsoft.SourceLink.GitHub" (the .NET SDK includes Source Link since .NET 8)
+- mono-addins/Mono.Addins/Mono.Addins.csproj: removed <PackageReference Include="System.Reflection.Emit" (part of .NET 10, the package is not needed for net10.0)
+- mono-addins/Mono.Addins/Mono.Addins.csproj: removed <PackageReference Include="System.Collections.Immutable" (part of .NET 10, the package is not needed for net10.0)
+- mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj: removed <PackageReference Include="System.Net.Http" (part of .NET 10, the package is not needed for net10.0)
+- mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj: removed <PackageReference Include="System.Collections.NonGeneric" (part of .NET 10, the package is not needed for net10.0)
+- mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj: removed <PackageReference Include="System.Collections.Specialized" (part of .NET 10, the package is not needed for net10.0)
+- sharpziplib/src/ICSharpCode.SharpZipLib/ICSharpCode.SharpZipLib.csproj: removed <PackageReference Include="Microsoft.SourceLink.GitHub" (the .NET SDK includes Source Link since .NET 8)
+- tmds-dbus-generator/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj: removed <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" (it only checks the generator's own code while it builds, it adds nothing to the output)
+- tmds-dbus-generator/Directory.Packages.props: Microsoft.CodeAnalysis.CSharp set to 5.0.0-2.26529.108 (the version of the C# compiler in Fedora's SDK, which runs the generator; the published package used 4.12.0)
+=== Package sources (and nothing else)
+Fedora's source-built packages: 713
+packages inside Fedora's SDK (/usr/lib64/dotnet/library-packs): microsoft.dotnet.ilcompiler.10.0.15 microsoft.net.illink.tasks.10.0.15 
+=== mono.cecil (net10.0)
+published: types=343 methods=3019 il_bytes=141204 public_members=2667 public_surface=0914D8A7B87E4981
+rebuilt  : types=343 methods=3018 il_bytes=141184 public_members=2667 public_surface=0914D8A7B87E4981 (/work/fedora-only/src/cecil/bin/netstandard_Release/net10.0/Mono.Cecil.dll)
+packed Mono.Cecil 0.10.1 into the local feed
+packages used:
+  (none)
+=== sharpziplib (net10.0)
+published: types=156 methods=1402 il_bytes=93973 public_members=1385 public_surface=3DA8FD194FFA77E3
+rebuilt  : types=156 methods=1402 il_bytes=94193 public_members=1385 public_surface=3DA8FD194FFA77E3 (/work/fedora-only/src/sharpziplib/src/ICSharpCode.SharpZipLib/bin/Release/net10.0/ICSharpCode.SharpZipLib.dll)
+packed SharpZipLib 1.3.3 into the local feed
+packages used:
+  (none)
+=== paragonclipper (net10.0)
+published: types=28 methods=216 il_bytes=35513 public_members=119 public_surface=C853C454E4B22799
+rebuilt  : types=28 methods=216 il_bytes=35497 public_members=119 public_surface=C853C454E4B22799 (/work/fedora-only/src/clipper/bin/Release/net10.0/Clipper.dll)
+packages used:
+  (none)
+=== mono.addins (net10.0)
+published: types=194 methods=1896 il_bytes=150692 public_members=873 public_surface=BF52D1FED71D8E81
+rebuilt  : types=193 methods=1895 il_bytes=122917 public_members=873 public_surface=BF52D1FED71D8E81 (/work/fedora-only/src/mono-addins/bin/net10.0/Mono.Addins.dll)
+packages used:
+  (none)
+=== mono.addins.cecilreflector (net10.0)
+published: types=5 methods=52 il_bytes=6244 public_members=27 public_surface=AA5F40AEDAA88ACD
+rebuilt  : types=5 methods=52 il_bytes=5170 public_members=27 public_surface=AA5F40AEDAA88ACD (/work/fedora-only/src/mono-addins/bin/net10.0/Mono.Addins.CecilReflector.dll)
+packages used:
+  rebuilt here      mono.cecil.0.10.1
+=== mono.addins.setup (net10.0)
+published: types=73 methods=736 il_bytes=72939 public_members=222 public_surface=3CEA13B6921BD9B2
+rebuilt  : types=72 methods=734 il_bytes=60020 public_members=222 public_surface=3CEA13B6921BD9B2 (/work/fedora-only/src/mono-addins/bin/net10.0/Mono.Addins.Setup.dll)
+packages used:
+  rebuilt here      sharpziplib.1.3.3
+=== tmds.dbus.protocol (net10.0)
+published: types=191 methods=1418 il_bytes=85822 public_members=713 public_surface=1FDDB15F76A898A3
+rebuilt  : types=191 methods=1418 il_bytes=85816 public_members=713 public_surface=1FDDB15F76A898A3 (/work/fedora-only/src/tmds-dbus-protocol/src/Tmds.DBus.Protocol/bin/Release/net10.0/Tmds.DBus.Protocol.dll)
+packages used:
+  Fedora artifacts  microsoft.net.illink.tasks.10.0.15
+  Fedora artifacts  system.io.pipelines.10.0.15
+NuGet picked a newer version than the one asked:
+  warning NU1603: Tmds.DBus.Protocol depends on System.IO.Pipelines (>= 8.0.0) but System.IO.Pipelines 8.0.0 was not found. System.IO.Pipelines 10.0.15 was resolved instead.
+=== tmds.dbus.generator/netstandard2.0 (netstandard2.0)
+build failed. Missing packages and errors (fedora-only/report/tmds.dbus.generator_netstandard2.0.log):
+error NU1101: Unable to find package NETStandard.Library. No packages exist with this id in source(s): /usr/lib64/dotnet/library-packs, /work/fedora-only/fedora-flat-feed, /work/fedora-only/rebuilt-feed [TargetFramework=netstandard2.0]
+error NU1101: Unable to find package System.Buffers. No packages exist with this id in source(s): /usr/lib64/dotnet/library-packs, /work/fedora-only/fedora-flat-feed, /work/fedora-only/rebuilt-feed [TargetFramework=netstandard2.0]
+error NU1101: Unable to find package System.Memory. No packages exist with this id in source(s): /usr/lib64/dotnet/library-packs, /work/fedora-only/fedora-flat-feed, /work/fedora-only/rebuilt-feed [TargetFramework=netstandard2.0]
+error NU1101: Unable to find package System.Numerics.Vectors. No packages exist with this id in source(s): /usr/lib64/dotnet/library-packs, /work/fedora-only/fedora-flat-feed, /work/fedora-only/rebuilt-feed [TargetFramework=netstandard2.0]
+error NU1101: Unable to find package System.Runtime.CompilerServices.Unsafe. No packages exist with this id in source(s): /usr/lib64/dotnet/library-packs, /work/fedora-only/fedora-flat-feed, /work/fedora-only/rebuilt-feed [TargetFramework=netstandard2.0]
+error NU1101: Unable to find package System.Threading.Tasks.Extensions. No packages exist with this id in source(s): /usr/lib64/dotnet/library-packs, /work/fedora-only/fedora-flat-feed, /work/fedora-only/rebuilt-feed [TargetFramework=netstandard2.0]
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+  Fedora artifacts  system.collections.immutable.10.0.15
+  Fedora artifacts  system.reflection.metadata.10.0.15
+  Fedora artifacts  system.text.encoding.codepages.10.0.15
+NuGet picked a newer version than the one asked:
+  warning NU1603: Microsoft.CodeAnalysis.CSharp 5.0.0-2.26529.108 depends on System.Text.Encoding.CodePages (>= 8.0.0) but System.Text.Encoding.CodePages 8.0.0 was not found. System.Text.Encoding.CodePages 10.0.15 was resolved instead.
+=== tmds.dbus.generator/net10.0 (net10.0)
+published: types=37 methods=299 il_bytes=40713 public_members=23 public_surface=6EA37A49AEED5D90
+rebuilt  : types=31 methods=292 il_bytes=48701 public_members=23 public_surface=6EA37A49AEED5D90 (/work/fedora-only/src/tmds-dbus-generator/src/Tmds.DBus.Generator/bin/Release/net10.0/Tmds.DBus.Generator.dll)
+packages used:
+  Fedora artifacts  microsoft.codeanalysis.common.5.0.0-2.26529.108
+  Fedora artifacts  microsoft.codeanalysis.csharp.5.0.0-2.26529.108
+=== Generator check: Pinta's D-Bus files and proxy calls, compiled like Pinta does
+published: OK, 3 generated files
+rebuilt-net10.0: OK, 3 generated files
+generated code, rebuilt generator compared with the published one: identical
+
+=== Patches
+- mono-addins/global.json: removed by test-pinta-deps-fedora.sh (it pins the .NET 5 SDK)
+- clipper/Clipper.csproj: written by test-pinta-deps-fedora.sh (the archive only has an old .NET Framework project, clipper_library.csproj; the test builds clipper.cs with a minimal SDK project)
+- mono-addins/Mono.Addins/Mono.Addins.csproj: removed <PackageReference Include="Microsoft.SourceLink.GitHub" (the .NET SDK includes Source Link since .NET 8)
+- mono-addins/Mono.Addins/Mono.Addins.csproj: removed <PackageReference Include="System.Reflection.Emit" (part of .NET 10, the package is not needed for net10.0)
+- mono-addins/Mono.Addins/Mono.Addins.csproj: removed <PackageReference Include="System.Collections.Immutable" (part of .NET 10, the package is not needed for net10.0)
+- mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj: removed <PackageReference Include="System.Net.Http" (part of .NET 10, the package is not needed for net10.0)
+- mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj: removed <PackageReference Include="System.Collections.NonGeneric" (part of .NET 10, the package is not needed for net10.0)
+- mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj: removed <PackageReference Include="System.Collections.Specialized" (part of .NET 10, the package is not needed for net10.0)
+- sharpziplib/src/ICSharpCode.SharpZipLib/ICSharpCode.SharpZipLib.csproj: removed <PackageReference Include="Microsoft.SourceLink.GitHub" (the .NET SDK includes Source Link since .NET 8)
+- tmds-dbus-generator/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj: removed <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" (it only checks the generator's own code while it builds, it adds nothing to the output)
+- tmds-dbus-generator/Directory.Packages.props: Microsoft.CodeAnalysis.CSharp set to 5.0.0-2.26529.108 (the version of the C# compiler in Fedora's SDK, which runs the generator; the published package used 4.12.0)
+
+=== Summary (net10.0 unless stated)
+rebuild                              build   public API packages: Fedora/SDK/rebuilt/other NuGet picked a newer version
+mono.cecil                           OK      same       0/0/0/0                            0
+sharpziplib                          OK      same       0/0/0/0                            0
+paragonclipper                       OK      same       0/0/0/0                            0
+mono.addins                          OK      same       0/0/0/0                            0
+mono.addins.cecilreflector           OK      same       0/0/1/0                            0
+mono.addins.setup                    OK      same       0/0/1/0                            0
+tmds.dbus.protocol                   OK      same       2/0/0/0                            1
+tmds.dbus.generator/netstandard2.0   FAILED  -          5/0/0/0                            1
+tmds.dbus.generator/net10.0          OK      same       2/0/0/0                            0
+generator check (Pinta's D-Bus files, Tmds.DBus.Protocol rebuilt here):
+  published generator (control)      OK      3 generated files
+  rebuilt generator, net10.0         OK      3 generated files, generated code: identical
+BUILD DONE
+Detailed logs: /home/pierr/essais-pinta/pinta-deps-feasibility/fedora-only/report
