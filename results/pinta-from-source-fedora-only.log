@@ -1,0 +1,106 @@
+=== Phase 1: Pinta and its packages from nuget.org, for the comparison build (network allowed)
+=== Pinta (the commit of the first test)
+source pinta: https://github.com/PintaProject/Pinta @ 4152e12c0e30be98db5ee2b21e188abde29ad650
+=== Pinta's packages from nuget.org (only for the comparison build)
+packages from nuget.org: 23
+FETCH OK
+=== Phase 2: pack the rebuilt packages, build Pinta twice, compare, WITHOUT network
+network check: api.nuget.org is unreachable, as expected
+=== Package sources (and nothing else)
+Fedora's source-built packages: 713
+packages inside Fedora's SDK (/usr/lib64/dotnet/library-packs): microsoft.dotnet.ilcompiler.10.0.15 microsoft.dotnet.ilcompiler.11.0.0 microsoft.net.illink.tasks.10.0.15 microsoft.net.illink.tasks.11.0.0
+=== .NET SDKs and packs installed
+  10.0.115 [/usr/lib64/dotnet/sdk]
+  11.0.100 [/usr/lib64/dotnet/sdk]
+  Microsoft.AspNetCore.App.Ref/10.0.15
+  Microsoft.AspNetCore.App.Ref/11.0.0
+  Microsoft.AspNetCore.App.Runtime.fedora.45-x64/10.0.15
+  Microsoft.AspNetCore.App.Runtime.fedora.45-x64/11.0.0
+  Microsoft.NETCore.App.Host.fedora.45-x64/10.0.15
+  Microsoft.NETCore.App.Host.fedora.45-x64/11.0.0
+  Microsoft.NETCore.App.Ref/10.0.15
+  Microsoft.NETCore.App.Ref/11.0.0
+  Microsoft.NETCore.App.Runtime.fedora.45-x64/10.0.15
+  Microsoft.NETCore.App.Runtime.fedora.45-x64/11.0.0
+=== Packing the rebuilt packages (from the patched sources of the earlier tests)
+packed paragonclipper
+packed mono.addins
+packed mono.addins.cecilreflector
+packed mono.addins.setup
+packed tmds.dbus.protocol
+packed tmds.dbus.generator
+packed gircore.glib-2.0
+packed gircore.gobject-2.0
+packed gircore.gio-2.0
+packed gircore.cairo-1.0
+packed gircore.freetype2-2.0
+packed gircore.harfbuzz-0.0
+packed gircore.pango-1.0
+packed gircore.pangocairo-1.0
+packed gircore.gdkpixbuf-2.0
+packed gircore.graphene-1.0
+packed gircore.gdk-4.0
+packed gircore.gsk-4.0
+packed gircore.gtk-4.0
+packed gircore.adw-1
+rebuilt packages: 22, missing: 0
+=== Pinta, published
+Pinta built (8 assemblies), SDK: 10.0.115, native launcher: yes
+=== Pinta, fedora-only
+Pinta built (8 assemblies), SDK: 10.0.115, native launcher: yes
+packages used by the build with the rebuilt packages:
+  rebuilt here      gircore.adw-1.0.9.0-preview.2
+  rebuilt here      gircore.cairo-1.0.0.9.0-preview.2
+  rebuilt here      gircore.freetype2-2.0.0.9.0-preview.2
+  rebuilt here      gircore.gdk-4.0.0.9.0-preview.2
+  rebuilt here      gircore.gdkpixbuf-2.0.0.9.0-preview.2
+  rebuilt here      gircore.gio-2.0.0.9.0-preview.2
+  rebuilt here      gircore.glib-2.0.0.9.0-preview.2
+  rebuilt here      gircore.gobject-2.0.0.9.0-preview.2
+  rebuilt here      gircore.graphene-1.0.0.9.0-preview.2
+  rebuilt here      gircore.gsk-4.0.0.9.0-preview.2
+  rebuilt here      gircore.gtk-4.0.0.9.0-preview.2
+  rebuilt here      gircore.harfbuzz-0.0.0.9.0-preview.2
+  rebuilt here      gircore.pango-1.0.0.9.0-preview.2
+  rebuilt here      gircore.pangocairo-1.0.0.9.0-preview.2
+  rebuilt here      mono.addins.1.4.2-alpha.4
+  rebuilt here      mono.addins.cecilreflector.1.4.2-alpha.4
+  rebuilt here      mono.addins.setup.1.4.2-alpha.4
+  rebuilt here      mono.cecil.0.10.1
+  rebuilt here      paragonclipper.6.4.2
+  rebuilt here      sharpziplib.1.3.3
+  Fedora artifacts  system.commandline.3.0.0
+  rebuilt here      tmds.dbus.generator.0.95.3
+  rebuilt here      tmds.dbus.protocol.0.95.2
+=== Code generated during the builds (GirCore and Tmds.DBus generators, and the SDK's own)
+generated code: identical (70 files)
+generated files, by generator:
+      62 GObject-2.0.Integration
+       2 Gtk-4.0.Integration
+       2 Microsoft.Interop.LibraryImportGenerator
+       1 System.Text.RegularExpressions.Generator
+       3 Tmds.DBus.Generator
+=== Public API of Pinta's assemblies, built with the published packages and with the rebuilt ones
+Pinta.Core: same
+Pinta.Docking: same
+Pinta.Effects: same
+Pinta.Gui.Addins: same
+Pinta.Gui.Widgets: same
+Pinta.Resources: same
+Pinta.Tools: same
+Pinta: same
+=== 'Pinta --version' (it parses the command line with System.CommandLine, before any GTK call)
+published: 3.2+4152e12c0e30be98db5ee2b21e188abde29ad650
+fedora-only: 3.2+4152e12c0e30be98db5ee2b21e188abde29ad650
+
+=== Summary
+rebuilt packages                   22 (all the 22 expected ones)
+Pinta, packages from nuget.org     OK
+Pinta, Fedora + rebuilt packages   OK
+packages: Fedora/SDK/rebuilt/other 1/0/22/0
+code generated during the build    identical (70 files)
+public API of Pinta's assemblies   same: 8, different: 0
+Pinta --version, published         3.2+4152e12c0e30be98db5ee2b21e188abde29ad650
+Pinta --version, fedora-only       3.2+4152e12c0e30be98db5ee2b21e188abde29ad650
+BUILD DONE
+Detailed logs: /home/pierr/essais-pinta/pinta-from-source/fedora-only/report

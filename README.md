@@ -15,6 +15,10 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
    nuget.org?
 2. Step 2 (8 December 2026): can the 9 packages outside GirCore be rebuilt from source with
    Fedora's packages only, without nuget.org?
+3. Step 3 (8 December 2026): can the 14 GirCore packages be rebuilt with Fedora's packages only,
+   including GirTool, the tool that generates their code?
+4. Step 4 (8 December 2026): does Pinta build from all these rebuilt packages, with the same result
+   as with the packages from nuget.org?
 
 ## Step 1 (7 December 2026)
 
@@ -105,6 +109,96 @@ they generate exactly the same code ([log, lines 91-94](results/pinta-deps-fedor
 GirCore already builds its own source generators for net10.0
 ([GirCore.Integrations.props](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/properties/GirCore.Integrations.props#L4-L11)).
 
+## Step 3: GirCore, with Fedora's packages only (8 December 2026)
+
+The test uses gir.core at the commit recorded in the published 0.9.0-preview.2 packages, and the
+gir-files commit used with it ([log, lines 388-390](results/gircore-libs-fedora-only.log#L388-L390)). The package sources are the same
+as in step 2. The logs call the two parts "step A" and "step B".
+
+### Step 3A: the 14 libraries
+
+- GirTool generates the C# code from the 29 GIR files listed in
+  [GenerateLibs.fsx](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/scripts/GenerateLibs.fsx#L12-L40): 15053 files
+  ([log, lines 423-425](results/gircore-libs-fedora-only.log#L423-L425)). In this step, GirTool itself is still built from nuget.org
+  packages ([log, lines 391-399](results/gircore-libs-fedora-only.log#L391-L399)). Step 3B removes them.
+- Then, without network, the test builds the 14 libraries for net10.0, and the 2 source generators
+  that the GObject-2.0 and Gtk-4.0 packages include. All 16 have the same public API as the
+  published packages. The numbers of types, methods and IL bytes are also the same
+  ([log, lines 432-519](results/gircore-libs-fedora-only.log#L432-L519), [summary](results/gircore-libs-fedora-only.log#L524-L541)).
+- The only packages used are Microsoft.CodeAnalysis.Common and Microsoft.CodeAnalysis.CSharp
+  5.0.0-2.26529.108 from Fedora, for the source generators.
+- One patch: the generators ask for Microsoft.CodeAnalysis.CSharp 5.0.0
+  ([GirCore.Integrations.props](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/properties/GirCore.Integrations.props#L29)). Fedora has
+  5.0.0-2.26529.108 and 5.12.0-1.26529.118 ([list, lines 119-120](results/fedora45-source-built-packages.txt#L119-L120)). The test
+  sets 5.0.0-2.26529.108, the version of the C# compiler in Fedora's .NET 10 SDK ([log, line 427](results/gircore-libs-fedora-only.log#L427)).
+
+### Step 3B: GirTool
+
+GirTool targets net11.0 ([GirCore.Tooling.props](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/properties/GirCore.Tooling.props#L4)). With
+Fedora's packages:
+
+- Microsoft.CodeAnalysis.CSharp: GirTool asks for 5.0.0
+  ([Generator.csproj](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/src/Generation/Generator/Generator.csproj#L7)). The test sets
+  5.12.0-1.26529.118, the version of the C# compiler in Fedora's .NET 11 SDK
+  ([log, line 39](results/girtool-fedora-only.log#L39)).
+- System.CommandLine: GirTool asks for 2.0.0-beta4.22272.1
+  ([GirTool.csproj](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/src/Generation/GirTool/GirTool.csproj#L8)). Fedora has 2.0.15 and 3.0.0
+  ([list, lines 599-600](results/fedora45-source-built-packages.txt#L599-L600)), and the API changed after 2.0.0-beta4
+  ([migration guide](https://learn.microsoft.com/en-us/dotnet/standard/commandline/migration-guide-2.0.0-beta5)). I ported GirTool's command line code to 2.0.15:
+  [0002-system-commandline-2.0.patch](scripts/gircore-libs/patches/0002-system-commandline-2.0.patch).
+- StrongInject ([GirLoader.csproj](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/src/Generation/GirLoader/GirLoader.csproj#L7)) is not in
+  Fedora. I replaced it with plain code that creates the same objects:
+  [0001-replace-stronginject.patch](scripts/gircore-libs/patches/0001-replace-stronginject.patch).
+- OneOf ([GirLoader.csproj](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/src/Generation/GirLoader/GirLoader.csproj#L8)), Serilog and
+  Serilog.Sinks.Console ([GirCore.Logging.props](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/properties/GirCore.Logging.props#L4-L5)) are
+  not in Fedora. The test rebuilds them from their source commits ([log, lines 3-5](results/girtool-fedora-only.log#L3-L5)), with
+  small patches that remove PackageReferences not needed with net10.0 or the .NET SDK ([log, lines 13-15](results/girtool-fedora-only.log#L13-L15)).
+  They have the same public API as on nuget.org ([log, lines 16-35](results/girtool-fedora-only.log#L16-L35)).
+
+GirTool then builds with 3 packages from Fedora and the 3 rebuilt ones
+([log, lines 40-48](results/girtool-fedora-only.log#L40-L48)). It generates exactly the same 15053 files as in step 3A
+([log, lines 49-51](results/girtool-fedora-only.log#L49-L51)).
+
+The two GirTool patches change GirTool's own code, not the libraries. A Fedora package would have to
+carry them.
+
+## Step 4: Pinta, from all the rebuilt packages (8 December 2026)
+
+Without network, the test packs the 22 rebuilt packages, with the same IDs and versions as on
+nuget.org, so Pinta's project files do not change ([log, lines 25-46](results/pinta-from-source-fedora-only.log#L25-L46)). Then it builds
+Pinta (same commit as in step 1) twice, with Fedora's .NET 10 SDK 10.0.115:
+
+- with the 23 packages from nuget.org (downloaded before, with network), to compare;
+- with Fedora's packages and the rebuilt packages only.
+
+Results (log: [pinta-from-source-fedora-only.log](results/pinta-from-source-fedora-only.log)):
+
+| Check | Result |
+|---|---|
+| Build with Fedora's and the rebuilt packages | OK, no patch to Pinta ([lines 49-50](results/pinta-from-source-fedora-only.log#L49-L50)) |
+| Packages used | 22 rebuilt here, and System.CommandLine 3.0.0 from Fedora ([lines 51-74](results/pinta-from-source-fedora-only.log#L51-L74)) |
+| Code generated during the build | identical, 70 files ([lines 75-82](results/pinta-from-source-fedora-only.log#L75-L82)) |
+| Public API of Pinta's 8 assemblies | same ([lines 83-91](results/pinta-from-source-fedora-only.log#L83-L91)) |
+| `Pinta --version` | same output for both builds ([lines 92-94](results/pinta-from-source-fedora-only.log#L92-L94)) |
+
+The generated code comes from the GirCore generators, Tmds.DBus.Generator (built for net10.0, see
+step 2) and two generators of the .NET SDK.
+
+Limits:
+
+- The GirCore libraries are built from the code generated in step 3A. Step 3B shows that the GirTool
+  built with Fedora's packages generates the same files.
+- The rebuilt packages only contain net10.0 assemblies. The published GirCore packages also have
+  net11.0 ([GirCore.Libraries.props](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/properties/GirCore.Libraries.props#L4)).
+- I only ran `Pinta --version` in the container. I did not start the user interface: the container
+  has no display.
+- Both SDKs are installed in the test image. To build with the .NET 10 SDK, the test writes a
+  `global.json` and runs `dotnet` from its folder: the `dotnet` command looks for `global.json` from
+  the current folder, not from the project folder
+  ([global.json overview](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json)). The
+  native launcher then comes from the SDK's `packs` folder
+  (Microsoft.NETCore.App.Host.fedora.45-x64, [line 19](results/pinta-from-source-fedora-only.log#L19)), with no NuGet package.
+
 ## What I learned
 
 - Rebuilding SharpZipLib with its strong-name key fails on Fedora 45 (`invalid digest`).
@@ -118,6 +212,8 @@ GirCore already builds its own source generators for net10.0
   [pinta-rebuild.csv](results/pinta-rebuild.csv). Licenses: [pinta-licenses.csv](results/pinta-licenses.csv).
 - Built for net10.0, most libraries need only Fedora's .NET SDK, or a few packages from Fedora.
 - A source generator built for netstandard2.0 needs packages that Fedora does not have.
+- For each source generator, I used the Roslyn version of the C# compiler that runs it: Fedora's
+  .NET 10 SDK for the GirCore generators used by Pinta, Fedora's .NET 11 SDK for GirTool.
 
 ## About the comparison
 
@@ -135,11 +231,9 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 ## Not done yet
 
-- GirCore with Fedora's packages only: 4 of the 8 packages of its generator are not in Fedora
-  (OneOf, StrongInject, Serilog, Serilog.Sinks.Console), and it uses a preview version of
-  System.CommandLine.
-- Pinta itself, built from all the rebuilt packages.
-- A build in Copr or Koji.
+- Start Pinta's user interface from the build with the rebuilt packages.
+- A build in Copr or Koji, from an RPM spec file.
+- The net11.0 builds of the GirCore libraries (Pinta does not use them).
 
 ## Run it yourself
 
@@ -154,6 +248,13 @@ You need Docker or Podman on x86_64.
 # each library uses), the second one rebuilds with Fedora's packages only.
 ./scripts/test-pinta-deps-fedora.sh docker 2>&1 | tee pinta-deps.log
 ./scripts/test-pinta-deps-fedora-only.sh docker 2>&1 | tee pinta-deps-fedora-only.log
+
+# Step 3, from the same folder (it reuses the folders of step 2)
+./scripts/test-gircore-libs-fedora-only.sh docker 2>&1 | tee gircore-libs-fedora-only.log
+./scripts/test-girtool-fedora-only.sh docker 2>&1 | tee girtool-fedora-only.log
+
+# Step 4, from the same folder
+./scripts/test-pinta-from-source-fedora-only.sh docker 2>&1 | tee pinta-from-source-fedora-only.log
 ```
 
 The GirCore log in `results/` comes from an older version of the script: its last step failed
