@@ -25,7 +25,7 @@
 # Only managed assemblies: there is nothing for debuginfo.
 %global debug_package %{nil}
 
-# The package is noarch: its files go into /usr/lib, not into %%{_libdir} (/usr/lib64 on x86_64).
+# The package is noarch: Pinta's folder is /usr/lib/pinta, not %%{_libdir}/pinta (/usr/lib64 on x86_64).
 %global noarch_libdir %{_prefix}/lib
 
 Name:           pinta

@@ -108,7 +108,15 @@ def main():
         same_dll_count = sum(1 for path in common if path.endswith(".dll") and path not in different)
 
         print(f"files only in the first RPM: {len(only_first)}")
+
+        for path in only_first:
+            print(f"  {path}")
+
         print(f"files only in the second RPM: {len(only_second)}")
+
+        for path in only_second:
+            print(f"  {path}")
+
         print(f"files in both RPMs: {len(common)}, with a different SHA-256: {len(different)}")
 
         for path in different:

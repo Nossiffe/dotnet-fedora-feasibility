@@ -414,7 +414,9 @@ package, last built for Fedora 40 ([packages.fedoraproject.org](https://packages
 
 ## Step 8: noarch (9 December 2026)
 
-The RPM of steps 6 and 7 has no native code. `dotnet publish` makes an apphost (a native launcher),
+The RPM of steps 6 and 7 has no native code. By default, `dotnet publish` also makes a native
+executable, the apphost
+([UseAppHost](https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#useapphost)),
 but Pinta's install does not install it. It copies only the `.dll` and `.json` files of the publish
 folder ([install.proj, lines 29-35](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/installer/linux/install.proj#L29-L35)),
 and `/usr/bin/pinta` is a shell script that runs `dotnet .../Pinta.dll`
@@ -493,21 +495,22 @@ As in step 7, the only line marked `[!]` in the reviews asks the reviewer to tes
 SHA-256. I ran it on the RPMs of build 11464908
 ([pinta-copr-11464908-compare.txt](results/pinta-copr-11464908-compare.txt)).
 
-- Fedora 45, x86_64 and aarch64: the two RPMs have the same 309 files. 308 are identical, with the
-  30 DLLs. Only `Pinta.deps.json` is different ([lines 8-12](results/pinta-copr-11464908-compare.txt#L8-L12)).
+- Fedora 45, x86_64 and aarch64: the two RPMs have the same 309 files. 308 are identical,
+  including the 30 DLLs. Only `Pinta.deps.json` is different ([lines 8-12](results/pinta-copr-11464908-compare.txt#L8-L12)).
 - In `Pinta.deps.json`, only the `sha512` values of 21 libraries are different: the 21 NuGet packages
-  that the spec builds and that Pinta uses. The rest of the file is the same, with the value of
+  that the spec builds and that Pinta uses. The rest of the file is the same, including the value of
   System.CommandLine, which comes from Fedora ([lines 13-45](results/pinta-copr-11464908-compare.txt#L13-L45)).
 - Rawhide, x86_64 and aarch64: same result ([lines 47-87](results/pinta-copr-11464908-compare.txt#L47-L87)).
 - Fedora 45 x86_64 and Rawhide x86_64, two builds on x86_64: the same 21 values are different
-  ([lines 89-129](results/pinta-copr-11464908-compare.txt#L89-L129)). So these values change from one
-  build to another, not with the architecture.
+  ([lines 89-129](results/pinta-copr-11464908-compare.txt#L89-L129)). So they also change between two
+  builds on the same architecture.
 
 ### Limits
 
 - I did not build on ppc64le and s390x.
 - `/usr/lib/pinta` is my choice. I do not know yet if the SIG prefers another folder, for example
-  `/usr/share/pinta` (the rpmlint warning names `/usr/share`).
+  `/usr/share/pinta`: the description of the rpmlint warning names `/usr/share`
+  ([BinariesCheck.toml, lines 85-88](https://github.com/rpm-software-management/rpmlint/blob/591256714fd1ff249343f4bdd8d4a63bd8456fc8/rpmlint/descriptions/BinariesCheck.toml#L85-L88)).
 - I did not test the user interface of release 3 by hand.
 - I did not install the RPMs from the Copr repository.
 
@@ -578,6 +581,7 @@ You need Docker or Podman on x86_64.
 ./scripts/test-pinta-gui.sh docker 2>&1 | tee pinta-gui.log
 
 # Step 6 needs nothing from the earlier steps. mock needs a privileged container.
+# These scripts build the current spec: release 3, noarch (step 8).
 ./scripts/test-pinta-rpm.sh docker 2>&1 | tee pinta-rpm-mock.log
 ./scripts/test-pinta-rpm-offline.sh docker 2>&1 | tee pinta-rpm-offline.log
 ./scripts/test-pinta-gui.sh docker rpm 2>&1 | tee pinta-rpm-gui.log
