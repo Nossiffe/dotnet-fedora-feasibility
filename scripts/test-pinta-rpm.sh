@@ -6,6 +6,7 @@
 #      rpmbuild makes the source RPM, and mock rebuilds it. mock installs the BuildRequires from
 #      Fedora's repositories, then runs rpmbuild. test-pinta-rpm-offline.sh checks the build without network.
 #   2. In a new Fedora 45 container: dnf installs the built RPM, then 'pinta --version' runs.
+#   3. In another new Fedora 45 container: rpmlint checks the source RPM and the RPM.
 #
 # Needs nothing from the earlier tests. This runs third-party build code: keep it inside containers.
 # mock makes its own chroot: the container must be privileged.
@@ -45,12 +46,23 @@ echo "=== Phase 2: install the RPM in a new Fedora 45 container, then run 'pinta
 # shellcheck disable=SC2016 # The variables are expanded inside the container.
 "$engine" run --rm -v "$results_dir:/results:ro" registry.fedoraproject.org/fedora:45 bash -c '
     set -euo pipefail
-    rpm_file="$(find /results -name "pinta-*.x86_64.rpm" | head -n 1)"
+    rpm_file="$(find /results -name "pinta-*.noarch.rpm" | head -n 1)"
     echo "installing $(basename "$rpm_file")"
     dnf -y install "$rpm_file" > /tmp/dnf.log 2>&1 || { tail -n 30 /tmp/dnf.log; exit 1; }
     rpm -q pinta
+    echo "architecture: $(rpm -q --qf "%{ARCH}" pinta)"
     echo "files in the package: $(rpm -ql pinta | wc -l)"
+    echo "launcher: $(grep "^exec " /usr/bin/pinta)"
     echo "pinta --version: $(pinta --version)"
+'
+
+echo "=== Phase 3: rpmlint on the source RPM and the RPM"
+# shellcheck disable=SC2016 # The variables are expanded inside the container.
+"$engine" run --rm -v "$results_dir:/results:ro" registry.fedoraproject.org/fedora:45 bash -c '
+    set -uo pipefail
+    dnf -y install rpmlint > /tmp/dnf.log 2>&1 || { tail -n 30 /tmp/dnf.log; exit 1; }
+    rpmlint /results/pinta-*.rpm
+    echo "rpmlint exit code: $?"
 '
 
 echo "Logs and RPMs: $results_dir"

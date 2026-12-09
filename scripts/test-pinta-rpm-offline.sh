@@ -19,7 +19,7 @@ offline_dir="$(pwd)/pinta-rpm/offline"
 image_name="pinta-rpm-offline:fedora45"
 
 source_rpm="$(find "$results_dir" -name 'pinta-*.src.rpm' 2> /dev/null | head -n 1)"
-mock_rpm="$(find "$results_dir" -name 'pinta-*.x86_64.rpm' 2> /dev/null | head -n 1)"
+mock_rpm="$(find "$results_dir" -name 'pinta-*.noarch.rpm' 2> /dev/null | head -n 1)"
 
 if [ -z "$source_rpm" ] || [ -z "$mock_rpm" ]; then
     echo "ERROR: run test-pinta-rpm.sh first, from this folder (it makes pinta-rpm/results)."
@@ -71,7 +71,7 @@ if [ "$build_status" -ne 0 ]; then
     exit 1
 fi
 
-offline_rpm="$(find "$offline_dir" -name 'pinta-*.x86_64.rpm' | head -n 1)"
+offline_rpm="$(find "$offline_dir" -name 'pinta-*.noarch.rpm' | head -n 1)"
 
 echo "=== The RPM built without network, compared with the RPM built by mock"
 # shellcheck disable=SC2016 # The variables are expanded inside the container.

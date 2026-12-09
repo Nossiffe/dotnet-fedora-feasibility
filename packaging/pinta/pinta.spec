@@ -25,9 +25,12 @@
 # Only managed assemblies: there is nothing for debuginfo.
 %global debug_package %{nil}
 
+# The package is noarch: its files go into /usr/lib, not into %%{_libdir} (/usr/lib64 on x86_64).
+%global noarch_libdir %{_prefix}/lib
+
 Name:           pinta
 Version:        3.2~%{pinta_date}git%{pinta_shortcommit}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt).
@@ -68,8 +71,10 @@ Patch6:         serilog-sinks-console-nullable.patch
 Patch7:         girtool-replace-stronginject.patch
 Patch8:         girtool-system-commandline-2.0.patch
 
-# Only tested on x86_64.
-ExclusiveArch:  x86_64
+# Like Pinta's own install: .NET assemblies and a shell script, no apphost.
+BuildArch:      noarch
+# The architectures that .NET runs on (%%{dotnet_arches} comes from redhat-rpm-config).
+ExclusiveArch:  %{dotnet_arches} noarch
 
 # Pinta targets net10.0. GirTool targets net11.0.
 BuildRequires:  dotnet-sdk-10.0
@@ -92,8 +97,8 @@ BuildRequires:  libappstream-glib
 
 Requires:       dotnet-runtime-10.0
 # Pinta uses GTK 4 and libadwaita through GirCore. The versions come from Pinta's configure.ac.
-Requires:       gtk4%{?_isa} >= 4.18
-Requires:       libadwaita%{?_isa} >= 1.8
+Requires:       gtk4 >= 4.18
+Requires:       libadwaita >= 1.8
 # The icons go into folders that hicolor-icon-theme owns.
 Requires:       hicolor-icon-theme
 
@@ -214,7 +219,8 @@ done
 pushd Pinta
 intltoolize --copy --force --automake
 autoreconf --force --install
-%configure
+# The last --libdir wins: it replaces the %%{_libdir} that %%configure passes.
+%configure --libdir=%{noarch_libdir}
 popd
 %make_build -C Pinta
 
@@ -222,9 +228,9 @@ popd
 %install
 %make_install -C Pinta
 # For add-in developers: not needed to run Pinta.
-rm %{buildroot}%{_libdir}/pkgconfig/pinta.pc
+rm %{buildroot}%{noarch_libdir}/pkgconfig/pinta.pc
 # rpmlint: the DLLs that come from the NuGet packages are installed with mode 744.
-find %{buildroot}%{_libdir}/%{name} -name '*.dll' -exec chmod 0644 {} +
+find %{buildroot}%{noarch_libdir}/%{name} -name '*.dll' -exec chmod 0644 {} +
 %find_lang %{name}
 
 
@@ -232,14 +238,14 @@ find %{buildroot}%{_libdir}/%{name} -name '*.dll' -exec chmod 0644 {} +
 desktop-file-validate %{buildroot}%{_datadir}/applications/com.github.PintaProject.Pinta.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/com.github.PintaProject.Pinta.metainfo.xml
 # Pinta reads its command line before it starts GTK: --version needs no display.
-dotnet %{buildroot}%{_libdir}/%{name}/Pinta.dll --version
+dotnet %{buildroot}%{noarch_libdir}/%{name}/Pinta.dll --version
 
 
 %files -f %{name}.lang
 %license Pinta/license-mit.txt Pinta/license-pdn.txt licenses/*
 %doc Pinta/readme.md Pinta/CHANGELOG.md
 %{_bindir}/%{name}
-%{_libdir}/%{name}/
+%{noarch_libdir}/%{name}/
 %{_datadir}/applications/com.github.PintaProject.Pinta.desktop
 %{_metainfodir}/com.github.PintaProject.Pinta.metainfo.xml
 %{_datadir}/icons/hicolor/*/*/*
@@ -247,6 +253,10 @@ dotnet %{buildroot}%{_libdir}/%{name}/Pinta.dll --version
 
 
 %changelog
+* Wed Dec 09 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-3
+- Build as noarch, like Pinta's own install: .NET assemblies and a shell script, no apphost
+- Install the assemblies in /usr/lib/pinta
+
 * Wed Dec 09 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-2
 - Install the DLLs with mode 644
 - Require hicolor-icon-theme for the icon folders

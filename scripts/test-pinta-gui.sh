@@ -27,7 +27,7 @@ build_name="${2:-fedora-only}"
 files_dir="$(pwd)/pinta-gui-files"
 
 if [ "$build_name" = rpm ]; then
-    rpm_file="$(find "$(pwd)/pinta-rpm/results" -name 'pinta-*.x86_64.rpm' 2> /dev/null | head -n 1)"
+    rpm_file="$(find "$(pwd)/pinta-rpm/results" -name 'pinta-*.noarch.rpm' 2> /dev/null | head -n 1)"
 
     if [ -z "$rpm_file" ]; then
         echo "ERROR: no Pinta RPM in pinta-rpm/results. Run test-pinta-rpm.sh first, from this folder."
