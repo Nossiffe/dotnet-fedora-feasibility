@@ -27,14 +27,16 @@
 
 Name:           pinta
 Version:        3.2~%{pinta_date}git%{pinta_shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt).
-# Icons: the Silk and Fugue icon sets are CC-BY-3.0 (Pinta's readme.md).
-# Bundled: GirCore, Mono.Addins, Mono.Cecil, SharpZipLib, Tmds.DBus.Protocol, System.CommandLine: MIT.
+# Pinta's icons (readme.md and Pinta.Resources/icons/hicolor/scalable/readme.md): Silk and Fugue:
+# CC-BY-3.0. Google Material icons: Apache-2.0. Fluent UI icons: MIT. GIMP icons: CC-BY-4.0.
+# Bundled: GirCore, Mono.Cecil, SharpZipLib, Tmds.DBus.Protocol, System.CommandLine: MIT.
+# Bundled: Mono.Addins: MIT, and Apache-2.0 for Mono.Addins.Setup/WebRequestHelper.cs.
 # Bundled: Clipper (ParagonClipper): BSL-1.0.
-License:        MIT AND BSL-1.0 AND CC-BY-3.0
+License:        MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-3.0 AND CC-BY-4.0
 URL:            https://www.pinta-project.com/
 
 Source0:        https://github.com/PintaProject/Pinta/archive/%{pinta_commit}/Pinta-%{pinta_commit}.tar.gz
@@ -92,6 +94,8 @@ Requires:       dotnet-runtime-10.0
 # Pinta uses GTK 4 and libadwaita through GirCore. The versions come from Pinta's configure.ac.
 Requires:       gtk4%{?_isa} >= 4.18
 Requires:       libadwaita%{?_isa} >= 1.8
+# The icons go into folders that hicolor-icon-theme owns.
+Requires:       hicolor-icon-theme
 
 Provides:       bundled(nuget-GirCore.Adw-1) = 0.9.0~preview.2
 Provides:       bundled(nuget-GirCore.Cairo-1.0) = 0.9.0~preview.2
@@ -219,6 +223,8 @@ popd
 %make_install -C Pinta
 # For add-in developers: not needed to run Pinta.
 rm %{buildroot}%{_libdir}/pkgconfig/pinta.pc
+# rpmlint: the DLLs that come from the NuGet packages are installed with mode 744.
+find %{buildroot}%{_libdir}/%{name} -name '*.dll' -exec chmod 0644 {} +
 %find_lang %{name}
 
 
@@ -241,5 +247,10 @@ dotnet %{buildroot}%{_libdir}/%{name}/Pinta.dll --version
 
 
 %changelog
+* Wed Dec 09 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-2
+- Install the DLLs with mode 644
+- Require hicolor-icon-theme for the icon folders
+- Add Apache-2.0 and CC-BY-4.0 to the License tag
+
 * Tue Dec 08 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-1
 - Feasibility build: Pinta and its NuGet packages from source, with Fedora's packages only

@@ -39,6 +39,9 @@ download_sources() {
 build_source_rpm() {
     echo "=== Source RPM"
     as_builder rpmbuild -bs --define "_topdir $topdir" "$topdir/SPECS/pinta.spec"
+
+    # Kept even if mock fails: it is the file to upload to Copr.
+    cp "$topdir"/SRPMS/*.src.rpm "$results_dir/"
 }
 
 # Information only: mock's rpmbuild_networking setting (False: rpmbuild gets no network).

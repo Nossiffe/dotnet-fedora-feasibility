@@ -22,6 +22,7 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
 5. Step 5 (8 December 2026): does the user interface of this Pinta work?
 6. Step 6 (8 December 2026): can all of this be one RPM package, built with mock and without
    network?
+7. Step 7 (9 December 2026): does this RPM package build in Copr, for Fedora 45 and Rawhide?
 
 ## Step 1 (7 December 2026)
 
@@ -229,7 +230,8 @@ Limits:
 ## Step 6: an RPM package (8 December 2026)
 
 [pinta.spec](packaging/pinta/pinta.spec) builds Pinta and the NuGet packages of steps 2 to 4 from
-source, in one RPM. Its folder, [packaging/pinta](packaging/pinta), also has:
+source, in one RPM. This step tests release 1 of the spec. The spec links below point to that
+version, and step 7 lists what changed after it. Its folder, [packaging/pinta](packaging/pinta), also has:
 
 - [build-dependencies.sh](packaging/pinta/build-dependencies.sh): it builds the packages in order,
   into a local package source, like the scripts of steps 2 to 4. It also builds OneOf, Serilog and
@@ -245,18 +247,18 @@ The spec:
 - downloads the source archives of the commits used in steps 1 to 4 (12 sources);
 - uses only two package sources: Fedora's source-built packages, from the two
   `-source-built-artifacts` packages in BuildRequires, and the packages it builds
-  ([spec, lines 181-190](packaging/pinta/pinta.spec#L181-L190));
+  ([spec, lines 181-190](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/31006ebe5569a8e5dd170c9538f3c79e9b8114f5/packaging/pinta/pinta.spec#L181-L190));
 - builds Pinta with Pinta's autotools files (`configure`, `make`, `make install`). A `global.json`
-  in Pinta's folder is enough to use the .NET 10 SDK ([spec, lines 169-178](packaging/pinta/pinta.spec#L169-L178));
+  in Pinta's folder is enough to use the .NET 10 SDK ([spec, lines 169-178](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/31006ebe5569a8e5dd170c9538f3c79e9b8114f5/packaging/pinta/pinta.spec#L169-L178));
 - asks for dotnet-runtime-10.0, gtk4 and libadwaita at run time, with the versions of Pinta's
   [configure.ac](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/configure.ac#L50-L51)
-  ([spec, lines 91-94](packaging/pinta/pinta.spec#L91-L94));
+  ([spec, lines 91-94](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/31006ebe5569a8e5dd170c9538f3c79e9b8114f5/packaging/pinta/pinta.spec#L91-L94));
 - lists 22 NuGet packages with `Provides: bundled(nuget-...)`
-  ([spec, lines 96-117](packaging/pinta/pinta.spec#L96-L117)): the packages that Pinta uses in
+  ([spec, lines 96-117](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/31006ebe5569a8e5dd170c9538f3c79e9b8114f5/packaging/pinta/pinta.spec#L96-L117)): the packages that Pinta uses in
   step 4 ([log, lines 51-74](results/pinta-from-source-fedora-only.log#L51-L74)), without
   Tmds.DBus.Generator, which only runs during the build;
 - checks the .desktop and AppStream files, and runs `Pinta --version`
-  ([spec, lines 225-229](packaging/pinta/pinta.spec#L225-L229)).
+  ([spec, lines 225-229](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/31006ebe5569a8e5dd170c9538f3c79e9b8114f5/packaging/pinta/pinta.spec#L225-L229)).
 
 The version is `3.2~20261201git4152e12`: the commit is not a release, and `Pinta --version` gives 3.2.
 
@@ -329,7 +331,84 @@ I checked by hand, in one run:
   ([installed packages, lines 531-532](results/pinta-rpm-mock-installed-packages.log#L531-L532), third column).
 - Only x86_64.
 - The user interface test has the same limits as in step 5.
-- Not built in Copr or Koji yet.
+- Not built in Koji. For Copr, see step 7.
+
+## Step 7: Copr (9 December 2026)
+
+[Copr](https://copr.fedorainfracloud.org/) builds RPM packages with mock and publishes them as a
+repository. [My Copr project](https://copr.fedorainfracloud.org/coprs/nossiffe/pinta-from-source/) builds the source RPM of step 6 for Fedora 45 and for
+Rawhide, on x86_64, with "Enable internet access during builds" off, and runs fedora-review after
+each build.
+
+### First build: release 1
+
+[Build 11463905](https://copr.fedorainfracloud.org/coprs/nossiffe/pinta-from-source/build/11463905/) works on both Fedora versions. fedora-review
+([review](results/pinta-copr-11463905-fedora-45-review.txt)) finds three things to fix:
+
+- rpmlint: 22 errors, all the same. The DLLs that come from the NuGet packages are installed with
+  mode 744 ([review, lines 199-221](results/pinta-copr-11463905-fedora-45-review.txt#L199-L221)).
+- The icon folders have no owner ([review, lines 73-74](results/pinta-copr-11463905-fedora-45-review.txt#L73-L74)).
+- The License tag is not complete. In the files that go into the RPM, I found two more licenses:
+  - Pinta's icons also come from Google Material Icons (Apache-2.0) and from GIMP (CC-BY-4.0)
+    ([icons readme.md, lines 9-24](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Resources/icons/hicolor/scalable/readme.md?plain=1#L9-L24)).
+  - One file of Mono.Addins.Setup is under Apache-2.0
+    ([WebRequestHelper.cs, lines 10-13](https://github.com/mono/mono-addins/blob/837c3290113fde43d7bc2a9b390d533bb3a5fbed/Mono.Addins.Setup/Mono.Addins.Setup/WebRequestHelper.cs#L10-L13)),
+    and the project compiles all its .cs files
+    ([Mono.Addins.Setup.csproj, line 1](https://github.com/mono/mono-addins/blob/837c3290113fde43d7bc2a9b390d533bb3a5fbed/Mono.Addins.Setup/Mono.Addins.Setup.csproj#L1)).
+
+  The license scan also finds the Microsoft Public License in Mono.Cecil, but only in the PDB
+  reader, which is not in Mono.Cecil.dll
+  ([Mono.Cecil.csproj, lines 9-16](https://github.com/jbevain/cecil/blob/5e52c3ab69a3ee1e9102edfea89177cf43a65535/Mono.Cecil.csproj#L9-L16)).
+
+### Second build: release 2
+
+Release 2 of the spec installs the DLLs with mode 644, requires `hicolor-icon-theme` (it owns the
+icon folders), and adds Apache-2.0 and CC-BY-4.0 to the License tag
+([spec changelog](packaging/pinta/pinta.spec#L249-L256)). I tested it with mock first, with the same
+result as in step 6 ([log, lines 303-310](results/pinta-rpm-mock-release-2.log#L303-L310)), and
+rpmlint gives 0 errors ([rpmlint log, line 14](results/pinta-rpm-release-2-rpmlint.log#L14)).
+
+[Build 11464036](https://copr.fedorainfracloud.org/coprs/nossiffe/pinta-from-source/build/11464036/) works on both Fedora versions. I keep its logs and
+reviews here: [Fedora 45 log](results/pinta-copr-11464036-fedora-45.log.gz),
+[Rawhide log](results/pinta-copr-11464036-rawhide.log.gz), and their main lines with line numbers
+in [pinta-copr-summary.log](results/pinta-copr-summary.log).
+
+| Check | Fedora 45 | Rawhide |
+|---|---|---|
+| Network | `'enable_net': False` ([summary, line 5](results/pinta-copr-summary.log#L5)) | same ([line 19](results/pinta-copr-summary.log#L19)) |
+| Fedora's source-built packages | 10.0.115-1.fc45 and 11.0.100-1.fc45 ([lines 8-9](results/pinta-copr-summary.log#L8-L9)) | 10.0.115-2.fc46 and 11.0.100-1.fc46 ([lines 22-23](results/pinta-copr-summary.log#L22-L23)) |
+| NuGet packages built | 25, none missing ([line 10](results/pinta-copr-summary.log#L10)) | same ([line 24](results/pinta-copr-summary.log#L24)) |
+| Pinta's build | .NET SDK 10.0.115, net10.0 ([lines 11-12](results/pinta-copr-summary.log#L11-L12)) | same ([lines 25-26](results/pinta-copr-summary.log#L25-L26)) |
+| `%check` | AppStream OK, `--version` gives 3.2 ([lines 13-14](results/pinta-copr-summary.log#L13-L14)) | same ([lines 27-28](results/pinta-copr-summary.log#L27-L28)) |
+| Errors, mentions of nuget.org | none ([line 4](results/pinta-copr-summary.log#L4)) | none ([line 18](results/pinta-copr-summary.log#L18)) |
+| rpmlint | 0 errors, 2 warnings ([review, lines 185-187](results/pinta-copr-11464036-fedora-45-review.txt#L185-L187)) | same ([review, lines 185-187](results/pinta-copr-11464036-rawhide-review.txt#L185-L187)) |
+| Icon folders | owned ([review, lines 104-105](results/pinta-copr-11464036-fedora-45-review.txt#L104-L105)) | same |
+| Sources | same SHA-256 as upstream for the 12 sources ([review, lines 212-249](results/pinta-copr-11464036-fedora-45-review.txt#L212-L249)) | same |
+
+fedora-review ran on the RPMs built by Copr (`--prebuilt`,
+[review, line 322](results/pinta-copr-11464036-fedora-45-review.txt#L322)). The only line marked
+`[!]` asks the reviewer to test the build in mock
+([review, line 132](results/pinta-copr-11464036-fedora-45-review.txt#L132)): step 6 does that.
+
+The two rpmlint warnings:
+
+- `specfile-warning sh: warning: setlocale`: the build machine has no en_US.UTF-8 locale.
+- `only-non-binary-in-usr-lib`: the package is built for x86_64, but it has only .NET DLLs, no
+  native binary. I do not know yet if such a package should be noarch.
+
+fedora-review also lists two issues that do not apply here: a C or C++ compiler in BuildRequires
+(Pinta is not C or C++), and the name `pinta`, which already exists in Fedora
+([review, lines 27-38](results/pinta-copr-11464036-fedora-45-review.txt#L27-L38)): it is the old
+package, last built for Fedora 40 ([packages.fedoraproject.org](https://packages.fedoraproject.org/pkgs/pinta/pinta/)).
+
+### Limits
+
+- The license review is not complete. Two questions are open: the GIR files used to generate
+  GirCore's code are under LGPL-2.1 ([gir-files LICENSE](https://github.com/Gir-Core/gir-files/blob/520c994d143786b6c65e5bffdb6caa7ebcb1eac2/LICENSE)), and the Paint.NET
+  exception of step 6.
+- I did not install the RPMs from the Copr repository. The mock test of release 2 installs its own
+  RPM with dnf ([log, lines 306-310](results/pinta-rpm-mock-release-2.log#L306-L310)).
+- Only x86_64.
 
 ## What I learned
 
@@ -368,7 +447,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 - Test more of Pinta's user interface: other tools, effects and file formats, and the features that
   use D-Bus.
-- A build of the spec in Copr, then rpmlint and a review of the licenses.
+- Answers from the .NET SIG: one RPM with all the libraries, the two SDKs, x86_64 or noarch.
+- The end of the license review (step 7, limits), then a package review request.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
 
 ## Run it yourself
@@ -400,6 +480,9 @@ You need Docker or Podman on x86_64.
 ./scripts/test-pinta-rpm-offline.sh docker 2>&1 | tee pinta-rpm-offline.log
 ./scripts/test-pinta-gui.sh docker rpm 2>&1 | tee pinta-rpm-gui.log
 ```
+
+For step 7, upload the source RPM from `pinta-rpm/results/` to a Copr project with the
+`fedora-45-x86_64` and `fedora-rawhide-x86_64` chroots, internet access off, and fedora-review on.
 
 The GirCore log in `results/` comes from an older version of the script: its last step failed
 because the comparison tool needed network. It is fixed now, and I ran the comparison by hand
