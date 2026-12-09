@@ -23,6 +23,8 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
 6. Step 6 (8 December 2026): can all of this be one RPM package, built with mock and without
    network?
 7. Step 7 (9 December 2026): does this RPM package build in Copr, for Fedora 45 and Rawhide?
+8. Step 8 (9 December 2026): can the RPM package be noarch? Is it the same when it is built on
+   x86_64 and on aarch64?
 
 ## Step 1 (7 December 2026)
 
@@ -364,7 +366,7 @@ each build.
 
 Release 2 of the spec installs the DLLs with mode 644, requires `hicolor-icon-theme` (it owns the
 icon folders), and adds Apache-2.0 and CC-BY-4.0 to the License tag
-([spec changelog](packaging/pinta/pinta.spec#L249-L256)). I tested it with mock first, with the same
+([spec changelog](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/bf1841e42f71911919b6098776ce58002d40a441/packaging/pinta/pinta.spec#L249-L256)). I tested it with mock first, with the same
 result as in step 6 ([log, lines 303-310](results/pinta-rpm-mock-release-2.log#L303-L310)), and
 rpmlint gives 0 errors ([rpmlint log, line 14](results/pinta-rpm-release-2-rpmlint.log#L14)).
 
@@ -394,7 +396,7 @@ The two rpmlint warnings:
 
 - `specfile-warning sh: warning: setlocale`: the build machine has no en_US.UTF-8 locale.
 - `only-non-binary-in-usr-lib`: the package is built for x86_64, but it has only .NET DLLs, no
-  native binary. I do not know yet if such a package should be noarch.
+  native binary. Step 8 makes it noarch.
 
 fedora-review also lists two issues that do not apply here: a C or C++ compiler in BuildRequires
 (Pinta is not C or C++), and the name `pinta`, which already exists in Fedora
@@ -408,7 +410,106 @@ package, last built for Fedora 40 ([packages.fedoraproject.org](https://packages
   exception of step 6.
 - I did not install the RPMs from the Copr repository. The mock test of release 2 installs its own
   RPM with dnf ([log, lines 306-310](results/pinta-rpm-mock-release-2.log#L306-L310)).
-- Only x86_64.
+- Only x86_64. Step 8 adds aarch64.
+
+## Step 8: noarch (9 December 2026)
+
+The RPM of steps 6 and 7 has no native code. `dotnet publish` makes an apphost (a native launcher),
+but Pinta's install does not install it. It copies only the `.dll` and `.json` files of the publish
+folder ([install.proj, lines 29-35](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/installer/linux/install.proj#L29-L35)),
+and `/usr/bin/pinta` is a shell script that runs `dotnet .../Pinta.dll`
+([pinta.in, line 5](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/installer/linux/pinta.in#L5)).
+
+Release 3 of the spec keeps Pinta's install and makes the package noarch
+([spec changelog](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/57b9f44fe18c6840053713e5f6b5264f4f24b017/packaging/pinta/pinta.spec#L255-L258)):
+
+- `BuildArch: noarch` and `ExclusiveArch: %{dotnet_arches} noarch`
+  ([spec, lines 74-77](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/57b9f44fe18c6840053713e5f6b5264f4f24b017/packaging/pinta/pinta.spec#L74-L77)), like
+  the example of the Packaging Guidelines for a noarch package that needs an arched package
+  ([Noarch with Unported Dependencies](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/index.adoc#L466-L497)).
+  `%{dotnet_arches}` comes from redhat-rpm-config: aarch64, ppc64le, s390x and x86_64
+  ([macros.dotnet-srpm, line 2](https://src.fedoraproject.org/rpms/redhat-rpm-config/blob/bf05e864876954830694324642d9eee7cef85ec1/f/macros.dotnet-srpm#_2), Fedora 45 branch).
+- The files go into `/usr/lib/pinta`, not `/usr/lib64/pinta`
+  ([spec, lines 28-29](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/57b9f44fe18c6840053713e5f6b5264f4f24b017/packaging/pinta/pinta.spec#L28-L29)
+  and [lines 222-223](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/57b9f44fe18c6840053713e5f6b5264f4f24b017/packaging/pinta/pinta.spec#L222-L223)).
+  rpmlint gives an error for a noarch package with files in `/usr/lib64`
+  ([BinariesCheck.py, lines 218-224](https://github.com/rpm-software-management/rpmlint/blob/591256714fd1ff249343f4bdd8d4a63bd8456fc8/rpmlint/checks/BinariesCheck.py#L218-L224), rpmlint 2.9.0).
+- gtk4 and libadwaita are required without `%{?_isa}`
+  ([spec, lines 100-101](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/57b9f44fe18c6840053713e5f6b5264f4f24b017/packaging/pinta/pinta.spec#L100-L101)).
+
+The Mono Packaging Guidelines say that Mono packages must not be noarch, because "the files may
+differ due to strings referring to the build architecture"
+([Mono.adoc, line 9](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/Mono.adoc#L9)).
+Pinta runs on .NET, not on Mono, but I checked this point: see "Same files on x86_64 and on
+aarch64" below.
+
+### Build with mock
+
+`test-pinta-rpm.sh` is the test of step 6. It now also runs rpmlint.
+
+| Check | Result |
+|---|---|
+| mock build | OK, 5 minutes 39 seconds, a `noarch` RPM ([log, lines 301-308](results/pinta-rpm-mock-release-3.log#L301-L308)) |
+| RPM installed with dnf in a new Fedora 45 container | `noarch`, 312 files, the launcher runs `/usr/lib/pinta/Pinta.dll`, `pinta --version` gives 3.2 ([log, lines 310-316](results/pinta-rpm-mock-release-3.log#L310-L316)) |
+| rpmlint | 0 errors, 2 warnings ([log, lines 329-331](results/pinta-rpm-mock-release-3.log#L329-L331)) |
+
+In this log, the `launcher:` line also shows `exec_prefix=/usr`
+([line 314](results/pinta-rpm-mock-release-3.log#L314)): the test script searched for `^exec`. It
+searches for `^exec ` now.
+
+The two rpmlint warnings are the same as in step 7. `only-non-binary-in-usr-lib` stays with the
+noarch package ([log, line 330](results/pinta-rpm-mock-release-3.log#L330)): rpmlint checks
+`/usr/lib` like `/usr/lib64`
+([BinariesCheck.py, line 25](https://github.com/rpm-software-management/rpmlint/blob/591256714fd1ff249343f4bdd8d4a63bd8456fc8/rpmlint/checks/BinariesCheck.py#L25)).
+
+### Copr, on x86_64 and on aarch64
+
+[Build 11464908](https://copr.fedorainfracloud.org/coprs/nossiffe/pinta-from-source/build/11464908/) builds release 3 in four chroots: Fedora 45 and Rawhide,
+each on x86_64 and on aarch64. The four builds work. I keep their logs
+([Fedora 45 x86_64](results/pinta-copr-11464908-fedora-45-x86_64.log.gz),
+[Fedora 45 aarch64](results/pinta-copr-11464908-fedora-45-aarch64.log.gz),
+[Rawhide x86_64](results/pinta-copr-11464908-fedora-rawhide-x86_64.log.gz),
+[Rawhide aarch64](results/pinta-copr-11464908-fedora-rawhide-aarch64.log.gz)), their main lines
+with line numbers in [pinta-copr-11464908-summary.log](results/pinta-copr-11464908-summary.log), and
+their fedora-review reports.
+
+| Check | Fedora 45 x86_64 | Fedora 45 aarch64 | Rawhide x86_64 | Rawhide aarch64 |
+|---|---|---|---|---|
+| Build platform | x86_64 ([summary, line 8](results/pinta-copr-11464908-summary.log#L8)) | aarch64 ([line 26](results/pinta-copr-11464908-summary.log#L26)) | x86_64 ([line 44](results/pinta-copr-11464908-summary.log#L44)) | aarch64 ([line 62](results/pinta-copr-11464908-summary.log#L62)) |
+| Network | off ([line 5](results/pinta-copr-11464908-summary.log#L5)) | off ([line 23](results/pinta-copr-11464908-summary.log#L23)) | off ([line 41](results/pinta-copr-11464908-summary.log#L41)) | off ([line 59](results/pinta-copr-11464908-summary.log#L59)) |
+| Fedora's source-built packages | 10.0.115-1.fc45, 11.0.100-1.fc45 ([lines 10-11](results/pinta-copr-11464908-summary.log#L10-L11)) | same ([lines 28-29](results/pinta-copr-11464908-summary.log#L28-L29)) | 10.0.115-2.fc46, 11.0.100-1.fc46 ([lines 46-47](results/pinta-copr-11464908-summary.log#L46-L47)) | same as Rawhide x86_64 ([lines 64-65](results/pinta-copr-11464908-summary.log#L64-L65)) |
+| NuGet packages built | 25, none missing ([line 14](results/pinta-copr-11464908-summary.log#L14)) | same ([line 32](results/pinta-copr-11464908-summary.log#L32)) | same ([line 50](results/pinta-copr-11464908-summary.log#L50)) | same ([line 68](results/pinta-copr-11464908-summary.log#L68)) |
+| `%check` | AppStream OK, `--version` gives 3.2 ([lines 17-18](results/pinta-copr-11464908-summary.log#L17-L18)) | same ([lines 35-36](results/pinta-copr-11464908-summary.log#L35-L36)) | same ([lines 53-54](results/pinta-copr-11464908-summary.log#L53-L54)) | same ([lines 71-72](results/pinta-copr-11464908-summary.log#L71-L72)) |
+| RPM | `noarch` ([line 19](results/pinta-copr-11464908-summary.log#L19)) | `noarch` ([line 37](results/pinta-copr-11464908-summary.log#L37)) | `noarch` ([line 55](results/pinta-copr-11464908-summary.log#L55)) | `noarch` ([line 73](results/pinta-copr-11464908-summary.log#L73)) |
+| Errors, mentions of nuget.org | none ([line 4](results/pinta-copr-11464908-summary.log#L4)) | none ([line 22](results/pinta-copr-11464908-summary.log#L22)) | none ([line 40](results/pinta-copr-11464908-summary.log#L40)) | none ([line 58](results/pinta-copr-11464908-summary.log#L58)) |
+| rpmlint (fedora-review) | 0 errors, 2 warnings ([review, lines 170-172](results/pinta-copr-11464908-fedora-45-x86_64-review.txt#L170-L172)) | same ([review](results/pinta-copr-11464908-fedora-45-aarch64-review.txt#L170-L172)) | same ([review](results/pinta-copr-11464908-fedora-rawhide-x86_64-review.txt#L170-L172)) | same ([review](results/pinta-copr-11464908-fedora-rawhide-aarch64-review.txt#L170-L172)) |
+
+As in step 7, the only line marked `[!]` in the reviews asks the reviewer to test the build in mock
+([review, line 120](results/pinta-copr-11464908-fedora-45-x86_64-review.txt#L120)).
+
+### Same files on x86_64 and on aarch64
+
+[compare_noarch_rpms.py](scripts/compare_noarch_rpms.py) compares two RPMs file by file, with
+SHA-256. I ran it on the RPMs of build 11464908
+([pinta-copr-11464908-compare.txt](results/pinta-copr-11464908-compare.txt)).
+
+- Fedora 45, x86_64 and aarch64: the two RPMs have the same 309 files. 308 are identical, with the
+  30 DLLs. Only `Pinta.deps.json` is different ([lines 8-12](results/pinta-copr-11464908-compare.txt#L8-L12)).
+- In `Pinta.deps.json`, only the `sha512` values of 21 libraries are different: the 21 NuGet packages
+  that the spec builds and that Pinta uses. The rest of the file is the same, with the value of
+  System.CommandLine, which comes from Fedora ([lines 13-45](results/pinta-copr-11464908-compare.txt#L13-L45)).
+- Rawhide, x86_64 and aarch64: same result ([lines 47-87](results/pinta-copr-11464908-compare.txt#L47-L87)).
+- Fedora 45 x86_64 and Rawhide x86_64, two builds on x86_64: the same 21 values are different
+  ([lines 89-129](results/pinta-copr-11464908-compare.txt#L89-L129)). So these values change from one
+  build to another, not with the architecture.
+
+### Limits
+
+- I did not build on ppc64le and s390x.
+- `/usr/lib/pinta` is my choice. I do not know yet if the SIG prefers another folder, for example
+  `/usr/share/pinta` (the rpmlint warning names `/usr/share`).
+- I did not test the user interface of release 3 by hand.
+- I did not install the RPMs from the Copr repository.
 
 ## What I learned
 
@@ -447,7 +548,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 - Test more of Pinta's user interface: other tools, effects and file formats, and the features that
   use D-Bus.
-- Answers from the .NET SIG: one RPM with all the libraries, the two SDKs, x86_64 or noarch.
+- The folder of a noarch .NET package (`/usr/lib` or `/usr/share`): a question for the .NET SIG.
+- Builds on ppc64le and s390x.
 - The end of the license review (step 7, limits), then a package review request.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
 
@@ -483,6 +585,12 @@ You need Docker or Podman on x86_64.
 
 For step 7, upload the source RPM from `pinta-rpm/results/` to a Copr project with the
 `fedora-45-x86_64` and `fedora-rawhide-x86_64` chroots, internet access off, and fedora-review on.
+For step 8, add the `fedora-45-aarch64` and `fedora-rawhide-aarch64` chroots, then compare two of
+the built RPMs (this needs `rpm2archive`, from the rpm package):
+
+```bash
+python3 scripts/compare_noarch_rpms.py <RPM built on x86_64> <RPM built on aarch64>
+```
 
 The GirCore log in `results/` comes from an older version of the script: its last step failed
 because the comparison tool needed network. It is fixed now, and I ran the comparison by hand
