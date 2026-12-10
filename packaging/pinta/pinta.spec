@@ -30,21 +30,31 @@
 
 Name:           pinta
 Version:        3.2~%{pinta_date}git%{pinta_shortcommit}
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        Drawing and image editing program
 
-# Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt).
-# Pinta's icons (readme.md and Pinta.Resources/icons/hicolor/scalable/readme.md): Silk: CC-BY-2.5
-# (Silk's own readme.txt; Pinta's readme says 3.0). Fugue: CC-BY-3.0. Google Material icons:
-# Apache-2.0. Fluent UI icons: MIT. GIMP icons: CC-BY-4.0. The icons from Paint.NET are removed
-# in %%prep.
+# Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt). The icons
+# from Paint.NET are not in Source0 (pinta-generate-tarball.sh).
+# Pinta's icons (readme.md, Pinta.Resources/icons/pinta-icons.md and
+# Pinta.Resources/icons/hicolor/scalable/readme.md): Pinta contributors: MIT. Silk: CC-BY-2.5
+# (Silk's own readme.txt; Pinta's readme says 3.0). Google Material icons: Apache-2.0. Fluent UI
+# icons: MIT. GIMP icons: CC-BY-4.0. Pinta's readme also names Fugue (CC-BY-3.0), but no Fugue
+# icon is left in Pinta.
+# Application icon: CC-BY-SA-2.0 (the license in the metadata of its SVG file, from Tango).
+# AppStream metadata: CC0-1.0.
 # Bundled: GirCore, Mono.Cecil, SharpZipLib, Tmds.DBus.Protocol, System.CommandLine: MIT.
 # Bundled: Mono.Addins: MIT, and Apache-2.0 for Mono.Addins.Setup/WebRequestHelper.cs.
 # Bundled: Clipper (ParagonClipper): BSL-1.0.
-License:        MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-2.5 AND CC-BY-3.0 AND CC-BY-4.0
+# GirCore's code is generated from GIR files (LGPL-2.1, only used during the build): the DLLs have
+# the names and signatures of the GObject libraries, not the text of their documentation.
+License:        MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-2.5 AND CC-BY-4.0 AND CC-BY-SA-2.0 AND CC0-1.0
 URL:            https://www.pinta-project.com/
 
-Source0:        https://github.com/PintaProject/Pinta/archive/%{pinta_commit}/Pinta-%{pinta_commit}.tar.gz
+# Pinta's archive without the 33 icons that come from Paint.NET (CC-BY-NC-ND-2.5, not allowed in
+# Fedora, even in a source package). Made from
+# https://github.com/PintaProject/Pinta/archive/%%{pinta_commit}/Pinta-%%{pinta_commit}.tar.gz with:
+# ./pinta-generate-tarball.sh %%{pinta_commit}
+Source0:        Pinta-%{pinta_commit}-clean.tar.gz
 Source1:        https://github.com/gircore/gir.core/archive/%{gircore_commit}/gir.core-%{gircore_commit}.tar.gz
 Source2:        https://github.com/Gir-Core/gir-files/archive/%{girfiles_commit}/gir-files-%{girfiles_commit}.tar.gz
 Source3:        https://github.com/mono/mono-addins/archive/%{monoaddins_commit}/mono-addins-%{monoaddins_commit}.tar.gz
@@ -62,6 +72,10 @@ Source11:       https://github.com/serilog/serilog-sinks-console/archive/%{seril
 Source100:      build-dependencies.sh
 # The Clipper archive only has an old .NET Framework project.
 Source101:      Clipper.csproj
+Source102:      pinta-generate-tarball.sh
+# System.CommandLine's NuGet package has no license file. Its license, unchanged since 2019:
+# https://github.com/dotnet/command-line-api/blob/64c271e7aef814426eb4953cbc849befa8dfed4f/LICENSE.md
+Source103:      System.CommandLine-LICENSE.md
 
 # The patches only remove what Fedora does not ship and the build does not need.
 Patch1:         mono-addins-net10-references.patch
@@ -150,23 +164,15 @@ mv OneOf-%{oneof_commit} OneOf
 mv serilog-%{serilog_commit} serilog
 mv serilog-sinks-console-%{serilogconsole_commit} serilog-sinks-console
 
-# These 33 PNG icons are the same images as icons of Paint.NET 3.36, whose license puts its PNG
-# files under CC-BY-NC-ND-2.5, not allowed in Fedora. 27 of them are also in Paint.NET 3.0, whose
-# license is less clear: they are removed too. Pinta's code uses only view-grid, view-rulers and
-# view-zoom-selection. 'rm' without -f: the build stops if Pinta changes them.
-for icon in \
-    adjustments-autolevel adjustments-blackandwhite adjustments-huesaturation \
-    adjustments-invertcolors adjustments-levels adjustments-posterize adjustments-sepia \
-    edit-selection-erase edit-selection-fill edit-selection-invert \
-    effects-distort-bulge effects-distort-dents effects-distort-pixelate \
-    effects-distort-polarinversion effects-distort-tile effects-distort-twist \
-    effects-noise-median effects-photo-softenportrait effects-photo-vignette \
-    effects-render-clouds effects-render-juliafractal effects-render-mandelbrotfractal \
-    effects-stylize-emboss effects-stylize-outline \
-    image-flatten image-resize image-resize-canvas layer-import \
-    view-grid view-rulers view-zoom-100 view-zoom-selection view-zoom-window
+# The 33 PNG icons that pinta-generate-tarball.sh removes are the same images as icons of
+# Paint.NET 3.36, whose license puts its PNG files under CC-BY-NC-ND-2.5. 27 of them are also in
+# Paint.NET 3.0, whose license is less clear: they are removed too. Stop if Source0 still has one.
+for icon in $(bash %{SOURCE102} --list)
 do
-    rm Pinta/Pinta.Resources/icons/hicolor/16x16/actions/${icon}.png
+    if [ -e Pinta/Pinta.Resources/icons/hicolor/16x16/actions/${icon}.png ]; then
+        echo "${icon}.png comes from Paint.NET: make Source0 with pinta-generate-tarball.sh" >&2
+        exit 1
+    fi
 done
 
 # Only clipper.cs and the license: the archive also has prebuilt binaries.
@@ -195,6 +201,10 @@ cp -p cecil/LICENSE.txt licenses/Mono.Cecil-LICENSE.txt
 cp -p SharpZipLib/LICENSE.txt licenses/SharpZipLib-LICENSE.txt
 cp -p clipper/License.txt licenses/Clipper-License.txt
 cp -p tmds-dbus-protocol/COPYING licenses/Tmds.DBus-COPYING
+cp -p %{SOURCE103} licenses/System.CommandLine-LICENSE.md
+# The text of Apache-2.0: WebRequestHelper.cs and the readme of the SVG icons only name it.
+# Serilog's LICENSE file is this text.
+cp -p serilog/LICENSE licenses/Apache-2.0.txt
 
 # Pinta uses the .NET 10 SDK. dotnet reads global.json from the current folder: Pinta's Makefile
 # runs dotnet from this folder.
@@ -274,6 +284,12 @@ dotnet %{buildroot}%{noarch_libdir}/%{name}/Pinta.dll --version
 
 
 %changelog
+* Thu Dec 10 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-6
+- Use an archive of Pinta without the 33 icons from Paint.NET (pinta-generate-tarball.sh)
+- License: remove CC-BY-3.0 (no Fugue icon is left), add CC-BY-SA-2.0 (application icon)
+  and CC0-1.0 (AppStream metadata)
+- Ship the texts of Apache-2.0 and of System.CommandLine's license
+
 * Thu Dec 10 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-4
 - Remove the 33 icons that come from Paint.NET (CC-BY-NC-ND-2.5)
 - Add CC-BY-2.5 to License, for the Silk icons

@@ -30,6 +30,12 @@ download_sources() {
     as_builder spectool --get-files --directory "$topdir/SOURCES" "$topdir/SPECS/pinta.spec" > /tmp/spectool.log 2>&1 \
         || { tail -n 20 /tmp/spectool.log; exit 1; }
 
+    # Source0 has no URL: it is Pinta's archive without the icons from Paint.NET (see pinta.spec).
+    local pinta_commit
+    pinta_commit="$(awk '$1 == "%global" && $2 == "pinta_commit" { print $3 }' "$topdir/SPECS/pinta.spec")"
+    echo "=== Pinta's archive without the icons from Paint.NET"
+    as_builder bash -c "cd '$topdir/SOURCES' && bash pinta-generate-tarball.sh '$pinta_commit'"
+
     (
         cd "$topdir/SOURCES"
         sha256sum -- *.tar.gz *.zip

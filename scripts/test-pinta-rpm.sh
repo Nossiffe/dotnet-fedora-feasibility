@@ -3,6 +3,7 @@
 # Copr use to build Fedora packages? And does the RPM install and start?
 #
 #   1. In a privileged Fedora 45 container: spectool downloads the sources listed in the spec,
+#      pinta-generate-tarball.sh makes Pinta's archive without the icons from Paint.NET,
 #      rpmbuild makes the source RPM, and mock rebuilds it. mock installs the BuildRequires from
 #      Fedora's repositories, then runs rpmbuild. test-pinta-rpm-offline.sh checks the build without network.
 #   2. In a new Fedora 45 container: dnf installs the built RPM, then 'pinta --version' runs.
