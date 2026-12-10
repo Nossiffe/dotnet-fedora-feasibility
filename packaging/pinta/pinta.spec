@@ -30,7 +30,7 @@
 
 Name:           pinta
 Version:        3.2~%{pinta_date}git%{pinta_shortcommit}
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt).
@@ -72,6 +72,10 @@ Patch5:         serilog-polysharp.patch
 Patch6:         serilog-sinks-console-nullable.patch
 Patch7:         girtool-replace-stronginject.patch
 Patch8:         girtool-system-commandline-2.0.patch
+# Test only: Pinta pull request 2417, not merged yet. Pinta also finds its translations from
+# $prefix/lib64/pinta and $prefix/share/pinta.
+# https://github.com/PintaProject/Pinta/pull/2417 (commit bb4f08e10d200b52783eea8cc8bd4143f092d2e8)
+Patch9:         pinta-pr-2417-data-folder.patch
 
 # Like Pinta's own install: .NET assemblies and a shell script, no apphost.
 BuildArch:      noarch
@@ -186,6 +190,7 @@ rm mono-addins/global.json
 %patch -P 6 -p1 -d serilog-sinks-console
 %patch -P 7 -p1 -d gir.core
 %patch -P 8 -p1 -d gir.core
+%patch -P 9 -p1 -d Pinta
 
 # The licenses of the bundled libraries.
 mkdir licenses
@@ -274,6 +279,9 @@ dotnet %{buildroot}%{noarch_libdir}/%{name}/Pinta.dll --version
 
 
 %changelog
+* Thu Dec 10 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-5
+- Test only: apply Pinta pull request 2417 (Pinta's data folder in lib64 or share)
+
 * Thu Dec 10 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-4
 - Remove the 33 icons that come from Paint.NET (CC-BY-NC-ND-2.5)
 - Add CC-BY-2.5 to License, for the Silk icons

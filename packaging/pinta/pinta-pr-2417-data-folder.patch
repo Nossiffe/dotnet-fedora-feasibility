@@ -1,0 +1,45 @@
+From bb4f08e10d200b52783eea8cc8bd4143f092d2e8 Mon Sep 17 00:00:00 2001
+From: Tom Deseyn <tom.deseyn@gmail.com>
+Date: Thu, 10 Dec 2026 19:30:51 +0100
+Subject: [PATCH] Also use $prefix/share when Pinta is located in a lib64 or
+ share directory
+
+On Linux, GetDataRootDirectory only recognized an application directory
+directly inside a folder named 'lib'. A distro may install Pinta in
+$prefix/lib64/pinta or $prefix/share/pinta (noarch packages).
+In both cases, the data root fell back to the application directory,
+where translations and icons are not installed.
+---
+ Pinta.Core/Managers/SystemManager.cs | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/Pinta.Core/Managers/SystemManager.cs b/Pinta.Core/Managers/SystemManager.cs
+index a02adcf2..88b431bb 100644
+--- a/Pinta.Core/Managers/SystemManager.cs
++++ b/Pinta.Core/Managers/SystemManager.cs
+@@ -82,14 +82,18 @@ public sealed class SystemManager : ISystemService
+ 	{
+ 		string app_dir = SystemManager.GetExecutableDirectory ();
+ 
+-		// If Pinta is located at $prefix/lib/pinta, we want to use $prefix/share.
++		// If Pinta is located at $prefix/{lib,lib64,share}/pinta,
++		// we want to use $prefix/share.
+ 		if (GetOperatingSystem () == OS.X11) {
+-			var lib_dir = Directory.GetParent (app_dir);
+-			if (lib_dir?.Name == "lib") {
+-				var prefix = lib_dir.Parent;
++			var parent_dir = Directory.GetParent (app_dir);
++			if (parent_dir?.Name == "lib" || parent_dir?.Name == "lib64") {
++				var prefix = parent_dir.Parent;
+ 				if (prefix is not null)
+ 					return Path.Combine (prefix.FullName, "share");
+ 			}
++
++			if (parent_dir?.Name == "share")
++				return parent_dir.FullName;
+ 		}
+ 
+ 		// If Pinta is in Pinta.app/Contents/MacOS, we want Pinta.app/Contents/Resources/share.
+-- 
+2.43.0
+
