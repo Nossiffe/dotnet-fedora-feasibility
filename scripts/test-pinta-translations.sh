@@ -11,7 +11,8 @@
 # The help text is French only if Pinta finds /usr/share/locale/fr/LC_MESSAGES/pinta.mo.
 #
 # If the help text is English even from /usr/lib/pinta, the test cannot answer: the command line
-# text may not be translated at all. Then check the menus of the user interface instead.
+# text may not be translated at all. Then check the menus of the user interface instead:
+#   ./test-pinta-gui.sh [podman|docker] rpm <folder> fr_FR.UTF-8
 #
 # Usage: ./test-pinta-translations.sh [podman|docker]
 set -euo pipefail
@@ -34,7 +35,12 @@ echo "=== RPM: $(basename "$rpm_file")"
     -e RPM_NAME="$(basename "$rpm_file")" \
     registry.fedoraproject.org/fedora:45 bash -c '
     set -euo pipefail
+
+    # The image can limit the languages that rpm installs: rpm would skip pinta.mo (%lang(fr)).
+    echo "image rpm %_install_langs: $(rpm --eval "%_install_langs")"
+    rm -f /etc/rpm/macros.image-language-conf
     dnf -y install "/results/$RPM_NAME" glibc-langpack-fr > /tmp/dnf.log 2>&1 || { tail -n 30 /tmp/dnf.log; exit 1; }
+    ls -d /usr/share/locale/fr/LC_MESSAGES/pinta.mo
     export LANG=fr_FR.UTF-8
     french_from_usr_lib=no
 
@@ -59,6 +65,6 @@ echo "=== RPM: $(basename "$rpm_file")"
     done
 
     if [ "$french_from_usr_lib" = no ]; then
-        echo "=== No answer: the help text is English even from /usr/lib/pinta. Check the menus instead."
+        echo "=== No answer: the help text is English even from /usr/lib/pinta. Check the menus instead: test-pinta-gui.sh [podman|docker] rpm <folder> fr_FR.UTF-8"
     fi
 '

@@ -15,14 +15,23 @@
 #
 # Files: the host folder ./pinta-gui-files is mounted as /files, to open and save images.
 #
-# Usage: ./test-pinta-gui.sh [podman|docker] [fedora-only|published|rpm]
+# Usage: ./test-pinta-gui.sh [podman|docker] [fedora-only|published|rpm] [folder] [language]
 #   fedora-only : Pinta built from the rebuilt packages and Fedora's packages (default)
 #   published   : Pinta built from the packages of nuget.org, to compare if something fails
 #   rpm         : the RPM of step 6 (pinta-rpm/results), installed with dnf
+#
+# Step 9, with 'rpm' only: in which folder can the RPM put Pinta's files?
+#   folder   : /usr/lib/pinta (default, where the RPM puts Pinta, started with 'pinta'), or
+#              /usr/share/pinta or /usr/lib64/pinta: copies of /usr/lib/pinta made in the image
+#   language : the LANG of the container, e.g. fr_FR.UTF-8 (the image has the French language pack)
+# Pinta finds its translations from its own folder (Pinta.Core/Managers/SystemManager.cs,
+# GetDataRootDirectory): the menus are French only if Pinta finds /usr/share/locale.
 set -euo pipefail
 
 engine="${1:-podman}"
 build_name="${2:-fedora-only}"
+rpm_folder="${3:-/usr/lib/pinta}"
+language="${4:-}"
 
 files_dir="$(pwd)/pinta-gui-files"
 
@@ -35,7 +44,22 @@ if [ "$build_name" = rpm ]; then
     fi
 
     image_name="pinta-rpm-gui-test:fedora45"
-    pinta_command=(pinta)
+
+    case "$rpm_folder" in
+        /usr/lib/pinta)
+            pinta_command=(pinta)
+            ;;
+        /usr/share/pinta | /usr/lib64/pinta)
+            pinta_command=(dotnet "$rpm_folder/Pinta.dll")
+            ;;
+        *)
+            echo "ERROR: the folder must be /usr/lib/pinta, /usr/share/pinta or /usr/lib64/pinta."
+            exit 1
+            ;;
+    esac
+elif [ -n "${3:-}" ] || [ -n "$language" ]; then
+    echo "ERROR: the folder and the language are only for 'rpm'."
+    exit 1
 else
     pinta_bin_dir="$(pwd)/pinta-from-source/fedora-only/$build_name/pinta/build/bin"
 
@@ -64,10 +88,16 @@ build_context="$(mktemp -d)"
 if [ "$build_name" = rpm ]; then
     echo "=== Building the image (Fedora 45 + $(basename "$rpm_file"), installed with dnf)"
     cp "$rpm_file" "$build_context/pinta.rpm"
+
+    # Fedora's container image can limit the languages that rpm installs (%_install_langs in
+    # /etc/rpm/macros.image-language-conf): rpm would then skip pinta.mo, which has %lang(fr).
+    # Removing the file makes rpm install all languages, like on a Fedora desktop.
     "$engine" build -t "$image_name" -f - "$build_context" <<'CONTAINERFILE'
 FROM registry.fedoraproject.org/fedora:45
 COPY pinta.rpm /tmp/pinta.rpm
-RUN dnf -y install /tmp/pinta.rpm && dnf clean all && rm /tmp/pinta.rpm
+RUN echo "image: $(rpm --eval '%_install_langs')" && rm -f /etc/rpm/macros.image-language-conf
+RUN dnf -y install /tmp/pinta.rpm glibc-langpack-fr && dnf clean all && rm /tmp/pinta.rpm
+RUN cp -a /usr/lib/pinta /usr/share/pinta && cp -a /usr/lib/pinta /usr/lib64/pinta
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 CONTAINERFILE
 else
@@ -111,6 +141,10 @@ if [ "$build_name" != rpm ]; then
     options+=(-v "$pinta_bin_dir:/pinta:ro$label")
 fi
 
+if [ -n "$language" ]; then
+    options+=(-e "LANG=$language")
+fi
+
 echo "=== Versions in the image"
 "$engine" run --rm "$image_name" bash -c 'dotnet --list-runtimes; rpm -q gtk4 libadwaita; rpm -q pinta || true'
 echo "container engine: $("$engine" info --format '{{.OperatingSystem}}' 2> /dev/null || echo "$engine")"
@@ -139,6 +173,16 @@ fi
 
 echo "using $x11_socket_dir"
 options+=(-v "$x11_socket_dir:/tmp/.X11-unix:ro")
+
+if [ "$build_name" = rpm ]; then
+    echo "=== Pinta's folder: $rpm_folder, LANG: ${language:-(not set)}"
+    echo "rpm %_install_langs: $("$engine" run --rm "$image_name" rpm --eval '%_install_langs')"
+
+    if ! "$engine" run --rm "$image_name" ls -d "$rpm_folder/Pinta.dll" /usr/share/locale/fr/LC_MESSAGES/pinta.mo; then
+        echo "ERROR: Pinta.dll or the French pinta.mo is missing in the image."
+        exit 1
+    fi
+fi
 
 echo "=== Starting Pinta ($build_name build). Close its window to end the test."
 echo "Images: open and save them in /files (on the host: $files_dir)"
