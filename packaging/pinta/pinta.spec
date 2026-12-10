@@ -30,16 +30,18 @@
 
 Name:           pinta
 Version:        3.2~%{pinta_date}git%{pinta_shortcommit}
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt).
-# Pinta's icons (readme.md and Pinta.Resources/icons/hicolor/scalable/readme.md): Silk and Fugue:
-# CC-BY-3.0. Google Material icons: Apache-2.0. Fluent UI icons: MIT. GIMP icons: CC-BY-4.0.
+# Pinta's icons (readme.md and Pinta.Resources/icons/hicolor/scalable/readme.md): Silk: CC-BY-2.5
+# (Silk's own readme.txt; Pinta's readme says 3.0). Fugue: CC-BY-3.0. Google Material icons:
+# Apache-2.0. Fluent UI icons: MIT. GIMP icons: CC-BY-4.0. The icons from Paint.NET are removed
+# in %%prep.
 # Bundled: GirCore, Mono.Cecil, SharpZipLib, Tmds.DBus.Protocol, System.CommandLine: MIT.
 # Bundled: Mono.Addins: MIT, and Apache-2.0 for Mono.Addins.Setup/WebRequestHelper.cs.
 # Bundled: Clipper (ParagonClipper): BSL-1.0.
-License:        MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-3.0 AND CC-BY-4.0
+License:        MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-2.5 AND CC-BY-3.0 AND CC-BY-4.0
 URL:            https://www.pinta-project.com/
 
 Source0:        https://github.com/PintaProject/Pinta/archive/%{pinta_commit}/Pinta-%{pinta_commit}.tar.gz
@@ -148,6 +150,25 @@ mv OneOf-%{oneof_commit} OneOf
 mv serilog-%{serilog_commit} serilog
 mv serilog-sinks-console-%{serilogconsole_commit} serilog-sinks-console
 
+# These 33 PNG icons are the same images as icons of Paint.NET 3.36, whose license puts its PNG
+# files under CC-BY-NC-ND-2.5, not allowed in Fedora. 27 of them are also in Paint.NET 3.0, whose
+# license is less clear: they are removed too. Pinta's code uses only view-grid, view-rulers and
+# view-zoom-selection. 'rm' without -f: the build stops if Pinta changes them.
+for icon in \
+    adjustments-autolevel adjustments-blackandwhite adjustments-huesaturation \
+    adjustments-invertcolors adjustments-levels adjustments-posterize adjustments-sepia \
+    edit-selection-erase edit-selection-fill edit-selection-invert \
+    effects-distort-bulge effects-distort-dents effects-distort-pixelate \
+    effects-distort-polarinversion effects-distort-tile effects-distort-twist \
+    effects-noise-median effects-photo-softenportrait effects-photo-vignette \
+    effects-render-clouds effects-render-juliafractal effects-render-mandelbrotfractal \
+    effects-stylize-emboss effects-stylize-outline \
+    image-flatten image-resize image-resize-canvas layer-import \
+    view-grid view-rulers view-zoom-100 view-zoom-selection view-zoom-window
+do
+    rm Pinta/Pinta.Resources/icons/hicolor/16x16/actions/${icon}.png
+done
+
 # Only clipper.cs and the license: the archive also has prebuilt binaries.
 mkdir clipper
 unzip -q -j %{SOURCE6} 'C#/clipper_library/clipper.cs' License.txt -d clipper
@@ -253,6 +274,10 @@ dotnet %{buildroot}%{noarch_libdir}/%{name}/Pinta.dll --version
 
 
 %changelog
+* Thu Dec 10 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-4
+- Remove the 33 icons that come from Paint.NET (CC-BY-NC-ND-2.5)
+- Add CC-BY-2.5 to License, for the Silk icons
+
 * Wed Dec 09 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-3
 - Build as noarch, like Pinta's own install: .NET assemblies and a shell script, no apphost
 - Install the assemblies in /usr/lib/pinta
