@@ -25,6 +25,8 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
 7. Step 7 (9 December 2026): does this RPM package build in Copr, for Fedora 45 and Rawhide?
 8. Step 8 (9 December 2026): can the RPM package be noarch? Is it the same when it is built on
    x86_64 and on aarch64?
+9. Step 9 (10 December 2026): which icons of Pinta come from Paint.NET? And can Pinta's files go
+   into `/usr/share/pinta` instead of `/usr/lib/pinta`?
 
 ## Step 1 (7 December 2026)
 
@@ -514,6 +516,127 @@ SHA-256. I ran it on the RPMs of build 11464908
 - I did not test the user interface of release 3 by hand.
 - I did not install the RPMs from the Copr repository.
 
+## Step 9: the icons from Paint.NET, and the folder (10 December 2026)
+
+### Icons from Paint.NET
+
+[compare_png_images.py](scripts/compare_png_images.py) compares two folders of PNG images, pixel by
+pixel. I ran it on all the PNG files of Pinta (commit 4152e12), with Paint.NET 3.36.7, Paint.NET 3.0
+and the Silk icon set ([pinta-icons-compare.txt](results/pinta-icons-compare.txt), with the links to
+these three sources).
+
+- 34 of Pinta's 203 PNG files show the same image as a file of Paint.NET 3.36.7
+  ([lines 7-42](results/pinta-icons-compare.txt#L7-L42)). One of them, `adjustments-curves.png`, is
+  the unmodified `chart_curve.png` of Silk ([line 77](results/pinta-icons-compare.txt#L77)).
+  Paint.NET's license says that these unmodified icons keep their own license
+  ([License.txt, line 13](https://github.com/rivy/OpenPDN/blob/cca476b0df2a2f70996e6b9486ec45327631568c/src/Resources/Files/License.txt#L13)).
+  That leaves 33 icons.
+- The license of Paint.NET 3.36 puts its .PNG files under CC-BY-NC-ND-2.5 (exception 2, same
+  line). Fedora does not allow this license
+  ([CC-BY-NC-ND-2.5.toml, line 4](https://forge.fedoraproject.org/legal/fedora-license-data/src/commit/7d596349a19b469525b68f3522e8ff60d998af1b/data/CC-BY-NC-ND-2.5.toml#L4)).
+- 27 of the 33 icons are also in Paint.NET 3.0
+  ([lines 44-73](results/pinta-icons-compare.txt#L44-L73): 28 lines, with `adjustments-curves.png`).
+  The license of Paint.NET 3.0 has only one exception, for "the Paint.NET logo and icon artwork"
+  ([License.txt, lines 5-7](https://github.com/migueldeicaza/paint-mono/blob/88c2250cb278827d79cfd961cb3157700a258ead/src/Resources/Files/License.txt#L5-L7)).
+  Pinta's readme says that its icons from Paint.NET 3.0 are used under the MIT license
+  ([readme.md, lines 23-26](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/readme.md?plain=1#L23-L26)),
+  and Pinta's copy of the license adds that Pinta does not use the Paint.NET logo or icon
+  ([license-pdn.txt, line 20](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/license-pdn.txt#L20)).
+  I do not know if Fedora reads this exception the same way.
+
+Release 4 of the spec removes the 33 icons in `%prep`
+([spec, lines 153-170](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/301869720778e36775610367a8f091411fdd2422/packaging/pinta/pinta.spec#L153-L170)).
+`rm` has no `-f`: the build stops if one of these files is missing. Pinta's code uses three of them:
+for the commands "Zoom to Selection", "Canvas Grid..." and "Rulers"
+([ViewActions.cs, lines 89-93](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Core/Actions/ViewActions.cs#L89-L93),
+[lines 121-125](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Core/Actions/ViewActions.cs#L121-L125),
+[lines 139-143](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Core/Actions/ViewActions.cs#L139-L143)),
+and for the window of the canvas grid settings
+([CanvasGridSettingsDialog.cs, line 124](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta/Dialogs/CanvasGridSettingsDialog.cs#L124)).
+The menus of Pinta 3 show no icons (see the captures below).
+
+### Silk icons: CC-BY-2.5
+
+5 PNG files are identical to Silk icons ([lines 75-81](results/pinta-icons-compare.txt#L75-L81)).
+Silk's readme gives the Creative Commons Attribution 2.5 license
+([readme.txt, lines 6-8](https://github.com/markjames/famfamfam-silk-icons/blob/ae40eb194a6e4e86ad64d677611868c3d22d3c2a/readme.txt#L6-L8)).
+Pinta's readme says 3.0
+([readme.md, lines 28-29](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/readme.md?plain=1#L28-L29)).
+Release 4 adds CC-BY-2.5 to the License tag
+([spec, lines 36-44](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/301869720778e36775610367a8f091411fdd2422/packaging/pinta/pinta.spec#L36-L44)).
+Fedora allows it for content
+([CC-BY-2.5.toml, line 4](https://forge.fedoraproject.org/legal/fedora-license-data/src/commit/7d596349a19b469525b68f3522e8ff60d998af1b/data/CC-BY-2.5.toml#L4)).
+
+### Build with mock
+
+`test-pinta-rpm.sh`, with release 4
+([spec changelog](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/301869720778e36775610367a8f091411fdd2422/packaging/pinta/pinta.spec#L276-L279)):
+
+| Check | Result |
+|---|---|
+| mock build | OK, 5 minutes 21 seconds, a `noarch` RPM ([log, lines 302-309](results/pinta-rpm-mock-release-4.log#L302-L309)) |
+| RPM installed with dnf in a new Fedora 45 container | `noarch`, 279 files (312 in release 3, minus the 33 icons), `pinta --version` gives 3.2 ([log, lines 310-316](results/pinta-rpm-mock-release-4.log#L310-L316)) |
+| rpmlint | 0 errors, the same 2 warnings as release 3 ([log, lines 329-331](results/pinta-rpm-mock-release-4.log#L329-L331)) |
+
+### Which folder: `/usr/lib/pinta` or `/usr/share/pinta`
+
+The rpmlint warning `only-non-binary-in-usr-lib` names `/usr/share` (step 8, limits). But Pinta
+finds its translations from its own folder. On Linux, if the parent folder of Pinta's folder is
+named `lib`, Pinta uses `$prefix/share`. Otherwise, it uses its own folder
+([SystemManager.cs, lines 81-113](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Core/Managers/SystemManager.cs#L81-L113)).
+It looks for the translations in the `locale` folder inside
+([Main.cs, line 49](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta/Main.cs#L49)).
+The RPM installs them in `/usr/share/locale`.
+
+`test-pinta-gui.sh` can now start Pinta from three folders, with a language
+([script, lines 23-28](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/a370fc37b01088ed4fe2c8096630038f9fd788c5/scripts/test-pinta-gui.sh#L23-L28)).
+The image has the RPM, the French language pack, and two copies of `/usr/lib/pinta`:
+`/usr/share/pinta` and `/usr/lib64/pinta`
+([lines 92-100](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/a370fc37b01088ed4fe2c8096630038f9fd788c5/scripts/test-pinta-gui.sh#L92-L100)).
+In Fedora's container image, `%_install_langs` is `en_US`
+([log, line 2](results/pinta-translations-cli.log#L2)). The scripts now remove this setting before
+dnf installs the RPM, and check that the French `pinta.mo` is there
+([log, line 3](results/pinta-translations-cli.log#L3)).
+
+With `LANG=fr_FR.UTF-8`, I opened the "Adjustments" menu in each folder:
+
+| Pinta's folder | Pinta's text | Capture |
+|---|---|---|
+| `/usr/lib/pinta` (the RPM) | French | [pinta-fr-usr-lib-pinta.png](results/pinta-fr-usr-lib-pinta.png) |
+| `/usr/share/pinta` | English | [pinta-fr-usr-share-pinta.png](results/pinta-fr-usr-share-pinta.png) |
+| `/usr/lib64/pinta` | English | [pinta-fr-usr-lib64-pinta.png](results/pinta-fr-usr-lib64-pinta.png) |
+
+In the three captures, the keyboard shortcuts are French ("Maj+Ctrl"), also in the two captures where
+Pinta's text is English. A warning in the log is partly French in the three runs
+([line 41](results/pinta-rpm-gui-folders.log#L41), [line 85](results/pinta-rpm-gui-folders.log#L85),
+[line 129](results/pinta-rpm-gui-folders.log#L129)). So the language is French in the three runs, and
+only Pinta's own text changes.
+The last two captures are the same image, pixel for pixel. Before each run, the script shows Pinta's
+folder, and that `Pinta.dll` and the French `pinta.mo` are in the image
+([log, lines 32-35](results/pinta-rpm-gui-folders.log#L32-L35),
+[lines 76-79](results/pinta-rpm-gui-folders.log#L76-L79),
+[lines 120-123](results/pinta-rpm-gui-folders.log#L120-L123)). Pinta closed with exit code 0 each
+time ([line 44](results/pinta-rpm-gui-folders.log#L44), [line 88](results/pinta-rpm-gui-folders.log#L88),
+[line 132](results/pinta-rpm-gui-folders.log#L132)).
+
+So with `/usr/share/pinta`, Pinta's own text stays in English. I keep `/usr/lib/pinta`, and the
+rpmlint warning. `/usr/share/pinta` would need a change in Pinta's code, or a patch in the spec.
+
+`test-pinta-translations.sh` checks the same thing with `--help`, without the user interface.
+The help text is English in the three folders, even in `/usr/lib/pinta`
+([log, lines 4-31](results/pinta-translations-cli.log#L4-L31)), so this test does not answer.
+
+### Limits
+
+- I tested one language, French, by hand, once in each folder.
+- Pinta also adds `icons` in the same folder to the icon theme's search path
+  ([Main.cs, line 108](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta/Main.cs#L108)).
+  I did not test the icons from `/usr/share/pinta`.
+- I did not compare Pinta's icons with the Visual Studio 2005 Image Library, which Paint.NET's
+  license also names (exception 2).
+- I keep CC-BY-3.0 in the License tag, for the Fugue icons named in Pinta's readme.
+- Release 4 is not built in Copr yet.
+
 ## What I learned
 
 - Rebuilding SharpZipLib with its strong-name key fails on Fedora 45 (`invalid digest`).
@@ -551,7 +674,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 - Test more of Pinta's user interface: other tools, effects and file formats, and the features that
   use D-Bus.
-- The folder of a noarch .NET package (`/usr/lib` or `/usr/share`): a question for the .NET SIG.
+- The folder of a noarch .NET package: `/usr/share/pinta` breaks Pinta's translations (step 9).
+  The answer of the .NET SIG.
 - Builds on ppc64le and s390x.
 - The end of the license review (step 7, limits), then a package review request.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
@@ -581,10 +705,23 @@ You need Docker or Podman on x86_64.
 ./scripts/test-pinta-gui.sh docker 2>&1 | tee pinta-gui.log
 
 # Step 6 needs nothing from the earlier steps. mock needs a privileged container.
-# These scripts build the current spec: release 3, noarch (step 8).
+# These scripts build the current spec: release 4, noarch (steps 8 and 9).
 ./scripts/test-pinta-rpm.sh docker 2>&1 | tee pinta-rpm-mock.log
 ./scripts/test-pinta-rpm-offline.sh docker 2>&1 | tee pinta-rpm-offline.log
 ./scripts/test-pinta-gui.sh docker rpm 2>&1 | tee pinta-rpm-gui.log
+
+# Step 9, after step 6, from the same folder
+./scripts/test-pinta-translations.sh docker 2>&1 | tee pinta-translations-cli.log
+./scripts/test-pinta-gui.sh docker rpm /usr/lib/pinta fr_FR.UTF-8
+./scripts/test-pinta-gui.sh docker rpm /usr/share/pinta fr_FR.UTF-8
+./scripts/test-pinta-gui.sh docker rpm /usr/lib64/pinta fr_FR.UTF-8
+```
+
+For the comparison of the icons, get the sources listed at the top of
+[pinta-icons-compare.txt](results/pinta-icons-compare.txt), then (this needs Pillow):
+
+```bash
+python3 scripts/compare_png_images.py <Pinta's source folder> <OpenPDN's source folder> "Paint.NET 3.36.7"
 ```
 
 For step 7, upload the source RPM from `pinta-rpm/results/` to a Copr project with the

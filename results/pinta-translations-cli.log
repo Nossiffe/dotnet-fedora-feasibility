@@ -1,0 +1,31 @@
+=== RPM: pinta-3.2~20261201git4152e12-4.fc45.noarch.rpm
+image rpm %_install_langs: en_US
+/usr/share/locale/fr/LC_MESSAGES/pinta.mo
+=== /usr/lib/pinta: English help text
+Description:
+  Pinta
+
+Usage:
+  Pinta [<files>...] [options]
+
+Arguments:
+  <files>  Files to open
+=== /usr/share/pinta: English help text
+Description:
+  Pinta
+
+Usage:
+  Pinta [<files>...] [options]
+
+Arguments:
+  <files>  Files to open
+=== /usr/lib64/pinta: English help text
+Description:
+  Pinta
+
+Usage:
+  Pinta [<files>...] [options]
+
+Arguments:
+  <files>  Files to open
+=== No answer: the help text is English even from /usr/lib/pinta. Check the menus instead: test-pinta-gui.sh [podman|docker] rpm <folder> fr_FR.UTF-8

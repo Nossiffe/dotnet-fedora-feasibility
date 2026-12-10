@@ -1,0 +1,81 @@
+Pinta 4152e12c0e30be98db5ee2b21e188abde29ad650, all PNG files, compared with:
+- Paint.NET 3.36.7: https://github.com/rivy/OpenPDN/tree/cca476b0df2a2f70996e6b9486ec45327631568c
+- Paint.NET 3.0: https://github.com/migueldeicaza/paint-mono/tree/88c2250cb278827d79cfd961cb3157700a258ead
+- Silk: https://github.com/markjames/famfamfam-silk-icons/tree/ae40eb194a6e4e86ad64d677611868c3d22d3c2a
+Script: scripts/compare_png_images.py
+
+=== Paint.NET 3.36.7
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/adjustments-autolevel.png = src/Resources/Icons/AutoLevel.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/adjustments-blackandwhite.png = src/Resources/Icons/BlackAndWhiteIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-curves.png = src/Resources/Icons/CurvesEffect.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/adjustments-huesaturation.png = src/Resources/Icons/HueAndSaturationAdjustment.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/adjustments-invertcolors.png = src/Resources/Icons/InvertColorsEffect.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/adjustments-levels.png = src/Resources/Icons/LevelsEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-posterize.png = src/Resources/Icons/PosterizeEffectIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/adjustments-sepia.png = src/Resources/Icons/SepiaEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/edit-selection-erase.png = src/Resources/Icons/CancelIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/edit-selection-fill.png = src/Resources/Icons/MenuEditFillSelectionIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/edit-selection-invert.png = src/Resources/Icons/MenuEditInvertSelectionIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-bulge.png = src/Resources/Icons/BulgeEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-dents.png = src/Resources/Icons/DentsEffectIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-pixelate.png = src/Resources/Icons/PixelateEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-polarinversion.png = src/Resources/Icons/PolarInversionEffect.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-tile.png = src/Resources/Icons/TileEffect.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-twist.png = src/Resources/Icons/TwistEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-noise-median.png = src/Resources/Icons/MedianEffectIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-photo-softenportrait.png = src/Resources/Icons/SoftenPortraitEffectIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-photo-vignette.png = src/Resources/Icons/VignetteEffectIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-render-clouds.png = src/Resources/Icons/CloudsEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-render-juliafractal.png = src/Resources/Icons/JuliaFractalEffectIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-render-mandelbrotfractal.png = src/Resources/Icons/MandelbrotFractalEffectIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-stylize-emboss.png = src/Resources/Icons/EmbossEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-stylize-outline.png = src/Resources/Icons/OutlineEffectIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/image-flatten.png = src/Resources/Icons/MenuImageFlattenIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/image-resize-canvas.png = src/Resources/Icons/MenuImageCanvasSizeIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/image-resize.png = src/Resources/Icons/MenuImageResizeIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/layer-import.png = src/Resources/Icons/MenuLayersImportFromFileIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/view-grid.png = src/Resources/Icons/MenuViewGridIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/view-rulers.png = src/Resources/Icons/MenuViewRulersIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/view-zoom-100.png = src/Resources/Icons/MenuViewActualSizeIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/view-zoom-selection.png = src/Resources/Icons/MenuViewZoomToSelectionIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/view-zoom-window.png = src/Resources/Icons/MenuViewZoomToWindowIcon.png
+203 PNG files checked. Also in Paint.NET 3.36.7: 34 (14 identical files, 20 with the same pixels only)
+
+=== Paint.NET 3.0
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-autolevel.png = src/Resources/Icons/AutoLevel.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-blackandwhite.png = src/Resources/Icons/BlackAndWhiteIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-curves.png = src/Resources/Icons/CurvesEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-huesaturation.png = src/Resources/Icons/HueAndSaturationAdjustment.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-invertcolors.png = src/Resources/Icons/InvertColorsEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-levels.png = src/Resources/Icons/LevelsEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-sepia.png = src/Resources/Icons/SepiaEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/edit-selection-erase.png = src/Resources/Icons/CancelIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/edit-selection-fill.png = src/Resources/Icons/MenuEditFillSelectionIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/edit-selection-invert.png = src/Resources/Icons/MenuEditInvertSelectionIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-bulge.png = src/Resources/Icons/BulgeEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-pixelate.png = src/Resources/Icons/PixelateEffect.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-polarinversion.png = src/Resources/Icons/PolarInversionEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-tile.png = src/Resources/Icons/TileEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-distort-twist.png = src/Resources/Icons/TwistEffect.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-noise-median.png = src/Resources/Icons/MedianEffectIcon.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-render-clouds.png = src/Resources/Icons/CloudsEffect.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-stylize-emboss.png = src/Resources/Icons/EmbossEffect.png
+same pixels  Pinta.Resources/icons/hicolor/16x16/actions/effects-stylize-outline.png = src/Resources/Icons/OutlineEffectIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/image-flatten.png = src/Resources/Icons/MenuImageFlattenIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/image-resize-canvas.png = src/Resources/Icons/MenuImageCanvasSizeIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/image-resize.png = src/Resources/Icons/MenuImageResizeIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/layer-import.png = src/Resources/Icons/MenuLayersImportFromFileIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/view-grid.png = src/Resources/Icons/MenuViewGridIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/view-rulers.png = src/Resources/Icons/MenuViewRulersIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/view-zoom-100.png = src/Resources/Icons/MenuViewActualSizeIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/view-zoom-selection.png = src/Resources/Icons/MenuViewZoomToSelectionIcon.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/view-zoom-window.png = src/Resources/Icons/MenuViewZoomToWindowIcon.png
+203 PNG files checked. Also in Paint.NET 3.0: 28 (23 identical files, 5 with the same pixels only)
+
+=== Silk
+same file    Pinta.Resources/icons/hicolor/16x16/actions/addins-manage.png = icons/bricks.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/adjustments-curves.png = icons/chart_curve.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/effects-photo-glow.png = icons/lightbulb.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/help-bug.png = icons/bug.png
+same file    Pinta.Resources/icons/hicolor/16x16/actions/help-translate.png = icons/comment_edit.png
+203 PNG files checked. Also in Silk: 5 (5 identical files, 0 with the same pixels only)

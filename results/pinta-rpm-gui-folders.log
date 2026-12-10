@@ -1,0 +1,132 @@
+=== Building the image (Fedora 45 + pinta-3.2~20261201git4152e12-4.fc45.noarch.rpm, installed with dnf)
+[+] Building 63.0s (10/10) FINISHED                                                                      docker:default
+ => [internal] load build definition from Dockerfile                                                               0.0s
+ => => transferring dockerfile: 429B                                                                               0.0s
+ => [internal] load metadata for registry.fedoraproject.org/fedora:45                                              0.0s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [internal] load build context                                                                                  0.0s
+ => => transferring context: 3.30MB                                                                                0.0s
+ => [1/5] FROM registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5  0.0s
+ => => resolve registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5  0.0s
+ => CACHED [2/5] COPY pinta.rpm /tmp/pinta.rpm                                                                     0.0s
+ => [3/5] RUN echo "image: $(rpm --eval '%_install_langs')" && rm -f /etc/rpm/macros.image-language-conf           0.1s
+ => [4/5] RUN dnf -y install /tmp/pinta.rpm glibc-langpack-fr && dnf clean all && rm /tmp/pinta.rpm               35.6s
+ => [5/5] RUN cp -a /usr/lib/pinta /usr/share/pinta && cp -a /usr/lib/pinta /usr/lib64/pinta                       0.3s
+ => exporting to image                                                                                            26.7s
+ => => exporting layers                                                                                           22.0s
+ => => exporting manifest sha256:65e1ab7c15da8c6138ffaec8a72ec194986432f9e28b015eaa42d049a0cbd8a4                  0.0s
+ => => exporting config sha256:8bc5024bc69ba3b97c452aae9392ad2c6cbb516d86c05a8df03c773d696cba47                    0.0s
+ => => exporting attestation manifest sha256:d7b4c44a7e08b5829bbb78d3ee886300b30afb0da13d2826e646cfb0d9efb50f      0.0s
+ => => exporting manifest list sha256:555b96b0949299e718f447dbc06a0f244d396ddc26ddf2f7936eff5cb8bdca39             0.0s
+ => => naming to docker.io/library/pinta-rpm-gui-test:fedora45                                                     0.0s
+ => => unpacking to docker.io/library/pinta-rpm-gui-test:fedora45                                                  4.6s
+=== Versions in the image
+Microsoft.NETCore.App 10.0.15 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+gtk4-4.24.2-2.fc45.x86_64
+libadwaita-1.10.0-2.fc45.x86_64
+pinta-3.2~20261201git4152e12-4.fc45.noarch
+container engine: Docker Desktop (containerized)
+=== X11 socket folder that the container can use (DISPLAY=:0)
+using /tmp/.X11-unix
+=== Pinta's folder: /usr/lib/pinta, LANG: fr_FR.UTF-8
+rpm %_install_langs: all
+/usr/lib/pinta/Pinta.dll
+/usr/share/locale/fr/LC_MESSAGES/pinta.mo
+=== Starting Pinta (rpm build). Close its window to end the test.
+Images: open and save them in /files (on the host: /home/pierr/essais-pinta/pinta-gui-files)
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(dotnet:1): Gtk-WARNING **: 17:37:44.129: Unable to acquire session bus: L’exécution du processus fils « dbus-launch » a échoué (Aucun fichier ou dossier de ce nom)
+
+(dotnet:1): Gdk-WARNING **: 17:37:55.090: gdk_frame_timings_submitted() called on submitted frame.
+=== Pinta exited with code 0
+=== Building the image (Fedora 45 + pinta-3.2~20261201git4152e12-4.fc45.noarch.rpm, installed with dnf)
+[+] Building 0.5s (10/10) FINISHED                                                                       docker:default
+ => [internal] load build definition from Dockerfile                                                               0.0s
+ => => transferring dockerfile: 429B                                                                               0.0s
+ => [internal] load metadata for registry.fedoraproject.org/fedora:45                                              0.0s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [internal] load build context                                                                                  0.1s
+ => => transferring context: 3.30MB                                                                                0.0s
+ => [1/5] FROM registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5  0.0s
+ => => resolve registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5  0.0s
+ => CACHED [2/5] COPY pinta.rpm /tmp/pinta.rpm                                                                     0.0s
+ => CACHED [3/5] RUN echo "image: $(rpm --eval '%_install_langs')" && rm -f /etc/rpm/macros.image-language-conf    0.0s
+ => CACHED [4/5] RUN dnf -y install /tmp/pinta.rpm glibc-langpack-fr && dnf clean all && rm /tmp/pinta.rpm         0.0s
+ => CACHED [5/5] RUN cp -a /usr/lib/pinta /usr/share/pinta && cp -a /usr/lib/pinta /usr/lib64/pinta                0.0s
+ => exporting to image                                                                                             0.1s
+ => => exporting layers                                                                                            0.0s
+ => => exporting manifest sha256:65e1ab7c15da8c6138ffaec8a72ec194986432f9e28b015eaa42d049a0cbd8a4                  0.0s
+ => => exporting config sha256:8bc5024bc69ba3b97c452aae9392ad2c6cbb516d86c05a8df03c773d696cba47                    0.0s
+ => => exporting attestation manifest sha256:d3146994088c3d64979e707ea9c2cee286fda793f5e4a60e6982b9f85e540807      0.0s
+ => => exporting manifest list sha256:83a693c27c05133a5c7561a37462a86e7974f52ef2e8bdbb3591966d4a54bfd9             0.0s
+ => => naming to docker.io/library/pinta-rpm-gui-test:fedora45                                                     0.0s
+ => => unpacking to docker.io/library/pinta-rpm-gui-test:fedora45                                                  0.0s
+=== Versions in the image
+Microsoft.NETCore.App 10.0.15 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+gtk4-4.24.2-2.fc45.x86_64
+libadwaita-1.10.0-2.fc45.x86_64
+pinta-3.2~20261201git4152e12-4.fc45.noarch
+container engine: Docker Desktop (containerized)
+=== X11 socket folder that the container can use (DISPLAY=:0)
+using /tmp/.X11-unix
+=== Pinta's folder: /usr/share/pinta, LANG: fr_FR.UTF-8
+rpm %_install_langs: all
+/usr/share/locale/fr/LC_MESSAGES/pinta.mo
+/usr/share/pinta/Pinta.dll
+=== Starting Pinta (rpm build). Close its window to end the test.
+Images: open and save them in /files (on the host: /home/pierr/essais-pinta/pinta-gui-files)
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(dotnet:1): Gtk-WARNING **: 17:38:38.568: Unable to acquire session bus: L’exécution du processus fils « dbus-launch » a échoué (Aucun fichier ou dossier de ce nom)
+
+(dotnet:1): Gdk-WARNING **: 17:38:42.736: gdk_frame_timings_submitted() called on submitted frame.
+=== Pinta exited with code 0
+=== Building the image (Fedora 45 + pinta-3.2~20261201git4152e12-4.fc45.noarch.rpm, installed with dnf)
+[+] Building 0.5s (10/10) FINISHED                                                                       docker:default
+ => [internal] load build definition from Dockerfile                                                               0.1s
+ => => transferring dockerfile: 429B                                                                               0.0s
+ => [internal] load metadata for registry.fedoraproject.org/fedora:45                                              0.0s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [internal] load build context                                                                                  0.1s
+ => => transferring context: 3.30MB                                                                                0.0s
+ => [1/5] FROM registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5  0.0s
+ => => resolve registry.fedoraproject.org/fedora:45@sha256:e47224dc2e5474e008d24ee460bd85cc94ff0c1d746504b9e55fa5  0.0s
+ => CACHED [2/5] COPY pinta.rpm /tmp/pinta.rpm                                                                     0.0s
+ => CACHED [3/5] RUN echo "image: $(rpm --eval '%_install_langs')" && rm -f /etc/rpm/macros.image-language-conf    0.0s
+ => CACHED [4/5] RUN dnf -y install /tmp/pinta.rpm glibc-langpack-fr && dnf clean all && rm /tmp/pinta.rpm         0.0s
+ => CACHED [5/5] RUN cp -a /usr/lib/pinta /usr/share/pinta && cp -a /usr/lib/pinta /usr/lib64/pinta                0.0s
+ => exporting to image                                                                                             0.1s
+ => => exporting layers                                                                                            0.0s
+ => => exporting manifest sha256:65e1ab7c15da8c6138ffaec8a72ec194986432f9e28b015eaa42d049a0cbd8a4                  0.0s
+ => => exporting config sha256:8bc5024bc69ba3b97c452aae9392ad2c6cbb516d86c05a8df03c773d696cba47                    0.0s
+ => => exporting attestation manifest sha256:0be4ce03ac5cba50fddabf815cc9c4ba355866fd7142f14e880895fa6a0c1603      0.0s
+ => => exporting manifest list sha256:b2a6334a2b43504f6191ba980438c0616f07979c02e5a3e4567b4eb23166892d             0.0s
+ => => naming to docker.io/library/pinta-rpm-gui-test:fedora45                                                     0.0s
+ => => unpacking to docker.io/library/pinta-rpm-gui-test:fedora45                                                  0.0s
+=== Versions in the image
+Microsoft.NETCore.App 10.0.15 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+gtk4-4.24.2-2.fc45.x86_64
+libadwaita-1.10.0-2.fc45.x86_64
+pinta-3.2~20261201git4152e12-4.fc45.noarch
+container engine: Docker Desktop (containerized)
+=== X11 socket folder that the container can use (DISPLAY=:0)
+using /tmp/.X11-unix
+=== Pinta's folder: /usr/lib64/pinta, LANG: fr_FR.UTF-8
+rpm %_install_langs: all
+/usr/lib64/pinta/Pinta.dll
+/usr/share/locale/fr/LC_MESSAGES/pinta.mo
+=== Starting Pinta (rpm build). Close its window to end the test.
+Images: open and save them in /files (on the host: /home/pierr/essais-pinta/pinta-gui-files)
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(dotnet:1): Gtk-WARNING **: 17:39:11.408: Unable to acquire session bus: L’exécution du processus fils « dbus-launch » a échoué (Aucun fichier ou dossier de ce nom)
+
+(dotnet:1): Gdk-WARNING **: 17:39:15.250: gdk_frame_timings_submitted() called on submitted frame.
+=== Pinta exited with code 0
