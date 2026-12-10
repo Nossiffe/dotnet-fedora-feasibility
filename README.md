@@ -651,9 +651,39 @@ rpmlint warning. `/usr/share/pinta` would need a change in Pinta's code, or a pa
 The help text is English in the three folders, even in `/usr/lib/pinta`
 ([log, lines 4-31](results/pinta-translations-cli.log#L4-L31)), so this test does not answer.
 
+### Test of Pinta pull request 2417
+
+After my mail, Tom Deseyn opened
+[Pinta pull request 2417](https://github.com/PintaProject/Pinta/pull/2417). With its commit, Pinta
+also uses `$prefix/share` when its folder is in `lib64`, and uses the `share` folder itself when
+its folder is in `share`
+([commit bb4f08e](https://github.com/PintaProject/Pinta/pull/2417/commits/bb4f08e10d200b52783eea8cc8bd4143f092d2e8)).
+
+Release 5 of the spec, only on the branch `test-pr-2417`, adds this commit as a patch
+([spec, lines 75-78](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/0a85df3ce4d25c02cd0fc12f1d5939fee4016dd0/packaging/pinta/pinta.spec#L75-L78),
+[line 193](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/0a85df3ce4d25c02cd0fc12f1d5939fee4016dd0/packaging/pinta/pinta.spec#L193)).
+It still installs Pinta in `/usr/lib/pinta`. I ran the same tests:
+
+| Check | Result |
+|---|---|
+| mock build and RPM | OK, `noarch`, 279 files, `pinta --version` gives 3.2 ([log, lines 301-315](results/pinta-pr-2417-rpm-mock.log#L301-L315)) |
+| rpmlint | 0 errors, the same 2 warnings ([log, line 330](results/pinta-pr-2417-rpm-mock.log#L330)) |
+| Pinta's text from `/usr/lib/pinta` | French ([capture](results/pinta-pr-2417-fr-usr-lib-pinta.png), [log, lines 1102-1105](results/pinta-pr-2417-gui-usr-lib.log#L1102-L1105)) |
+| Pinta's text from `/usr/share/pinta` | French ([capture](results/pinta-pr-2417-fr-usr-share-pinta.png), [log, lines 53-56](results/pinta-pr-2417-gui-usr-share.log#L53-L56)) |
+| Pinta's text from `/usr/lib64/pinta` | French ([capture](results/pinta-pr-2417-fr-usr-lib64-pinta.png), [log, lines 52-55](results/pinta-pr-2417-gui-usr-lib64.log#L52-L55)) |
+
+The three captures are the same image, pixel for pixel. Pinta closed with exit code 0 each time
+([line 1114](results/pinta-pr-2417-gui-usr-lib.log#L1114),
+[line 65](results/pinta-pr-2417-gui-usr-share.log#L65),
+[line 64](results/pinta-pr-2417-gui-usr-lib64.log#L64)).
+
+So with this pull request, Pinta's files could go into `/usr/share/pinta`. The spec on `main` keeps
+`/usr/lib/pinta` until the pull request is merged.
+
 ### Limits
 
-- I tested one language, French, by hand, once in each folder.
+- I tested one language, French, by hand, once in each folder (and once more with the pull
+  request).
 - Pinta also adds `icons` in the same folder to the icon theme's search path
   ([Main.cs, line 108](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta/Main.cs#L108)).
   I did not test the icons from `/usr/share/pinta`.
@@ -699,8 +729,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 - Test more of Pinta's user interface: other tools, effects and file formats, and the features that
   use D-Bus.
-- The folder of a noarch .NET package: `/usr/share/pinta` breaks Pinta's translations (step 9).
-  The answer of the .NET SIG.
+- The folder of a noarch .NET package: `/usr/share/pinta` breaks Pinta's translations (step 9),
+  until Pinta pull request 2417 is merged. Then a release with `/usr/share/pinta`.
 - Builds on ppc64le and s390x.
 - The end of the license review (step 7, limits), then a package review request.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
