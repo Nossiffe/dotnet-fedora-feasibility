@@ -1,0 +1,129 @@
+# Copr build 11475639 (release 6, noarch): the RPMs built on x86_64 and on aarch64, compared with
+# scripts/compare_noarch_rpms.py. Each <chroot>/pinta.rpm was downloaded from
+# https://packages.redhat.com/api/pulp-content/public-copr/nossiffe/pinta-from-source/<chroot>/Packages/p/
+
+### python3 compare_noarch_rpms.py fedora-45-x86_64/pinta.rpm fedora-45-aarch64/pinta.rpm
+first:  fedora-45-x86_64/pinta.rpm (278 files)
+second: fedora-45-aarch64/pinta.rpm (278 files)
+files only in the first RPM: 0
+files only in the second RPM: 0
+files in both RPMs: 278, with a different SHA-256: 1
+  /usr/lib/pinta/Pinta.deps.json
+.dll files with the same SHA-256: 30 of 30
+Pinta.deps.json: 'sha512' differs for 21 libraries:
+  GirCore.Adw-1/0.9.0-preview.2
+  GirCore.Cairo-1.0/0.9.0-preview.2
+  GirCore.FreeType2-2.0/0.9.0-preview.2
+  GirCore.GLib-2.0/0.9.0-preview.2
+  GirCore.GObject-2.0/0.9.0-preview.2
+  GirCore.Gdk-4.0/0.9.0-preview.2
+  GirCore.GdkPixbuf-2.0/0.9.0-preview.2
+  GirCore.Gio-2.0/0.9.0-preview.2
+  GirCore.Graphene-1.0/0.9.0-preview.2
+  GirCore.Gsk-4.0/0.9.0-preview.2
+  GirCore.Gtk-4.0/0.9.0-preview.2
+  GirCore.HarfBuzz-0.0/0.9.0-preview.2
+  GirCore.Pango-1.0/0.9.0-preview.2
+  GirCore.PangoCairo-1.0/0.9.0-preview.2
+  Mono.Addins.CecilReflector/1.4.2-alpha.4
+  Mono.Addins.Setup/1.4.2-alpha.4
+  Mono.Addins/1.4.2-alpha.4
+  Mono.Cecil/0.10.1
+  ParagonClipper/6.4.2
+  SharpZipLib/1.3.3
+  Tmds.DBus.Protocol/0.95.2
+Pinta.deps.json: 'sha512' is the same for 9 libraries:
+  Pinta.Core/3.2.0
+  Pinta.Docking/3.2.0
+  Pinta.Effects/3.2.0
+  Pinta.Gui.Addins/3.2.0
+  Pinta.Gui.Widgets/3.2.0
+  Pinta.Resources/3.2.0
+  Pinta.Tools/3.2.0
+  Pinta/3.2.0.0
+  System.CommandLine/3.0.0
+Pinta.deps.json without the 'sha512' fields: same
+
+### python3 compare_noarch_rpms.py fedora-rawhide-x86_64/pinta.rpm fedora-rawhide-aarch64/pinta.rpm
+first:  fedora-rawhide-x86_64/pinta.rpm (278 files)
+second: fedora-rawhide-aarch64/pinta.rpm (278 files)
+files only in the first RPM: 0
+files only in the second RPM: 0
+files in both RPMs: 278, with a different SHA-256: 1
+  /usr/lib/pinta/Pinta.deps.json
+.dll files with the same SHA-256: 30 of 30
+Pinta.deps.json: 'sha512' differs for 21 libraries:
+  GirCore.Adw-1/0.9.0-preview.2
+  GirCore.Cairo-1.0/0.9.0-preview.2
+  GirCore.FreeType2-2.0/0.9.0-preview.2
+  GirCore.GLib-2.0/0.9.0-preview.2
+  GirCore.GObject-2.0/0.9.0-preview.2
+  GirCore.Gdk-4.0/0.9.0-preview.2
+  GirCore.GdkPixbuf-2.0/0.9.0-preview.2
+  GirCore.Gio-2.0/0.9.0-preview.2
+  GirCore.Graphene-1.0/0.9.0-preview.2
+  GirCore.Gsk-4.0/0.9.0-preview.2
+  GirCore.Gtk-4.0/0.9.0-preview.2
+  GirCore.HarfBuzz-0.0/0.9.0-preview.2
+  GirCore.Pango-1.0/0.9.0-preview.2
+  GirCore.PangoCairo-1.0/0.9.0-preview.2
+  Mono.Addins.CecilReflector/1.4.2-alpha.4
+  Mono.Addins.Setup/1.4.2-alpha.4
+  Mono.Addins/1.4.2-alpha.4
+  Mono.Cecil/0.10.1
+  ParagonClipper/6.4.2
+  SharpZipLib/1.3.3
+  Tmds.DBus.Protocol/0.95.2
+Pinta.deps.json: 'sha512' is the same for 9 libraries:
+  Pinta.Core/3.2.0
+  Pinta.Docking/3.2.0
+  Pinta.Effects/3.2.0
+  Pinta.Gui.Addins/3.2.0
+  Pinta.Gui.Widgets/3.2.0
+  Pinta.Resources/3.2.0
+  Pinta.Tools/3.2.0
+  Pinta/3.2.0.0
+  System.CommandLine/3.0.0
+Pinta.deps.json without the 'sha512' fields: same
+
+### python3 compare_noarch_rpms.py fedora-45-x86_64/pinta.rpm fedora-rawhide-x86_64/pinta.rpm
+first:  fedora-45-x86_64/pinta.rpm (278 files)
+second: fedora-rawhide-x86_64/pinta.rpm (278 files)
+files only in the first RPM: 0
+files only in the second RPM: 0
+files in both RPMs: 278, with a different SHA-256: 1
+  /usr/lib/pinta/Pinta.deps.json
+.dll files with the same SHA-256: 30 of 30
+Pinta.deps.json: 'sha512' differs for 21 libraries:
+  GirCore.Adw-1/0.9.0-preview.2
+  GirCore.Cairo-1.0/0.9.0-preview.2
+  GirCore.FreeType2-2.0/0.9.0-preview.2
+  GirCore.GLib-2.0/0.9.0-preview.2
+  GirCore.GObject-2.0/0.9.0-preview.2
+  GirCore.Gdk-4.0/0.9.0-preview.2
+  GirCore.GdkPixbuf-2.0/0.9.0-preview.2
+  GirCore.Gio-2.0/0.9.0-preview.2
+  GirCore.Graphene-1.0/0.9.0-preview.2
+  GirCore.Gsk-4.0/0.9.0-preview.2
+  GirCore.Gtk-4.0/0.9.0-preview.2
+  GirCore.HarfBuzz-0.0/0.9.0-preview.2
+  GirCore.Pango-1.0/0.9.0-preview.2
+  GirCore.PangoCairo-1.0/0.9.0-preview.2
+  Mono.Addins.CecilReflector/1.4.2-alpha.4
+  Mono.Addins.Setup/1.4.2-alpha.4
+  Mono.Addins/1.4.2-alpha.4
+  Mono.Cecil/0.10.1
+  ParagonClipper/6.4.2
+  SharpZipLib/1.3.3
+  Tmds.DBus.Protocol/0.95.2
+Pinta.deps.json: 'sha512' is the same for 9 libraries:
+  Pinta.Core/3.2.0
+  Pinta.Docking/3.2.0
+  Pinta.Effects/3.2.0
+  Pinta.Gui.Addins/3.2.0
+  Pinta.Gui.Widgets/3.2.0
+  Pinta.Resources/3.2.0
+  Pinta.Tools/3.2.0
+  Pinta/3.2.0.0
+  System.CommandLine/3.0.0
+Pinta.deps.json without the 'sha512' fields: same

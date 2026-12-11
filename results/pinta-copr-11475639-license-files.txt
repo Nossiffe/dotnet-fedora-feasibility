@@ -1,0 +1,54 @@
+# Copr build 11475639 (release 6): the license files and the License tag of the four RPMs, with:
+# rpm -qpL <chroot>/pinta.rpm; rpm -qpl <chroot>/pinta.rpm | wc -l; rpm -qp --qf '%{LICENSE}' <chroot>/pinta.rpm
+
+## fedora-45-x86_64: pinta-3.2~20261201git4152e12-6.fc45.noarch, 281 files
+License: MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-2.5 AND CC-BY-4.0 AND CC-BY-SA-2.0 AND CC0-1.0
+/usr/share/licenses/pinta/Apache-2.0.txt
+/usr/share/licenses/pinta/Clipper-License.txt
+/usr/share/licenses/pinta/GirCore-license.txt
+/usr/share/licenses/pinta/Mono.Addins-COPYING
+/usr/share/licenses/pinta/Mono.Cecil-LICENSE.txt
+/usr/share/licenses/pinta/SharpZipLib-LICENSE.txt
+/usr/share/licenses/pinta/System.CommandLine-LICENSE.md
+/usr/share/licenses/pinta/Tmds.DBus-COPYING
+/usr/share/licenses/pinta/license-mit.txt
+/usr/share/licenses/pinta/license-pdn.txt
+
+## fedora-45-aarch64: pinta-3.2~20261201git4152e12-6.fc45.noarch, 281 files
+License: MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-2.5 AND CC-BY-4.0 AND CC-BY-SA-2.0 AND CC0-1.0
+/usr/share/licenses/pinta/Apache-2.0.txt
+/usr/share/licenses/pinta/Clipper-License.txt
+/usr/share/licenses/pinta/GirCore-license.txt
+/usr/share/licenses/pinta/Mono.Addins-COPYING
+/usr/share/licenses/pinta/Mono.Cecil-LICENSE.txt
+/usr/share/licenses/pinta/SharpZipLib-LICENSE.txt
+/usr/share/licenses/pinta/System.CommandLine-LICENSE.md
+/usr/share/licenses/pinta/Tmds.DBus-COPYING
+/usr/share/licenses/pinta/license-mit.txt
+/usr/share/licenses/pinta/license-pdn.txt
+
+## fedora-rawhide-x86_64: pinta-3.2~20261201git4152e12-6.fc46.noarch, 281 files
+License: MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-2.5 AND CC-BY-4.0 AND CC-BY-SA-2.0 AND CC0-1.0
+/usr/share/licenses/pinta/Apache-2.0.txt
+/usr/share/licenses/pinta/Clipper-License.txt
+/usr/share/licenses/pinta/GirCore-license.txt
+/usr/share/licenses/pinta/Mono.Addins-COPYING
+/usr/share/licenses/pinta/Mono.Cecil-LICENSE.txt
+/usr/share/licenses/pinta/SharpZipLib-LICENSE.txt
+/usr/share/licenses/pinta/System.CommandLine-LICENSE.md
+/usr/share/licenses/pinta/Tmds.DBus-COPYING
+/usr/share/licenses/pinta/license-mit.txt
+/usr/share/licenses/pinta/license-pdn.txt
+
+## fedora-rawhide-aarch64: pinta-3.2~20261201git4152e12-6.fc46.noarch, 281 files
+License: MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-2.5 AND CC-BY-4.0 AND CC-BY-SA-2.0 AND CC0-1.0
+/usr/share/licenses/pinta/Apache-2.0.txt
+/usr/share/licenses/pinta/Clipper-License.txt
+/usr/share/licenses/pinta/GirCore-license.txt
+/usr/share/licenses/pinta/Mono.Addins-COPYING
+/usr/share/licenses/pinta/Mono.Cecil-LICENSE.txt
+/usr/share/licenses/pinta/SharpZipLib-LICENSE.txt
+/usr/share/licenses/pinta/System.CommandLine-LICENSE.md
+/usr/share/licenses/pinta/Tmds.DBus-COPYING
+/usr/share/licenses/pinta/license-mit.txt
+/usr/share/licenses/pinta/license-pdn.txt

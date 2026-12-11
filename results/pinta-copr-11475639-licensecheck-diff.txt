@@ -1,0 +1,8 @@
+# licensecheck of fedora-review, Copr build 11475639 (release 6): the same file in the four chroots.
+# Compared with release 4 (pinta-copr-11469505-licensecheck.txt), with:
+# diff pinta-copr-11469505-licensecheck.txt <fedora-review/licensecheck.txt of build 11475639>
+
+3a4
+> pinta-3.2_20261201git4152e12-build/pinta-3.2~20261201git4152e12-build/licenses/Apache-2.0.txt
+27a29
+> pinta-3.2_20261201git4152e12-build/pinta-3.2~20261201git4152e12-build/licenses/System.CommandLine-LICENSE.md
