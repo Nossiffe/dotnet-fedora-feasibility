@@ -27,6 +27,7 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
    x86_64 and on aarch64?
 9. Step 9 (10 December 2026): which icons of Pinta come from Paint.NET? And can Pinta's files go
    into `/usr/share/pinta` instead of `/usr/lib/pinta`?
+10. Step 10 (11 December 2026): the license review, with Fedora's rules.
 
 ## Step 1 (7 December 2026)
 
@@ -689,8 +690,93 @@ So with this pull request, Pinta's files could go into `/usr/share/pinta`. The s
   I did not test the icons from `/usr/share/pinta`.
 - I did not compare Pinta's icons with the Visual Studio 2005 Image Library, which Paint.NET's
   license also names (exception 2).
-- I keep CC-BY-3.0 in the License tag, for the Fugue icons named in Pinta's readme.
+- I keep CC-BY-3.0 in the License tag, for the Fugue icons named in Pinta's readme (step 10
+  removes it).
 - I did not install the RPMs from the Copr repository.
+
+## Step 10: the license review (11 December 2026)
+
+I followed Fedora's legal documentation and packaging guidelines:
+
+- The License tag lists the licenses of the source code, but not the licenses of material that is
+  not copied into the binary RPM, verbatim or transformed (for example, by compilation)
+  ([license-field.adoc, lines 82-88](https://gitlab.com/fedora/legal/fedora-legal-docs/-/blob/89ae3042b212df100788c7d675939042f26a218d/modules/ROOT/pages/license-field.adoc#L82-88)).
+- Any license of anything in the source code must be allowed in Fedora, even if it is not in the
+  License tag ([lines 52-57](https://gitlab.com/fedora/legal/fedora-legal-docs/-/blob/89ae3042b212df100788c7d675939042f26a218d/modules/ROOT/pages/license-field.adoc#L52-57)).
+- A license that a project names, but that no longer applies to anything in it (a "phantom
+  license"), is not in the License tag
+  ([identify.adoc, lines 43-63](https://gitlab.com/fedora/legal/fedora-legal-docs/-/blob/89ae3042b212df100788c7d675939042f26a218d/modules/ROOT/pages/identify.adoc#L43-63)).
+- If upstream does not ship the text of a license, the packager asks upstream to add it. If
+  upstream does not do it, the packager includes a copy of it in `%license`
+  ([LicensingGuidelines.adoc, lines 52-80](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/LicensingGuidelines.adoc#L52-L80)).
+
+### Tools
+
+- licensecheck, from fedora-review in Copr build 11469505 (release 4), on all the sources after
+  `%prep` ([pinta-copr-11469505-licensecheck.txt](results/pinta-copr-11469505-licensecheck.txt)).
+- ScanCode 33.0.0, on the sources that end in the RPM
+  ([pinta-license-scancode.txt](results/pinta-license-scancode.txt)). It names no license for 170
+  files: 95 Pinta files with the Paint.NET notice "See license-pdn.txt", and 75 translations, which
+  say that they use Pinta's license.
+- By hand: the DLLs of the release 4 RPM, Pinta's git history and the metadata of the icons.
+
+### What changes in release 6
+
+| Finding | Proof | Change |
+|---|---|---|
+| The 33 icons from Paint.NET (CC-BY-NC-ND-2.5, not allowed) were still in the source RPM, in Pinta's archive | Step 9, and the rule of lines 52-57 above | `Source0` is Pinta's archive without these icons, made by [pinta-generate-tarball.sh](packaging/pinta/pinta-generate-tarball.sh), like the example for prohibited code in [SourceURL.adoc, lines 106-136](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/SourceURL.adoc#L106-L136). `%prep` stops if one of them is there |
+| No Fugue icon is left in Pinta. The closest Fugue icon is 37.1% different | [pinta-icons-fugue.txt, lines 7-13](results/pinta-icons-fugue.txt#L7-L13). Pinta 1.0 had a probable Fugue icon (6.6% different, [line 17](results/pinta-icons-fugue.txt#L17)). Script: [closest_png_images.py](scripts/closest_png_images.py) | CC-BY-3.0 is a phantom license: removed from the License tag |
+| The SVG file of the application icon gives its license: CC BY-SA 2.0, by Jakub Steiner, from Tango | [com.github.PintaProject.Pinta.svg, lines 237-262](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Resources/icons/hicolor/scalable/apps/com.github.PintaProject.Pinta.svg?plain=1#L237-L262) | CC-BY-SA-2.0 added ([allowed-content](https://forge.fedoraproject.org/legal/fedora-license-data/src/commit/7d596349a19b469525b68f3522e8ff60d998af1b/data/CC-BY-SA-2.0.toml)) |
+| The AppStream metadata is under CC0-1.0 | [metainfo.xml.in, line 8](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/xdg/com.github.PintaProject.Pinta.metainfo.xml.in?plain=1#L8), and Fedora's own example with an appdata file under CC0-1.0 ([license-field.adoc, lines 104-115](https://gitlab.com/fedora/legal/fedora-legal-docs/-/blob/89ae3042b212df100788c7d675939042f26a218d/modules/ROOT/pages/license-field.adoc#L104-115)) | CC0-1.0 added |
+| Apache-2.0 applies to `WebRequestHelper.cs`, which is in `Mono.Addins.Setup.dll`, and to the Material icons, like `edit-selection-offset.png`. None of them ships the text of Apache-2.0 | [WebRequestHelper.cs, lines 8-17](https://github.com/mono/mono-addins/blob/837c3290113fde43d7bc2a9b390d533bb3a5fbed/Mono.Addins.Setup/Mono.Addins.Setup/WebRequestHelper.cs#L8-L17), [readme.md of the SVG icons, lines 11-14](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Resources/icons/hicolor/scalable/readme.md?plain=1#L11-L14), [commit 434e4eb](https://github.com/PintaProject/Pinta/commit/434e4eb6c7b0041d84901ef16d25357c4f2ab9b4) | Apache-2.0 stays. Its text (Serilog's `LICENSE` file) goes into `%license` |
+| System.CommandLine comes from Fedora's .NET source-built packages, and its NuGet package has no license file | [System.CommandLine-LICENSE.md](packaging/pinta/System.CommandLine-LICENSE.md), from [LICENSE.md of command-line-api](https://github.com/dotnet/command-line-api/blob/64c271e7aef814426eb4953cbc849befa8dfed4f/LICENSE.md), unchanged since 2019 | The file goes into `%license` |
+
+### What stays
+
+- **The GIR files (LGPL-2.1)** are only used during the build: GirCore generates its C# code from
+  them. The documentation of the GIR files is not in the DLLs: of about 36,000 documentation
+  phrases, none is in the 14 DLLs
+  ([pinta-license-gir-docs.txt](results/pinta-license-gir-docs.txt), made with
+  [find_gir_docs_in_dll.py](scripts/find_gir_docs_in_dll.py)). So LGPL-2.1 is not in the License
+  tag. This is my reading of the rule of lines 82-88: the DLLs have the names and signatures of
+  the GObject libraries.
+- **Only in the source RPM, all allowed in Fedora**: Microsoft Public License (the PDB code of
+  Cecil, not built,
+  [licensecheck, line 997](results/pinta-copr-11469505-licensecheck.txt#L997)), GNU Free
+  Documentation License (SharpZipLib's documentation,
+  [line 190](results/pinta-copr-11469505-licensecheck.txt#L190)), CC-BY-SA-3.0 (the logo of
+  GirCore, [line 16](results/pinta-copr-11469505-licensecheck.txt#L16)), Serilog and OneOf (only
+  used during the build).
+- **The other icons**: Pinta contributors (Pinta's license, MIT) and Silk (CC-BY-2.5, see step 9;
+  Pinta's readme says 3.0), named in
+  [Pinta's readme, lines 23-35](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/readme.md?plain=1#L23-L35);
+  Fluent (MIT) and GIMP (CC-BY-4.0), named in
+  [readme.md of the SVG icons, lines 16-24](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Resources/icons/hicolor/scalable/readme.md?plain=1#L16-L24).
+
+The License tag of release 6
+([spec, lines 36-50](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/411dcc1bbecc4685aaf4b1ff7fcb941b22664acb/packaging/pinta/pinta.spec#L36-L50)):
+
+`MIT AND Apache-2.0 AND BSL-1.0 AND CC-BY-2.5 AND CC-BY-4.0 AND CC-BY-SA-2.0 AND CC0-1.0`
+
+### Checks
+
+- `pinta-generate-tarball.sh` removes exactly the 33 icons. Made on my computer and in the
+  workspace of the AI assistant, the clean archive is the same file (SHA-256 `3639d46f…`), from
+  two copies of Pinta's archive that are not the same file: `8fe5cb4a…` on my computer
+  ([log, lines 37-41](results/pinta-rpm-mock-release-6.log#L37-L41)), `a11b5bb0…` in the
+  workspace.
+- `%prep` stops with Pinta's archive, which has the icons, and works with the clean archive.
+- No PNG file of the source RPM is a Paint.NET image, except the Silk icon of step 9
+  ([pinta-srpm-6-paintdotnet.txt](results/pinta-srpm-6-paintdotnet.txt)).
+- The source RPM has the clean archive, not Pinta's archive, and the same spec and scripts as
+  this repository ([pinta-srpm-release-6-files.txt](results/pinta-srpm-release-6-files.txt)).
+
+| Check | Result |
+|---|---|
+| mock build | OK, 6 minutes 20 seconds, a `noarch` RPM ([log, lines 307-314](results/pinta-rpm-mock-release-6.log#L307-L314)) |
+| RPM installed with dnf in a new Fedora 45 container | `noarch`, 281 files (279 in release 4, plus the texts of Apache-2.0 and of System.CommandLine's license), `pinta --version` gives 3.2 ([log, lines 315-321](results/pinta-rpm-mock-release-6.log#L315-L321)) |
+| rpmlint | 0 errors, 3 warnings ([log, lines 334-337](results/pinta-rpm-mock-release-6.log#L334-L337)). The new warning is `invalid-url Source0`: `Source0` is a file made by a script, not a URL, like `libfoo-1.0-nopatents.tar.gz` in the example of [SourceURL.adoc, lines 112-121](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/SourceURL.adoc#L112-L121) |
+| License files in the RPM | 10: the 8 of release 4, `Apache-2.0.txt` and `System.CommandLine-LICENSE.md` ([list](results/pinta-rpm-release-6-license-files.txt), from the first build of release 6, with the same spec and the same clean archive) |
 
 ## What I learned
 
@@ -732,7 +818,9 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 - The folder of a noarch .NET package: `/usr/share/pinta` breaks Pinta's translations (step 9),
   until Pinta pull request 2417 is merged. Then a release with `/usr/share/pinta`.
 - Builds on ppc64le and s390x.
-- The end of the license review (step 7, limits), then a package review request.
+- Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
+  a copy of it.
+- A package review request.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
 
 ## Run it yourself
@@ -792,6 +880,8 @@ The GirCore log in `results/` comes from an older version of the script: its las
 because the comparison tool needed network. It is fixed now, and I ran the comparison by hand
 ([gircore-glib-comparison.txt](results/gircore-glib-comparison.txt)).
 
-I wrote these scripts and this README with help from an AI assistant. I ran all the tests myself.
+I wrote these scripts and this README with help from an AI assistant. I ran the builds and the
+tests on my computer. For step 10, the assistant also ran ScanCode and the scripts of the license
+review, and made the clean archive a second time, in its own workspace.
 
 License: [MIT](LICENSE).

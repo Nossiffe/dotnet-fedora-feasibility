@@ -1,0 +1,21 @@
+Fugue icons 3.5.6, 16 px: the 3570 icons cut from the sprite of the fugue-icons 3.5.6 package on PyPI
+(https://pypi.org/project/fugue-icons/3.5.6/), compared with:
+- Pinta 4152e12c0e30be98db5ee2b21e188abde29ad650, all PNG files (before %prep removes the icons from Paint.NET)
+- Pinta 1.0 (git tag 1.0), all PNG files
+Script: scripts/closest_png_images.py
+
+=== Pinta 4152e12
+42 PNG files with a reference image of the same size. The closest ones:
+ 37.1%  Pinta.Resources/icons/hicolor/16x16/actions/adjustments-autolevel.png  ~  ui-separator.png
+ 44.1%  Pinta.Resources/icons/hicolor/16x16/actions/effects-noise-median.png  ~  edit-space.png
+ 48.4%  Pinta.Resources/icons/hicolor/16x16/actions/edit-selection-erase.png  ~  control-180-small.png
+ 53.5%  Pinta.Resources/icons/hicolor/16x16/actions/effects-render-clouds.png  ~  arrow-045-small.png
+ 53.9%  Pinta.Resources/icons/hicolor/16x16/actions/adjustments-curves.png  ~  ui-separator.png
+
+=== Pinta 1.0
+133 PNG files with a reference image of the same size. The closest ones:
+  6.6%  Pinta.Resources/Resources/Menu.Effects.Blurs.GaussianBlur.png  ~  image-blur.png
+ 12.5%  Pinta.Resources/Resources/Menu.Effects.Blurs.Unfocus.png  ~  webcam--minus.png
+ 12.5%  Pinta.Resources/Resources/Menu.Effects.Blurs.ZoomBlur.png  ~  arrow-out.png
+ 13.3%  Pinta.Resources/Resources/Menu.Effects.Blurs.RadialBlur.png  ~  arrow-circle.png
+ 14.5%  Pinta.Resources/Resources/ResizeCanvas.NorthWest.png  ~  edit-comma.png

@@ -1,0 +1,12 @@
+License files of pinta-3.2~20261201git4152e12-6.fc45.noarch.rpm (first build of release 6):
+
+/usr/share/licenses/pinta/Apache-2.0.txt
+/usr/share/licenses/pinta/Clipper-License.txt
+/usr/share/licenses/pinta/GirCore-license.txt
+/usr/share/licenses/pinta/Mono.Addins-COPYING
+/usr/share/licenses/pinta/Mono.Cecil-LICENSE.txt
+/usr/share/licenses/pinta/SharpZipLib-LICENSE.txt
+/usr/share/licenses/pinta/System.CommandLine-LICENSE.md
+/usr/share/licenses/pinta/Tmds.DBus-COPYING
+/usr/share/licenses/pinta/license-mit.txt
+/usr/share/licenses/pinta/license-pdn.txt

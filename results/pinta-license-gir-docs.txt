@@ -1,0 +1,18 @@
+GIR files: gir-files 520c994d143786b6c65e5bffdb6caa7ebcb1eac2 (linux folder).
+DLLs: the RPM of Copr build 11469505 (release 4, fedora-45-x86_64).
+Script: scripts/find_gir_docs_in_dll.py
+
+10377 documentation phrases from Gtk-4.0.gir, 0 found in Gtk-4.0.dll
+1568 documentation phrases from Gdk-4.0.gir, 0 found in Gdk-4.0.dll
+7691 documentation phrases from Gio-2.0.gir, 0 found in Gio-2.0.dll
+5622 documentation phrases from GLib-2.0.gir, 0 found in GLib-2.0.dll
+2302 documentation phrases from GObject-2.0.gir, 0 found in GObject-2.0.dll
+2284 documentation phrases from Adw-1.gir, 0 found in Adw-1.dll
+1425 documentation phrases from Pango-1.0.gir, 0 found in Pango-1.0.dll
+447 documentation phrases from GdkPixbuf-2.0.gir, 0 found in GdkPixbuf-2.0.dll
+866 documentation phrases from Gsk-4.0.gir, 0 found in Gsk-4.0.dll
+0 documentation phrases from cairo-1.0.gir, 0 found in cairo-1.0.dll
+2300 documentation phrases from HarfBuzz-0.0.gir, 0 found in HarfBuzz-0.0.dll
+865 documentation phrases from Graphene-1.0.gir, 0 found in Graphene-1.0.dll
+77 documentation phrases from PangoCairo-1.0.gir, 0 found in PangoCairo-1.0.dll
+0 documentation phrases from freetype2-2.0.gir, 0 found in freetype2-2.0.dll

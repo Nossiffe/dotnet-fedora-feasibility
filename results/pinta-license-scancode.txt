@@ -1,0 +1,106 @@
+ScanCode 33.0.0, on the sources that end in the RPM (release 4 after %prep):
+Pinta (without tests), gir.core/src/Libs, the Mono.Addins, Mono.Addins.Setup and Mono.Addins.CecilReflector folders,
+the folders of Mono.Cecil.csproj, SharpZipLib/src/ICSharpCode.SharpZipLib, clipper, tmds-dbus-protocol/src/Tmds.DBus.Protocol.
+Command: scancode --license --copyright --license-references -n 2 --ignore '*.png' --ignore '*.svg' --ignore '*.ico' --json-pp scan.json <folder>
+Files without a license notice are covered by the license file of their project.
+
+=== (no license notice): 579 files
+    Pinta/.codespellrc: 1
+    Pinta/.editorconfig: 1
+    Pinta/.github: 8
+    Pinta/CHANGELOG.md: 1
+    Pinta/Directory.Build.props: 1
+    Pinta/Directory.Packages.props: 1
+    Pinta/Pinta: 15
+    Pinta/Pinta.Core: 60
+    Pinta/Pinta.Docking: 3
+    Pinta/Pinta.Effects: 15
+    Pinta/Pinta.Gui.Addins: 8
+    Pinta/Pinta.Gui.Widgets: 9
+    Pinta/Pinta.Resources: 4
+    Pinta/Pinta.Tools: 7
+    Pinta/autogen.sh: 1
+    Pinta/configure.ac: 1
+    Pinta/global.json: 1
+    Pinta/installer: 15
+    Pinta/pinta.pc.in: 1
+    Pinta/po: 3
+    Pinta/properties: 3
+    Pinta/snap: 1
+    Pinta/xdg: 3
+    SharpZipLib: 74
+    cecil: 1
+    clipper: 1
+    gir.core: 236
+    mono-addins: 9
+    tmds-dbus-protocol: 95
+
+=== MIT: 517 files
+    Pinta/Makefile.am: 1
+    Pinta/Pinta: 50
+    Pinta/Pinta.Core: 105
+    Pinta/Pinta.Docking: 6
+    Pinta/Pinta.Effects: 3
+    Pinta/Pinta.Gui.Addins: 1
+    Pinta/Pinta.Gui.Widgets: 15
+    Pinta/Pinta.Resources: 2
+    Pinta/Pinta.Tools: 49
+    Pinta/Pinta.sln: 1
+    Pinta/installer: 1
+    Pinta/license-mit.txt: 1
+    Pinta/patch-guidelines.md: 1
+    Pinta/snap: 1
+    cecil: 131
+    mono-addins: 145
+    tmds-dbus-protocol: 4
+
+=== LicenseRef-scancode-unknown-license-reference: 77 files
+    Pinta/Pinta.Core: 34
+    Pinta/Pinta.Effects: 39
+    Pinta/Pinta.Gui.Widgets: 3
+    Pinta/Pinta.Tools: 1
+
+=== LicenseRef-scancode-free-unknown AND MIT: 75 files
+    Pinta/po: 75
+
+=== MIT AND LicenseRef-scancode-unknown-license-reference: 11 files
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.Blending.cs
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.Color.cs
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.Core.cs
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.Drawing.cs
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.External.cs
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.Geometry.cs
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.Patterns.cs
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.Samples.cs
+    Pinta/Pinta.Core/Extensions/Cairo/CairoExtensions.cs
+    Pinta/Pinta.Core/ImageFormats/TgaExporter.cs
+    Pinta/Pinta.Tools/Tools/RecolorTool.cs
+
+=== LicenseRef-scancode-unknown-license-reference AND MIT: 7 files
+    Pinta/Pinta.Effects/Dialogs/Effects.LevelsDialog.cs
+    Pinta/Pinta.Effects/Effects/DentsEffect.cs
+    Pinta/Pinta.Effects/Effects/SoftenPortraitEffect.cs
+    Pinta/Pinta.Effects/Effects/VignetteEffect.cs
+    Pinta/Pinta.Effects/Utilities/SrgbUtility.cs
+    Pinta/Pinta.Gui.Widgets/Widgets/HistogramWidget.cs
+    Pinta/Pinta.Tools/Tools/FloodTool.cs
+
+=== BSL-1.0: 2 files
+    clipper/License.txt
+    clipper/clipper.cs
+
+=== (MIT AND CC-BY-NC-ND-2.5) AND MIT: 1 files
+    Pinta/license-pdn.txt
+
+=== Apache-2.0: 1 files
+    mono-addins/Mono.Addins.Setup/Mono.Addins.Setup/WebRequestHelper.cs
+
+=== Apache-2.0 AND MIT AND CC-BY-4.0: 1 files
+    Pinta/Pinta.Resources/icons/hicolor/scalable/readme.md
+
+=== CC0-1.0 AND MIT: 1 files
+    Pinta/xdg/com.github.PintaProject.Pinta.metainfo.xml.in
+
+=== MIT AND (MIT AND CC-BY-3.0): 1 files
+    Pinta/readme.md
+

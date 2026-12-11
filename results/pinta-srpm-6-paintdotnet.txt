@@ -1,0 +1,6 @@
+All PNG files of the release 6 source RPM (every archive extracted, and the whole Clipper zip),
+compared with Paint.NET 3.36.7 (https://github.com/rivy/OpenPDN/tree/cca476b0df2a2f70996e6b9486ec45327631568c).
+Script: scripts/compare_png_images.py. adjustments-curves.png is chart_curve.png of Silk (pinta-icons-compare.txt, line 77).
+
+same file    Pinta-4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta.Resources/icons/hicolor/16x16/actions/adjustments-curves.png = src/Resources/Icons/CurvesEffect.png
+454 PNG files checked. Also in Paint.NET 3.36.7: 1 (1 identical files, 0 with the same pixels only)
