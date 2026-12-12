@@ -1,0 +1,5 @@
+# licensecheck of fedora-review, Copr build 11478982 (step 11): the same file in the four chroots.
+# Compared with release 6 (build 11475639), with the build folder names replaced by BUILD:
+# diff <(sed 's#<release 6 build folders>#BUILD#' <licensecheck of 11475639>) <(sed 's#<step 11 build folders>#BUILD#' <licensecheck of 11478982>)
+
+(no difference)

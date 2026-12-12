@@ -29,7 +29,7 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
    into `/usr/share/pinta` instead of `/usr/lib/pinta`?
 10. Step 10 (11 December 2026): the license review, with Fedora's rules, and release 6 in Copr.
 11. Step 11 (12 December 2026): Pinta pull request 2417 is merged. A newer commit of Pinta, in
-    `/usr/share/pinta`, with Fedora's version format for snapshots.
+    `/usr/share/pinta`, with Fedora's version format for snapshots, and in Copr.
 
 ## Step 1 (7 December 2026)
 
@@ -848,6 +848,35 @@ The test scripts now find the folder where the RPM puts Pinta, from the launcher
 | RPM installed with dnf in a new Fedora 45 container | 281 files, launcher `exec dotnet /usr/share/pinta/Pinta.dll`, `pinta --version` gives 3.2 ([log, lines 315-321](results/pinta-3db2e26-rpm-mock.log#L315-L321)) |
 | rpmlint | 0 errors, 2 warnings: `only-non-binary-in-usr-lib` is gone ([log, lines 334-337](results/pinta-3db2e26-rpm-mock.log#L334-L337)) |
 | User interface, `LANG=fr_FR.UTF-8` | Started with `pinta`, from `/usr/share/pinta` ([log, lines 1102-1107](results/pinta-3db2e26-gui-usr-share.log#L1102-L1107)): French menus, and the icons of the tools ([capture](results/pinta-3db2e26-fr-usr-share-pinta.png), [View menu](results/pinta-3db2e26-fr-view-menu.png)). Pinta exited with code 0 ([line 1115](results/pinta-3db2e26-gui-usr-share.log#L1115)). |
+
+### In Copr
+
+[Build 11478982](https://copr.fedorainfracloud.org/coprs/nossiffe/pinta-from-source/build/11478982/)
+builds this source RPM (SHA-256 `32ae8f3e…`) in the four chroots of step 8. The four builds work
+([Fedora 45 x86_64](results/pinta-copr-11478982-fedora-45-x86_64.log.gz),
+[Fedora 45 aarch64](results/pinta-copr-11478982-fedora-45-aarch64.log.gz),
+[Rawhide x86_64](results/pinta-copr-11478982-fedora-rawhide-x86_64.log.gz),
+[Rawhide aarch64](results/pinta-copr-11478982-fedora-rawhide-aarch64.log.gz);
+main lines in [pinta-copr-11478982-summary.log](results/pinta-copr-11478982-summary.log)):
+
+| Check | Fedora 45 x86_64 | Fedora 45 aarch64 | Rawhide x86_64 | Rawhide aarch64 |
+|---|---|---|---|---|
+| Network | off ([summary, line 5](results/pinta-copr-11478982-summary.log#L5)) | off ([line 23](results/pinta-copr-11478982-summary.log#L23)) | off ([line 41](results/pinta-copr-11478982-summary.log#L41)) | off ([line 59](results/pinta-copr-11478982-summary.log#L59)) |
+| Build platform | x86_64 ([line 8](results/pinta-copr-11478982-summary.log#L8)) | aarch64 ([line 26](results/pinta-copr-11478982-summary.log#L26)) | x86_64 ([line 44](results/pinta-copr-11478982-summary.log#L44)) | aarch64 ([line 62](results/pinta-copr-11478982-summary.log#L62)) |
+| NuGet packages built | 25, none missing ([line 14](results/pinta-copr-11478982-summary.log#L14)) | same ([line 32](results/pinta-copr-11478982-summary.log#L32)) | same ([line 50](results/pinta-copr-11478982-summary.log#L50)) | same ([line 68](results/pinta-copr-11478982-summary.log#L68)) |
+| `%check` | AppStream OK, `--version` gives 3.2 ([lines 17-18](results/pinta-copr-11478982-summary.log#L17-L18)) | same ([lines 35-36](results/pinta-copr-11478982-summary.log#L35-L36)) | same ([lines 53-54](results/pinta-copr-11478982-summary.log#L53-L54)) | same ([lines 71-72](results/pinta-copr-11478982-summary.log#L71-L72)) |
+| RPM | `noarch` ([line 19](results/pinta-copr-11478982-summary.log#L19)) | `noarch` ([line 37](results/pinta-copr-11478982-summary.log#L37)) | `noarch` ([line 55](results/pinta-copr-11478982-summary.log#L55)) | `noarch` ([line 73](results/pinta-copr-11478982-summary.log#L73)) |
+| Errors, mentions of nuget.org | none ([line 4](results/pinta-copr-11478982-summary.log#L4)) | none ([line 22](results/pinta-copr-11478982-summary.log#L22)) | none ([line 40](results/pinta-copr-11478982-summary.log#L40)) | none ([line 58](results/pinta-copr-11478982-summary.log#L58)) |
+| rpmlint (fedora-review) | 0 errors, the 2 warnings of my build ([review, lines 172-174](results/pinta-copr-11478982-fedora-45-x86_64-review.txt#L172-L174)) | same ([review](results/pinta-copr-11478982-fedora-45-aarch64-review.txt#L172-L174)) | same ([review](results/pinta-copr-11478982-fedora-rawhide-x86_64-review.txt#L172-L174)) | same ([review](results/pinta-copr-11478982-fedora-rawhide-aarch64-review.txt#L172-L174)) |
+
+- The four RPMs have 281 files, the 10 license files and the License tag of release 6
+  ([pinta-copr-11478982-license-files.txt](results/pinta-copr-11478982-license-files.txt)). The files are the files of
+  release 6, in `/usr/share/pinta` instead of `/usr/lib/pinta`.
+- The comparison of step 8 gives the same kind of result: only `Pinta.deps.json` is different, and
+  only by the `sha512` values of some rebuilt NuGet packages (20, 20 and 19 of them; 21 in releases 4 and 6)
+  ([pinta-copr-11478982-compare.txt](results/pinta-copr-11478982-compare.txt)).
+- licensecheck gives the same result as release 6, except the names of the build folders
+  ([pinta-copr-11478982-licensecheck-diff.txt](results/pinta-copr-11478982-licensecheck-diff.txt)).
 
 ### Limits
 

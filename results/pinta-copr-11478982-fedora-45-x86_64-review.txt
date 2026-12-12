@@ -1,0 +1,309 @@
+
+This is a review *template*. Besides handling the [ ]-marked tests you are
+also supposed to fix the template before pasting into bugzilla:
+- Add issues you find to the list of issues on top. If there isn't such
+  a list, create one.
+- Add your own remarks to the template checks.
+- Add new lines marked [!] or [?] when you discover new things not
+  listed by fedora-review.
+- Change or remove any text in the template which is plain wrong. In this
+  case you could also file a bug against fedora-review
+- Remove the "[ ] Manual check required", you will not have any such lines
+  in what you paste.
+- Remove attachments which you deem not really useful (the rpmlint
+  ones are mandatory, though)
+- Remove this text
+
+
+
+Package Review
+==============
+
+Legend:
+[x] = Pass, [!] = Fail, [-] = Not applicable, [?] = Not evaluated
+[ ] = Manual review needed
+
+
+Issues:
+=======
+- Package does not use a name that already exists.
+  Note: A package with this name already exists. Please check
+  https://src.fedoraproject.org/rpms/pinta,
+  https://src.fedoraproject.org/flatpaks/pinta
+  See: https://docs.fedoraproject.org/en-US/packaging-
+  guidelines/Naming/#_conflicting_package_names
+
+
+===== MUST items =====
+
+Generic:
+[ ]: Package successfully compiles and builds into binary rpms on at least
+     one supported primary architecture.
+     Note: Using prebuilt packages
+[ ]: Package is licensed with an open-source compatible license and meets
+     other legal requirements as defined in the legal section of Packaging
+     Guidelines.
+[ ]: License field in the package spec file matches the actual license.
+     Note: Checking patched sources after %prep for licenses. Licenses
+     found: "Unknown or generated", "MIT License", "*No copyright* MIT
+     License", "Creative Commons Attribution-NonCommercial-NoDerivs 2.5
+     and/or MIT License", "*No copyright* GNU General Public License,
+     Version 2 and/or MIT License", "MIT License and/or X11 License", "*No
+     copyright* Boost Software License 1.0", "Boost Software License", "*No
+     copyright* Creative Commons Attribution-ShareAlike 3.0 and/or GNU Free
+     Documentation License and/or MIT License", "*No copyright* Apache
+     License 2.0", "GNU Free Documentation License v1.3 or later", "GNU
+     Lesser General Public License, Version 2.1", "Apache License 2.0",
+     "Microsoft Public License", "*No copyright* Creative Commons
+     Attribution 4.0 and/or MIT License". 4137 files have unknown license.
+     Detailed output of licensecheck in /var/lib/copr-
+     rpmbuild/results/pinta/licensecheck.txt
+[ ]: If the package is under multiple licenses, the licensing breakdown
+     must be documented in the spec.
+[ ]: Package contains no bundled libraries or specifies bundled libraries
+     with Provides: bundled(<libname>) if unbundling is not possible.
+[ ]: Changelog in prescribed format.
+[ ]: Sources contain only permissible code or content.
+[ ]: Development files must be in a -devel package
+[ ]: Package uses nothing in %doc for runtime.
+[ ]: The spec file handles locales properly.
+[ ]: Package consistently uses macros (instead of hard-coded directory
+     names).
+[ ]: Package is named according to the Package Naming Guidelines.
+[ ]: Package does not generate any conflict.
+[ ]: Package obeys FHS, except libexecdir and /usr/target.
+[ ]: If the package is a rename of another package, proper Obsoletes and
+     Provides are present.
+[ ]: Requires correct, justified where necessary.
+[ ]: Spec file is legible and written in American English.
+[ ]: Package contains systemd file(s) if in need.
+[ ]: Package is not known to require an ExcludeArch tag.
+[ ]: Large documentation must go in a -doc subpackage. Large could be size
+     (~1MB) or number of files.
+     Note: Documentation size is 50859 bytes in 2 files.
+[ ]: Package complies to the Packaging Guidelines
+[x]: Package installs properly.
+[x]: Rpmlint is run on all rpms the build produces.
+     Note: There are rpmlint messages (see attachment).
+[x]: If (and only if) the source package includes the text of the
+     license(s) in its own file, then that file, containing the text of the
+     license(s) for the package is included in %license.
+[x]: The License field must be a valid SPDX expression.
+[x]: Package requires other packages for directories it uses.
+[x]: Package must own all directories that it creates.
+[x]: Package does not own files or directories owned by other packages.
+[x]: Package uses either %{buildroot} or $RPM_BUILD_ROOT
+[x]: Package does not run rm -rf %{buildroot} (or $RPM_BUILD_ROOT) at the
+     beginning of %install.
+[x]: Macros in Summary, %description expandable at SRPM build time.
+[x]: Package contains desktop file if it is a GUI application.
+[x]: Package installs a %{name}.desktop using desktop-file-install or
+     desktop-file-validate if there is such a file.
+[x]: Dist tag is present.
+[x]: Package does not contain duplicates in %files.
+[x]: Permissions on files are set properly.
+[x]: Package must not depend on deprecated() packages.
+[x]: Package use %makeinstall only when make install DESTDIR=... doesn't
+     work.
+[x]: Package is named using only allowed ASCII characters.
+[x]: Package is not relocatable.
+[x]: Sources used to build the package match the upstream source, as
+     provided in the spec URL.
+[x]: Spec file name must match the spec package %{name}, in the format
+     %{name}.spec.
+[x]: File names are valid UTF-8.
+[x]: Packages must not store files under /srv, /opt or /usr/local
+
+===== SHOULD items =====
+
+Generic:
+[!]: Reviewer should test that the package builds in mock.
+[ ]: If the source package does not include license text(s) as a separate
+     file from upstream, the packager SHOULD query upstream to include it.
+[ ]: Final provides and requires are sane (see attachments).
+[ ]: Package functions as described.
+[ ]: Latest version is packaged.
+[ ]: Package does not include license text files separate from upstream.
+[ ]: Patches link to upstream bugs/comments/lists or are otherwise
+     justified.
+[ ]: SourceX tarball generation or download is documented.
+     Note: Package contains tarball without URL, check comments
+[ ]: Sources are verified with gpgverify first in %prep if upstream
+     publishes signatures.
+     Note: gpgverify is not used.
+[ ]: Package should compile and build into binary rpms on all supported
+     architectures.
+[ ]: %check is present and all tests pass.
+[ ]: Packages should try to preserve timestamps of original installed
+     files.
+[x]: Buildroot is not present
+[x]: Package has no %clean section with rm -rf %{buildroot} (or
+     $RPM_BUILD_ROOT)
+[x]: No file requires outside of /etc, /bin, /sbin, /usr/bin, /usr/sbin.
+[x]: Packager, Vendor, PreReq, Copyright tags should not be in spec file
+[x]: Sources can be downloaded from URI in Source: tag
+[x]: SourceX is a working URL.
+[x]: Spec use %global instead of %define unless justified.
+
+===== EXTRA items =====
+
+Generic:
+[x]: Rpmlint is run on all installed packages.
+     Note: No rpmlint messages.
+[x]: Package should not use obsolete m4 macros
+
+
+Rpmlint
+-------
+Checking: pinta-3.1.2^20261212.3db2e26-1.fc45.noarch.rpm
+          pinta-3.1.2^20261212.3db2e26-1.fc45.src.rpm
+============================ rpmlint session starts ============================
+rpmlint: 2.8.0
+configuration:
+    /usr/lib/python3.14/site-packages/rpmlint/configdefaults.toml
+    /etc/xdg/rpmlint/fedora-spdx-licenses.toml
+    /etc/xdg/rpmlint/fedora.toml
+    /etc/xdg/rpmlint/scoring.toml
+    /etc/xdg/rpmlint/users-groups.toml
+    /etc/xdg/rpmlint/warn-on-functions.toml
+rpmlintrc: [PosixPath('/tmp/tmp44zvtyjq')]
+checks: 32, packages: 2
+
+pinta.spec: W: specfile-warning sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+pinta.spec: W: invalid-url Source0: Pinta-3db2e269b8a19bb184c8d66e56037a51c3698f17-clean.tar.gz
+ 2 packages and 0 specfiles checked; 0 errors, 2 warnings, 7 filtered, 0 badness; has taken 1.7 s 
+
+
+
+
+Rpmlint (installed packages)
+----------------------------
+(none): E: there is no installed rpm "pinta".
+There are no files to process nor additional arguments.
+Nothing to do, aborting.
+============================ rpmlint session starts ============================
+rpmlint: 2.9.0
+configuration:
+    /usr/lib/python3.15/site-packages/rpmlint/configdefaults.toml
+    /etc/xdg/rpmlint/fedora-spdx-licenses.toml
+    /etc/xdg/rpmlint/fedora.toml
+    /etc/xdg/rpmlint/scoring.toml
+    /etc/xdg/rpmlint/users-groups.toml
+    /etc/xdg/rpmlint/warn-on-functions.toml
+checks: 32, packages: 1
+
+ 0 packages and 0 specfiles checked; 0 errors, 0 warnings, 0 filtered, 0 badness; has taken 0.0 s 
+
+
+
+Source checksums
+----------------
+https://github.com/gircore/gir.core/archive/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/gir.core-7a4bb23b39f3fba529f137e1fec9fcf1446a2af8.tar.gz :
+  CHECKSUM(SHA256) this package     : e1fd690c1e95b76d77c86463a5b41b6e092c4a1d41257e6d8e575afd8bb75d16
+  CHECKSUM(SHA256) upstream package : e1fd690c1e95b76d77c86463a5b41b6e092c4a1d41257e6d8e575afd8bb75d16
+https://github.com/Gir-Core/gir-files/archive/520c994d143786b6c65e5bffdb6caa7ebcb1eac2/gir-files-520c994d143786b6c65e5bffdb6caa7ebcb1eac2.tar.gz :
+  CHECKSUM(SHA256) this package     : d0753da3aee456475069653714fc668fe3512c42d4b868faf180d655a9f5e884
+  CHECKSUM(SHA256) upstream package : d0753da3aee456475069653714fc668fe3512c42d4b868faf180d655a9f5e884
+https://github.com/mono/mono-addins/archive/837c3290113fde43d7bc2a9b390d533bb3a5fbed/mono-addins-837c3290113fde43d7bc2a9b390d533bb3a5fbed.tar.gz :
+  CHECKSUM(SHA256) this package     : 91df30d446301d732d5475403e2f72e33670f0331853819906970de26ab26608
+  CHECKSUM(SHA256) upstream package : 91df30d446301d732d5475403e2f72e33670f0331853819906970de26ab26608
+https://github.com/jbevain/cecil/archive/5e52c3ab69a3ee1e9102edfea89177cf43a65535/cecil-5e52c3ab69a3ee1e9102edfea89177cf43a65535.tar.gz :
+  CHECKSUM(SHA256) this package     : 630fedb50d463d333c2088e739248e33d64b361405a1499ae99ba3df46fa1c20
+  CHECKSUM(SHA256) upstream package : 630fedb50d463d333c2088e739248e33d64b361405a1499ae99ba3df46fa1c20
+https://github.com/icsharpcode/SharpZipLib/archive/1b1ab013ce1df02d8f27cf582197759c614d9126/SharpZipLib-1b1ab013ce1df02d8f27cf582197759c614d9126.tar.gz :
+  CHECKSUM(SHA256) this package     : 62022f9e6c4f7a0ebba06e93ae8df768a8d77b7e37b3c7afc913cb566208f9d5
+  CHECKSUM(SHA256) upstream package : 62022f9e6c4f7a0ebba06e93ae8df768a8d77b7e37b3c7afc913cb566208f9d5
+https://downloads.sourceforge.net/polyclipping/clipper_ver6.4.2.zip :
+  CHECKSUM(SHA256) this package     : a14320d82194807c4480ce59c98aa71cd4175a5156645c4e2b3edd330b930627
+  CHECKSUM(SHA256) upstream package : a14320d82194807c4480ce59c98aa71cd4175a5156645c4e2b3edd330b930627
+https://github.com/tmds/Tmds.DBus/archive/5557e043025de2251128ab8048c9d3f0cf50495e/Tmds.DBus-5557e043025de2251128ab8048c9d3f0cf50495e.tar.gz :
+  CHECKSUM(SHA256) this package     : fccefd73c6e4b339d6a33bf5ad4d3d7143c65aa78e3ee93742247fb8592940c7
+  CHECKSUM(SHA256) upstream package : fccefd73c6e4b339d6a33bf5ad4d3d7143c65aa78e3ee93742247fb8592940c7
+https://github.com/tmds/Tmds.DBus/archive/408b86b59372458dd7239c5668c2c4951ce6e7cf/Tmds.DBus-408b86b59372458dd7239c5668c2c4951ce6e7cf.tar.gz :
+  CHECKSUM(SHA256) this package     : 37b07be4d57ecb27ca2de2fa2ff56f1ac400e50c12b3d0dc7647be75831e946e
+  CHECKSUM(SHA256) upstream package : 37b07be4d57ecb27ca2de2fa2ff56f1ac400e50c12b3d0dc7647be75831e946e
+https://github.com/mcintyre321/OneOf/archive/6e02dbe75d0f20f198c640d4c04190a85c5ac9e6/OneOf-6e02dbe75d0f20f198c640d4c04190a85c5ac9e6.tar.gz :
+  CHECKSUM(SHA256) this package     : e404e1abe5334fd578b0a00d492af838e78c08d805f1399d6de01758f19785b7
+  CHECKSUM(SHA256) upstream package : e404e1abe5334fd578b0a00d492af838e78c08d805f1399d6de01758f19785b7
+https://github.com/serilog/serilog/archive/5625030e8f8fceca2e3180575aba174751ef7add/serilog-5625030e8f8fceca2e3180575aba174751ef7add.tar.gz :
+  CHECKSUM(SHA256) this package     : 4d9680e2a616c4e3374562a163f26b9e597cdc7c08e9e564ea3f2d8056cbf293
+  CHECKSUM(SHA256) upstream package : 4d9680e2a616c4e3374562a163f26b9e597cdc7c08e9e564ea3f2d8056cbf293
+https://github.com/serilog/serilog-sinks-console/archive/b3cb1f042f5636161b831fa8816d70d865a5eec4/serilog-sinks-console-b3cb1f042f5636161b831fa8816d70d865a5eec4.tar.gz :
+  CHECKSUM(SHA256) this package     : 463c3326b47c763ee7ae273964ee4f07a6abaffb79bb192958d6940a5f6720e5
+  CHECKSUM(SHA256) upstream package : 463c3326b47c763ee7ae273964ee4f07a6abaffb79bb192958d6940a5f6720e5
+
+
+Requires
+--------
+pinta (rpmlib, GLIBC filtered):
+    /usr/bin/sh
+    dotnet-runtime-10.0
+    gtk4
+    hicolor-icon-theme
+    libadwaita
+
+
+
+Provides
+--------
+pinta:
+    application()
+    application(com.github.PintaProject.Pinta.desktop)
+    bundled(nuget-GirCore.Adw-1)
+    bundled(nuget-GirCore.Cairo-1.0)
+    bundled(nuget-GirCore.FreeType2-2.0)
+    bundled(nuget-GirCore.GLib-2.0)
+    bundled(nuget-GirCore.GObject-2.0)
+    bundled(nuget-GirCore.Gdk-4.0)
+    bundled(nuget-GirCore.GdkPixbuf-2.0)
+    bundled(nuget-GirCore.Gio-2.0)
+    bundled(nuget-GirCore.Graphene-1.0)
+    bundled(nuget-GirCore.Gsk-4.0)
+    bundled(nuget-GirCore.Gtk-4.0)
+    bundled(nuget-GirCore.HarfBuzz-0.0)
+    bundled(nuget-GirCore.Pango-1.0)
+    bundled(nuget-GirCore.PangoCairo-1.0)
+    bundled(nuget-Mono.Addins)
+    bundled(nuget-Mono.Addins.CecilReflector)
+    bundled(nuget-Mono.Addins.Setup)
+    bundled(nuget-Mono.Cecil)
+    bundled(nuget-ParagonClipper)
+    bundled(nuget-SharpZipLib)
+    bundled(nuget-System.CommandLine)
+    bundled(nuget-Tmds.DBus.Protocol)
+    metainfo()
+    metainfo(com.github.PintaProject.Pinta.metainfo.xml)
+    mimehandler(image/bmp)
+    mimehandler(image/gif)
+    mimehandler(image/jpeg)
+    mimehandler(image/jpg)
+    mimehandler(image/openraster)
+    mimehandler(image/pjpeg)
+    mimehandler(image/png)
+    mimehandler(image/svg+xml)
+    mimehandler(image/tiff)
+    mimehandler(image/webp)
+    mimehandler(image/x-bmp)
+    mimehandler(image/x-gray)
+    mimehandler(image/x-icb)
+    mimehandler(image/x-ico)
+    mimehandler(image/x-pcx)
+    mimehandler(image/x-png)
+    mimehandler(image/x-portable-anymap)
+    mimehandler(image/x-portable-bitmap)
+    mimehandler(image/x-portable-graymap)
+    mimehandler(image/x-portable-pixmap)
+    mimehandler(image/x-targa)
+    mimehandler(image/x-tga)
+    mimehandler(image/x-xbitmap)
+    mimehandler(image/x-xpixmap)
+    pinta
+
+
+
+Generated by fedora-review 0.12.0 (a08f0fc) last change: 2026-09-18
+Command line :/bin/fedora-review --no-colors --prebuilt --rpm-spec --name pinta --mock-config /var/lib/copr-rpmbuild/results/configs/child.cfg
+Buildroot used: fedora-45-x86_64
+Active plugins: Shell-api, Generic
+Disabled plugins: Java, Perl, fonts, Python, PHP, SugarActivity, R, Haskell, C/C++, Ocaml
+Disabled flags: EXARCH, EPEL6, EPEL7, DISTTAG, BATCH, UNRETIREMENT
