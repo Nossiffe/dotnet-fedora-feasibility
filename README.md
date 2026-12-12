@@ -878,6 +878,22 @@ main lines in [pinta-copr-11478982-summary.log](results/pinta-copr-11478982-summ
 - licensecheck gives the same result as release 6, except the names of the build folders
   ([pinta-copr-11478982-licensecheck-diff.txt](results/pinta-copr-11478982-licensecheck-diff.txt)).
 
+### Release 2: the checklist of fedora-review
+
+I answered the items of fedora-review's checklist that a reviewer checks by hand
+([pinta-review-checklist.md](results/pinta-review-checklist.md)). I found one problem: after
+`%prep`, the build folder had prebuilt binaries, in Mono.Cecil's test folders, which the Packaging
+Guidelines do not allow. Release 2 of the spec removes them, and stops if one is left. It also adds
+comments: the upstream status of each patch, why Pinta is a snapshot, and why `%check` does not run
+Pinta's unit tests.
+
+| Check | Result |
+|---|---|
+| Source RPM | The same clean archive, and the same spec and scripts as this repository ([pinta-srpm-3db2e26-2-files.txt](results/pinta-srpm-3db2e26-2-files.txt)) |
+| mock build | OK, 7 minutes 30 seconds, a `noarch` RPM ([log, lines 307-314](results/pinta-3db2e26-2-rpm-mock.log#L307-L314)) |
+| RPM installed with dnf in a new Fedora 45 container | 281 files, launcher `exec dotnet /usr/share/pinta/Pinta.dll`, `pinta --version` gives 3.2 ([log, lines 315-321](results/pinta-3db2e26-2-rpm-mock.log#L315-L321)) |
+| rpmlint | 0 errors, the same 2 warnings ([log, lines 334-337](results/pinta-3db2e26-2-rpm-mock.log#L334-L337)) |
+
 ### Limits
 
 - The Mono Packaging Guidelines put Mono assemblies in `/usr/lib/PACKAGENAME`
@@ -925,6 +941,7 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 - The folder of a noarch .NET package: `/usr/lib/pinta` or `/usr/share/pinta` (step 11). Pinta
   works from both.
 - Builds on ppc64le and s390x.
+- Check if the sources have signatures that `gpgverify` can check (fedora-review's checklist).
 - Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
   a copy of it.
 - A package review request.
