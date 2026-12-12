@@ -28,6 +28,8 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
 9. Step 9 (10 December 2026): which icons of Pinta come from Paint.NET? And can Pinta's files go
    into `/usr/share/pinta` instead of `/usr/lib/pinta`?
 10. Step 10 (11 December 2026): the license review, with Fedora's rules, and release 6 in Copr.
+11. Step 11 (12 December 2026): Pinta pull request 2417 is merged. A newer commit of Pinta, in
+    `/usr/share/pinta`, with Fedora's version format for snapshots.
 
 ## Step 1 (7 December 2026)
 
@@ -687,7 +689,7 @@ So with this pull request, Pinta's files could go into `/usr/share/pinta`. The s
   request).
 - Pinta also adds `icons` in the same folder to the icon theme's search path
   ([Main.cs, line 108](https://github.com/PintaProject/Pinta/blob/4152e12c0e30be98db5ee2b21e188abde29ad650/Pinta/Main.cs#L108)).
-  I did not test the icons from `/usr/share/pinta`.
+  I did not test the icons from `/usr/share/pinta` (step 11 does).
 - I did not compare Pinta's icons with the Visual Studio 2005 Image Library, which Paint.NET's
   license also names (exception 2).
 - I keep CC-BY-3.0 in the License tag, for the Fugue icons named in Pinta's readme (step 10
@@ -813,6 +815,47 @@ main lines in [pinta-copr-11475639-summary.log](results/pinta-copr-11475639-summ
   The comment above `Source0` documents it
   ([spec, lines 53-57](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/411dcc1bbecc4685aaf4b1ff7fcb941b22664acb/packaging/pinta/pinta.spec#L53-L57)).
 
+## Step 11: Pinta in `/usr/share/pinta` (12 December 2026)
+
+Pinta pull request 2417 is merged, as
+[commit 3801ccc8](https://github.com/PintaProject/Pinta/commit/3801ccc8d0bc4413cb5e7db3676be63d853ab292):
+the same change as the commit that I tested in step 9. Pinta's changelog names it
+([CHANGELOG.md, line 102](https://github.com/PintaProject/Pinta/blob/3db2e269b8a19bb184c8d66e56037a51c3698f17/CHANGELOG.md?plain=1#L102)).
+
+### What changes in the spec
+
+| Change | Why |
+|---|---|
+| Pinta commit 3db2e26 (12 December 2026), the last commit of `master` ([spec, lines 6-14](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/16c21963c5f5f67e0a5b44aefe4d4e9ff0aa5c1c/packaging/pinta/pinta.spec#L6-L14)) | It has commit 3801ccc8. Since 4152e12, 8 commits change 7 files and add no file ([compare](https://github.com/PintaProject/Pinta/compare/4152e12c0e30be98db5ee2b21e188abde29ad650...3db2e269b8a19bb184c8d66e56037a51c3698f17)). |
+| Pinta's files in `/usr/share/pinta`, with `--libdir=%{_datadir}` ([spec, lines 33-34](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/16c21963c5f5f67e0a5b44aefe4d4e9ff0aa5c1c/packaging/pinta/pinta.spec#L33-L34) and [lines 258-260](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/16c21963c5f5f67e0a5b44aefe4d4e9ff0aa5c1c/packaging/pinta/pinta.spec#L258-L260)) | From `/usr/share/pinta`, Pinta now uses `/usr/share` for its translations and icons ([SystemManager.cs, lines 84-97](https://github.com/PintaProject/Pinta/blob/3db2e269b8a19bb184c8d66e56037a51c3698f17/Pinta.Core/Managers/SystemManager.cs#L84-L97), [Main.cs, lines 49 and 108](https://github.com/PintaProject/Pinta/blob/3db2e269b8a19bb184c8d66e56037a51c3698f17/Pinta/Main.cs#L49-L108)). The rpmlint warning `only-non-binary-in-usr-lib` names `/usr/share` (step 8). |
+| `Version: 3.1.2^20261212.3db2e26` and `Release: 1` ([spec, lines 37-38](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/16c21963c5f5f67e0a5b44aefe4d4e9ff0aa5c1c/packaging/pinta/pinta.spec#L37-L38)) | Fedora's rule for a snapshot: the last release, `^`, a number (here the date of the commit), `.`, the short commit ([Versioning.adoc, lines 148-167](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/Versioning.adoc#L148-L167)). The last release of Pinta is 3.1.2 ([CHANGELOG.md, line 105](https://github.com/PintaProject/Pinta/blob/3db2e269b8a19bb184c8d66e56037a51c3698f17/CHANGELOG.md?plain=1#L105)). The old version, `3.2~20261201git4152e12`, did not follow this rule. |
+
+For RPM, the old version `3.2~20261201git4152e12` is newer than `3.1.2^20261212.3db2e26`. So in my
+Copr project, dnf does not update release 6 to this package. The `3.2~` versions are only in my
+Copr project, so I do not add an `Epoch`: the guidelines say to add one only when it is needed
+([Versioning.adoc, lines 57-64](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/Versioning.adoc#L57-L64)).
+
+The test scripts now find the folder where the RPM puts Pinta, from the launcher
+([test-pinta-gui.sh](scripts/test-pinta-gui.sh), [test-pinta-translations.sh](scripts/test-pinta-translations.sh)).
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Clean archive | `pinta-generate-tarball.sh` removes the 33 icons from this commit too ([log, lines 37-41](results/pinta-3db2e26-rpm-mock.log#L37-L41)) |
+| Source RPM | The clean archive, not Pinta's archive, and the same spec and scripts as this repository ([pinta-srpm-3db2e26-files.txt](results/pinta-srpm-3db2e26-files.txt)) |
+| mock build | OK, 7 minutes, a `noarch` RPM ([log, lines 307-314](results/pinta-3db2e26-rpm-mock.log#L307-L314)) |
+| RPM installed with dnf in a new Fedora 45 container | 281 files, launcher `exec dotnet /usr/share/pinta/Pinta.dll`, `pinta --version` gives 3.2 ([log, lines 315-321](results/pinta-3db2e26-rpm-mock.log#L315-L321)) |
+| rpmlint | 0 errors, 2 warnings: `only-non-binary-in-usr-lib` is gone ([log, lines 334-337](results/pinta-3db2e26-rpm-mock.log#L334-L337)) |
+| User interface, `LANG=fr_FR.UTF-8` | Started with `pinta`, from `/usr/share/pinta` ([log, lines 1102-1107](results/pinta-3db2e26-gui-usr-share.log#L1102-L1107)): French menus, and the icons of the tools ([capture](results/pinta-3db2e26-fr-usr-share-pinta.png), [View menu](results/pinta-3db2e26-fr-view-menu.png)). Pinta exited with code 0 ([line 1115](results/pinta-3db2e26-gui-usr-share.log#L1115)). |
+
+### Limits
+
+- The Mono Packaging Guidelines put Mono assemblies in `/usr/lib/PACKAGENAME`
+  ([Mono.adoc, line 5](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/Mono.adoc#L5)). I found no rule like this for .NET. Pinta now works
+  from `/usr/lib/pinta` and from `/usr/share/pinta`: the SIG can choose.
+- I tested the user interface by hand, in French, once.
+
 ## What I learned
 
 - Rebuilding SharpZipLib with its strong-name key fails on Fedora 45 (`invalid digest`).
@@ -850,8 +893,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 - Test more of Pinta's user interface: other tools, effects and file formats, and the features that
   use D-Bus.
-- The folder of a noarch .NET package: `/usr/share/pinta` breaks Pinta's translations (step 9),
-  until Pinta pull request 2417 is merged. Then a release with `/usr/share/pinta`.
+- The folder of a noarch .NET package: `/usr/lib/pinta` or `/usr/share/pinta` (step 11). Pinta
+  works from both.
 - Builds on ppc64le and s390x.
 - Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
   a copy of it.
@@ -883,12 +926,13 @@ You need Docker or Podman on x86_64.
 ./scripts/test-pinta-gui.sh docker 2>&1 | tee pinta-gui.log
 
 # Step 6 needs nothing from the earlier steps. mock needs a privileged container.
-# These scripts build the current spec: release 4, noarch (steps 8 and 9).
+# These scripts build the current spec (step 11).
 ./scripts/test-pinta-rpm.sh docker 2>&1 | tee pinta-rpm-mock.log
 ./scripts/test-pinta-rpm-offline.sh docker 2>&1 | tee pinta-rpm-offline.log
 ./scripts/test-pinta-gui.sh docker rpm 2>&1 | tee pinta-rpm-gui.log
 
-# Step 9, after step 6, from the same folder
+# Step 9 and step 11, after step 6, from the same folder. Without a folder, test-pinta-gui.sh
+# starts Pinta from the folder where the RPM puts it.
 ./scripts/test-pinta-translations.sh docker 2>&1 | tee pinta-translations-cli.log
 ./scripts/test-pinta-gui.sh docker rpm /usr/lib/pinta fr_FR.UTF-8
 ./scripts/test-pinta-gui.sh docker rpm /usr/share/pinta fr_FR.UTF-8
