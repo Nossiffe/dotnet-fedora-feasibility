@@ -57,6 +57,6 @@ test data of its own tests.
 | Patches link upstream or are justified | Each patch has a comment; all are Fedora-specific and not sent upstream ([spec, lines 87-104](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/0d1c40eef3dafae5f0a562c7f9d1e2ff4e080c22/packaging/pinta/pinta.spec#L87-L104)). |
 | SourceX tarball generation documented | Yes, above `Source0` ([spec, lines 60-64](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/0d1c40eef3dafae5f0a562c7f9d1e2ff4e080c22/packaging/pinta/pinta.spec#L60-L64)). |
 | gpgverify | Not checked yet. |
-| Builds on all supported architectures | Not yet on ppc64le and s390x. |
+| Builds on all supported architectures | Yes: release 2 builds in Copr on x86_64, aarch64, ppc64le and s390x, for Fedora 45 and Rawhide (README, step 11, build 11479367). |
 | `%check` present, tests pass | `%check` validates the desktop file and the AppStream file, and runs `Pinta.dll --version`. Pinta's unit tests are not run: they need NUnit, NUnit3TestAdapter and Microsoft.NET.Test.Sdk, which this spec does not build ([spec, lines 298-304](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/0d1c40eef3dafae5f0a562c7f9d1e2ff4e080c22/packaging/pinta/pinta.spec#L298-L304)). |
 | Preserve timestamps | In the RPM of build 11478982, 273 files have the date of the changelog entry (12 December 2026, 00:00 UTC). The 8 others are older and keep their date: 7 license files copied with `cp -p`, and `System.CommandLine.dll`. |

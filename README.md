@@ -512,7 +512,7 @@ SHA-256. I ran it on the RPMs of build 11464908
 
 ### Limits
 
-- I did not build on ppc64le and s390x.
+- I did not build on ppc64le and s390x (step 11 does).
 - `/usr/lib/pinta` is my choice. I do not know yet if the SIG prefers another folder, for example
   `/usr/share/pinta`: the description of the rpmlint warning names `/usr/share`
   ([BinariesCheck.toml, lines 85-88](https://github.com/rpm-software-management/rpmlint/blob/591256714fd1ff249343f4bdd8d4a63bd8456fc8/rpmlint/descriptions/BinariesCheck.toml#L85-L88)).
@@ -894,6 +894,33 @@ Pinta's unit tests.
 | RPM installed with dnf in a new Fedora 45 container | 281 files, launcher `exec dotnet /usr/share/pinta/Pinta.dll`, `pinta --version` gives 3.2 ([log, lines 315-321](results/pinta-3db2e26-2-rpm-mock.log#L315-L321)) |
 | rpmlint | 0 errors, the same 2 warnings ([log, lines 334-337](results/pinta-3db2e26-2-rpm-mock.log#L334-L337)) |
 
+#### Release 2 in Copr, on four architectures
+
+[Build 11479367](https://copr.fedorainfracloud.org/coprs/nossiffe/pinta-from-source/build/11479367/)
+builds this source RPM (SHA-256 `4685f9ae…`) for Fedora 45 and Rawhide, on x86_64 and aarch64 like
+before, and now also on ppc64le and s390x, the two other architectures of `%{dotnet_arches}`. The
+eight builds work (main lines in [pinta-copr-11479367-summary.log](results/pinta-copr-11479367-summary.log)):
+
+| Build log | Build platform | Network | NuGet packages built | `%check` | RPM | Errors, mentions of nuget.org | rpmlint (fedora-review) |
+|---|---|---|---|---|---|---|---|
+| [Fedora 45 x86_64](results/pinta-copr-11479367-fedora-45-x86_64.log.gz) | x86_64 ([line 8](results/pinta-copr-11479367-summary.log#L8)) | off ([line 5](results/pinta-copr-11479367-summary.log#L5)) | 25, none missing ([line 14](results/pinta-copr-11479367-summary.log#L14)) | AppStream OK, 3.2 ([lines 17-18](results/pinta-copr-11479367-summary.log#L17-L18)) | `noarch` ([line 19](results/pinta-copr-11479367-summary.log#L19)) | none ([line 4](results/pinta-copr-11479367-summary.log#L4)) | 0 errors, 2 warnings ([review](results/pinta-copr-11479367-fedora-45-x86_64-review.txt#L172-L174)) |
+| [Fedora 45 aarch64](results/pinta-copr-11479367-fedora-45-aarch64.log.gz) | aarch64 ([line 26](results/pinta-copr-11479367-summary.log#L26)) | off ([line 23](results/pinta-copr-11479367-summary.log#L23)) | 25, none missing ([line 32](results/pinta-copr-11479367-summary.log#L32)) | AppStream OK, 3.2 ([lines 35-36](results/pinta-copr-11479367-summary.log#L35-L36)) | `noarch` ([line 37](results/pinta-copr-11479367-summary.log#L37)) | none ([line 22](results/pinta-copr-11479367-summary.log#L22)) | 0 errors, 2 warnings ([review](results/pinta-copr-11479367-fedora-45-aarch64-review.txt#L172-L174)) |
+| [Fedora 45 ppc64le](results/pinta-copr-11479367-fedora-45-ppc64le.log.gz) | ppc64le ([line 44](results/pinta-copr-11479367-summary.log#L44)) | off ([line 41](results/pinta-copr-11479367-summary.log#L41)) | 25, none missing ([line 50](results/pinta-copr-11479367-summary.log#L50)) | AppStream OK, 3.2 ([lines 53-54](results/pinta-copr-11479367-summary.log#L53-L54)) | `noarch` ([line 55](results/pinta-copr-11479367-summary.log#L55)) | none ([line 40](results/pinta-copr-11479367-summary.log#L40)) | 0 errors, 2 warnings ([review](results/pinta-copr-11479367-fedora-45-ppc64le-review.txt#L172-L174)) |
+| [Fedora 45 s390x](results/pinta-copr-11479367-fedora-45-s390x.log.gz) | s390x ([line 62](results/pinta-copr-11479367-summary.log#L62)) | off ([line 59](results/pinta-copr-11479367-summary.log#L59)) | 25, none missing ([line 68](results/pinta-copr-11479367-summary.log#L68)) | AppStream OK, 3.2 ([lines 71-72](results/pinta-copr-11479367-summary.log#L71-L72)) | `noarch` ([line 73](results/pinta-copr-11479367-summary.log#L73)) | none ([line 58](results/pinta-copr-11479367-summary.log#L58)) | 0 errors, 2 warnings ([review](results/pinta-copr-11479367-fedora-45-s390x-review.txt#L172-L174)) |
+| [Rawhide x86_64](results/pinta-copr-11479367-fedora-rawhide-x86_64.log.gz) | x86_64 ([line 80](results/pinta-copr-11479367-summary.log#L80)) | off ([line 77](results/pinta-copr-11479367-summary.log#L77)) | 25, none missing ([line 86](results/pinta-copr-11479367-summary.log#L86)) | AppStream OK, 3.2 ([lines 89-90](results/pinta-copr-11479367-summary.log#L89-L90)) | `noarch` ([line 91](results/pinta-copr-11479367-summary.log#L91)) | none ([line 76](results/pinta-copr-11479367-summary.log#L76)) | 0 errors, 2 warnings ([review](results/pinta-copr-11479367-fedora-rawhide-x86_64-review.txt#L172-L174)) |
+| [Rawhide aarch64](results/pinta-copr-11479367-fedora-rawhide-aarch64.log.gz) | aarch64 ([line 98](results/pinta-copr-11479367-summary.log#L98)) | off ([line 95](results/pinta-copr-11479367-summary.log#L95)) | 25, none missing ([line 104](results/pinta-copr-11479367-summary.log#L104)) | AppStream OK, 3.2 ([lines 107-108](results/pinta-copr-11479367-summary.log#L107-L108)) | `noarch` ([line 109](results/pinta-copr-11479367-summary.log#L109)) | none ([line 94](results/pinta-copr-11479367-summary.log#L94)) | 0 errors, 2 warnings ([review](results/pinta-copr-11479367-fedora-rawhide-aarch64-review.txt#L172-L174)) |
+| [Rawhide ppc64le](results/pinta-copr-11479367-fedora-rawhide-ppc64le.log.gz) | ppc64le ([line 116](results/pinta-copr-11479367-summary.log#L116)) | off ([line 113](results/pinta-copr-11479367-summary.log#L113)) | 25, none missing ([line 122](results/pinta-copr-11479367-summary.log#L122)) | AppStream OK, 3.2 ([lines 125-126](results/pinta-copr-11479367-summary.log#L125-L126)) | `noarch` ([line 127](results/pinta-copr-11479367-summary.log#L127)) | none ([line 112](results/pinta-copr-11479367-summary.log#L112)) | 0 errors, 2 warnings ([review](results/pinta-copr-11479367-fedora-rawhide-ppc64le-review.txt#L172-L174)) |
+| [Rawhide s390x](results/pinta-copr-11479367-fedora-rawhide-s390x.log.gz) | s390x ([line 134](results/pinta-copr-11479367-summary.log#L134)) | off ([line 131](results/pinta-copr-11479367-summary.log#L131)) | 25, none missing ([line 140](results/pinta-copr-11479367-summary.log#L140)) | AppStream OK, 3.2 ([lines 143-144](results/pinta-copr-11479367-summary.log#L143-L144)) | `noarch` ([line 145](results/pinta-copr-11479367-summary.log#L145)) | none ([line 130](results/pinta-copr-11479367-summary.log#L130)) | 0 errors, 2 warnings ([review](results/pinta-copr-11479367-fedora-rawhide-s390x-review.txt#L172-L174)) |
+
+- The eight RPMs have 281 files, the 10 license files and the same License tag
+  ([pinta-copr-11479367-license-files.txt](results/pinta-copr-11479367-license-files.txt)).
+- The RPMs built on aarch64, ppc64le and s390x are the same as the RPM built on x86_64, except
+  `Pinta.deps.json`, as in step 8: all the `.dll` files have the same SHA-256
+  ([pinta-copr-11479367-compare.txt](results/pinta-copr-11479367-compare.txt)).
+- licensecheck finds the same licenses as for release 1. Only the lines of the files that release 2
+  removes are gone: Mono.Cecil's test folders and the `.DS_Store` file
+  ([pinta-copr-11479367-licensecheck-diff.txt](results/pinta-copr-11479367-licensecheck-diff.txt)).
+
 ### Limits
 
 - The Mono Packaging Guidelines put Mono assemblies in `/usr/lib/PACKAGENAME`
@@ -940,7 +967,6 @@ On 7 December, the tool only hashed the names of the public methods of the publi
   use D-Bus.
 - The folder of a noarch .NET package: `/usr/lib/pinta` or `/usr/share/pinta` (step 11). Pinta
   works from both.
-- Builds on ppc64le and s390x.
 - Check if the sources have signatures that `gpgverify` can check (fedora-review's checklist).
 - Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
   a copy of it.

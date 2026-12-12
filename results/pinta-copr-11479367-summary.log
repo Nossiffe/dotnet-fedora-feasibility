@@ -1,0 +1,146 @@
+# Lines of the eight Copr build logs of build 11479367 (step 11, release 2, noarch), with their line numbers, made with:
+# zcat <log> | grep -n -E "'enable_net'|Mock Version: |^Building target platforms: |dotnet-sdk-1[01]\.0-source-built-artifacts +(x86_64|aarch64|ppc64le|s390x)|Rebuilt feed|^configure: (Found dotnet|Using target framework)|: OK$|^3\.2$|^Wrote: .*noarch\.rpm|^Finish: build phase|Child return code"
+
+## pinta-copr-11479367-fedora-45-x86_64.log.gz: 17102 lines, 5744 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+19: 'enable_net': False,
+185:Mock Version: 6.9
+186:INFO: Mock Version: 6.9
+1072:Building target platforms: x86_64
+1116:Building target platforms: x86_64
+1134: dotnet-sdk-10.0-source-built-artifacts x86_64 0:10.0.115-1.fc45         updates      1.2 GiB
+1136: dotnet-sdk-11.0-source-built-artifacts x86_64 0:11.0.100-1.fc45         updates    819.2 MiB
+2168:Building target platforms: x86_64
+2197:Building target platforms: x86_64
+16626:=== Rebuilt feed: 25 packages, missing: 0
+16748:configure: Found dotnet 10.0.115
+16749:configure: Using target framework net10.0
+16964:/builddir/build/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+16966:3.2
+17011:Wrote: /builddir/build/RPMS/pinta-3.1.2^20261212.3db2e26-2.fc45.noarch.rpm
+17013:Finish: build phase for pinta-3.1.2^20261212.3db2e26-2.fc45.src.rpm
+
+## pinta-copr-11479367-fedora-45-aarch64.log.gz: 17105 lines, 5744 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+19: 'enable_net': False,
+185:Mock Version: 6.9
+186:INFO: Mock Version: 6.9
+1072:Building target platforms: aarch64
+1116:Building target platforms: aarch64
+1134: dotnet-sdk-10.0-source-built-artifacts aarch64 0:10.0.115-1.fc45         updates      1.2 GiB
+1136: dotnet-sdk-11.0-source-built-artifacts aarch64 0:11.0.100-1.fc45         updates    812.0 MiB
+2171:Building target platforms: aarch64
+2200:Building target platforms: aarch64
+16629:=== Rebuilt feed: 25 packages, missing: 0
+16751:configure: Found dotnet 10.0.115
+16752:configure: Using target framework net10.0
+16967:/builddir/build/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+16969:3.2
+17014:Wrote: /builddir/build/RPMS/pinta-3.1.2^20261212.3db2e26-2.fc45.noarch.rpm
+17016:Finish: build phase for pinta-3.1.2^20261212.3db2e26-2.fc45.src.rpm
+
+## pinta-copr-11479367-fedora-45-ppc64le.log.gz: 17063 lines, 5744 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+19: 'enable_net': False,
+185:Mock Version: 6.9
+186:INFO: Mock Version: 6.9
+1072:Building target platforms: ppc64le
+1116:Building target platforms: ppc64le
+1134: dotnet-sdk-10.0-source-built-artifacts ppc64le 0:10.0.115-1.fc45         updates    342.7 MiB
+1136: dotnet-sdk-11.0-source-built-artifacts ppc64le 0:11.0.100-1.fc45         updates    383.4 MiB
+2171:Building target platforms: ppc64le
+2200:Building target platforms: ppc64le
+16587:=== Rebuilt feed: 25 packages, missing: 0
+16709:configure: Found dotnet 10.0.115
+16710:configure: Using target framework net10.0
+16925:/builddir/build/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+16927:3.2
+16972:Wrote: /builddir/build/RPMS/pinta-3.1.2^20261212.3db2e26-2.fc45.noarch.rpm
+16974:Finish: build phase for pinta-3.1.2^20261212.3db2e26-2.fc45.src.rpm
+
+## pinta-copr-11479367-fedora-45-s390x.log.gz: 17034 lines, 5744 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+19: 'enable_net': False,
+166:Mock Version: 6.9
+167:INFO: Mock Version: 6.9
+1049:Building target platforms: s390x
+1093:Building target platforms: s390x
+1111: dotnet-sdk-10.0-source-built-artifacts s390x  0:10.0.115-1.fc45         updates    343.5 MiB
+1113: dotnet-sdk-11.0-source-built-artifacts s390x  0:11.0.100-1.fc45         updates    384.0 MiB
+2142:Building target platforms: s390x
+2171:Building target platforms: s390x
+16558:=== Rebuilt feed: 25 packages, missing: 0
+16680:configure: Found dotnet 10.0.115
+16681:configure: Using target framework net10.0
+16896:/builddir/build/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+16898:3.2
+16943:Wrote: /builddir/build/RPMS/pinta-3.1.2^20261212.3db2e26-2.fc45.noarch.rpm
+16945:Finish: build phase for pinta-3.1.2^20261212.3db2e26-2.fc45.src.rpm
+
+## pinta-copr-11479367-fedora-rawhide-x86_64.log.gz: 17118 lines, 5744 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+19: 'enable_net': False,
+185:Mock Version: 6.9
+186:INFO: Mock Version: 6.9
+1092:Building target platforms: x86_64
+1136:Building target platforms: x86_64
+1153: dotnet-sdk-10.0-source-built-artifacts x86_64 0:10.0.115-2.fc46         fedora       1.2 GiB
+1155: dotnet-sdk-11.0-source-built-artifacts x86_64 0:11.0.100-1.fc46         fedora     819.2 MiB
+2184:Building target platforms: x86_64
+2212:Building target platforms: x86_64
+16641:=== Rebuilt feed: 25 packages, missing: 0
+16763:configure: Found dotnet 10.0.115
+16764:configure: Using target framework net10.0
+16981:/builddir/build/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+16983:3.2
+17028:Wrote: /builddir/build/RPMS/pinta-3.1.2^20261212.3db2e26-2.fc46.noarch.rpm
+17030:Finish: build phase for pinta-3.1.2^20261212.3db2e26-2.fc46.src.rpm
+
+## pinta-copr-11479367-fedora-rawhide-aarch64.log.gz: 17121 lines, 5744 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+19: 'enable_net': False,
+185:Mock Version: 6.9
+186:INFO: Mock Version: 6.9
+1092:Building target platforms: aarch64
+1136:Building target platforms: aarch64
+1153: dotnet-sdk-10.0-source-built-artifacts aarch64 0:10.0.115-2.fc46         fedora       1.2 GiB
+1155: dotnet-sdk-11.0-source-built-artifacts aarch64 0:11.0.100-1.fc46         fedora     812.1 MiB
+2187:Building target platforms: aarch64
+2215:Building target platforms: aarch64
+16644:=== Rebuilt feed: 25 packages, missing: 0
+16766:configure: Found dotnet 10.0.115
+16767:configure: Using target framework net10.0
+16984:/builddir/build/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+16986:3.2
+17031:Wrote: /builddir/build/RPMS/pinta-3.1.2^20261212.3db2e26-2.fc46.noarch.rpm
+17033:Finish: build phase for pinta-3.1.2^20261212.3db2e26-2.fc46.src.rpm
+
+## pinta-copr-11479367-fedora-rawhide-ppc64le.log.gz: 17078 lines, 5744 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+19: 'enable_net': False,
+184:Mock Version: 6.9
+185:INFO: Mock Version: 6.9
+1091:Building target platforms: ppc64le
+1135:Building target platforms: ppc64le
+1152: dotnet-sdk-10.0-source-built-artifacts ppc64le 0:10.0.115-2.fc46         fedora     342.7 MiB
+1154: dotnet-sdk-11.0-source-built-artifacts ppc64le 0:11.0.100-1.fc46         fedora     383.4 MiB
+2186:Building target platforms: ppc64le
+2214:Building target platforms: ppc64le
+16601:=== Rebuilt feed: 25 packages, missing: 0
+16723:configure: Found dotnet 10.0.115
+16724:configure: Using target framework net10.0
+16941:/builddir/build/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+16943:3.2
+16988:Wrote: /builddir/build/RPMS/pinta-3.1.2^20261212.3db2e26-2.fc46.noarch.rpm
+16990:Finish: build phase for pinta-3.1.2^20261212.3db2e26-2.fc46.src.rpm
+
+## pinta-copr-11479367-fedora-rawhide-s390x.log.gz: 17069 lines, 5744 lines with ": warning ", 0 lines with ": error ", 0 lines with "nuget.org"
+19: 'enable_net': False,
+185:Mock Version: 6.9
+186:INFO: Mock Version: 6.9
+1088:Building target platforms: s390x
+1132:Building target platforms: s390x
+1149: dotnet-sdk-10.0-source-built-artifacts s390x  0:10.0.115-2.fc46         fedora     343.4 MiB
+1151: dotnet-sdk-11.0-source-built-artifacts s390x  0:11.0.100-1.fc46         fedora     384.0 MiB
+2177:Building target platforms: s390x
+2205:Building target platforms: s390x
+16592:=== Rebuilt feed: 25 packages, missing: 0
+16714:configure: Found dotnet 10.0.115
+16715:configure: Using target framework net10.0
+16932:/builddir/build/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+16934:3.2
+16979:Wrote: /builddir/build/RPMS/pinta-3.1.2^20261212.3db2e26-2.fc46.noarch.rpm
+16981:Finish: build phase for pinta-3.1.2^20261212.3db2e26-2.fc46.src.rpm
