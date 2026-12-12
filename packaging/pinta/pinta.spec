@@ -5,7 +5,9 @@
 
 # Pinta: a commit of master after the last release, 3.1.2 (Pinta's configure.ac already says 3.2).
 # It has the commit of Pinta pull request 2417 (3801ccc8): from /usr/share/pinta, Pinta finds its
-# translations in /usr/share/locale.
+# translations in /usr/share/locale. Pinta 3.1.2 targets net8.0, with GirCore 0.7.0,
+# System.CommandLine 2.0.1 and Tmds.DBus 0.22.0. This commit targets net10.0, with the versions
+# that this spec builds or takes from Fedora.
 %global pinta_commit 3db2e269b8a19bb184c8d66e56037a51c3698f17
 %global pinta_shortcommit %{lua: print(string.sub(rpm.expand("%{pinta_commit}"), 1, 7))}
 # The date of the commit.
@@ -35,7 +37,7 @@
 
 Name:           pinta
 Version:        %{pinta_last_release}^%{pinta_date}.%{pinta_shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt). The icons
@@ -82,14 +84,23 @@ Source102:      pinta-generate-tarball.sh
 # https://github.com/dotnet/command-line-api/blob/64c271e7aef814426eb4953cbc849befa8dfed4f/LICENSE.md
 Source103:      System.CommandLine-LICENSE.md
 
-# The patches only remove what Fedora does not ship and the build does not need.
+# The patches are Fedora-specific and not sent upstream: they only remove or replace NuGet
+# packages that Fedora does not ship, for a build that only has Fedora's packages.
+# Mono.Addins: PackageReferences that net10.0 does not need, and Microsoft.SourceLink.GitHub.
 Patch1:         mono-addins-net10-references.patch
+# SharpZipLib: Microsoft.SourceLink.GitHub (the .NET SDK includes Source Link since .NET 8).
 Patch2:         sharpziplib-sourcelink.patch
+# Tmds.DBus.Generator: Microsoft.CodeAnalysis.Analyzers 3.11.0, which only checks its own code.
 Patch3:         tmds-dbus-generator-analyzers.patch
+# OneOf: Microsoft.SourceLink.GitHub.
 Patch4:         oneof-sourcelink.patch
+# Serilog: PolySharp, polyfills for old target frameworks.
 Patch5:         serilog-polysharp.patch
+# Serilog.Sinks.Console: Nullable, attributes for old target frameworks.
 Patch6:         serilog-sinks-console-nullable.patch
+# GirTool: StrongInject, replaced with plain code that creates the same objects.
 Patch7:         girtool-replace-stronginject.patch
+# GirTool: from System.CommandLine 2.0.0-beta4 to 2.0.15, the 2.0 version in Fedora's packages.
 Patch8:         girtool-system-commandline-2.0.patch
 
 # Like Pinta's own install: .NET assemblies and a shell script, no apphost.
@@ -179,6 +190,19 @@ do
         exit 1
     fi
 done
+
+# No prebuilt binaries in the build (Packaging Guidelines). Mono.Cecil's tests have prebuilt
+# assemblies and symbol files, and serilog-sinks-console has a .DS_Store file. The build uses
+# neither: Mono.Cecil.csproj only compiles the folders of the library.
+rm -r cecil/Test cecil/rocks/Test cecil/symbols/mdb/Test cecil/symbols/pdb/Test
+rm serilog-sinks-console/.github/.DS_Store
+prebuilt_files="$(find . -type f \( -iname '*.dll' -o -iname '*.exe' -o -iname '*.so' -o -iname '*.jar' \
+    -o -iname '*.pdb' -o -iname '*.mdb' -o -iname '*.nupkg' -o -iname '.DS_Store' \))"
+if [ -n "$prebuilt_files" ]; then
+    echo "Prebuilt files in the sources: remove them in %%prep" >&2
+    echo "$prebuilt_files" >&2
+    exit 1
+fi
 
 # Only clipper.cs and the license: the archive also has prebuilt binaries.
 mkdir clipper
@@ -272,6 +296,8 @@ find %{buildroot}%{pinta_dir} -name '*.dll' -exec chmod 0644 {} +
 
 
 %check
+# Pinta's unit tests (tests/Pinta.Core.Tests and tests/Pinta.Effects.Tests) are not run: they use
+# NUnit, NUnit3TestAdapter and Microsoft.NET.Test.Sdk, which this spec does not build.
 desktop-file-validate %{buildroot}%{_datadir}/applications/com.github.PintaProject.Pinta.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/com.github.PintaProject.Pinta.metainfo.xml
 # Pinta reads its command line before it starts GTK: --version needs no display.
@@ -290,6 +316,12 @@ dotnet %{buildroot}%{pinta_dir}/Pinta.dll --version
 
 
 %changelog
+* Sat Dec 12 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-2
+- Remove the prebuilt test assemblies of Mono.Cecil and a .DS_Store file in %%prep, and stop
+  if a prebuilt file is left
+- Comment the upstream status of each patch, why Pinta is a snapshot, and why %%check does not
+  run Pinta's unit tests
+
 * Sat Dec 12 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-1
 - Update to Pinta commit 3db2e26, which has the commit of Pinta pull request 2417
 - Version: a snapshot after the last release of Pinta, 3.1.2 (Fedora's Versioning guidelines)
