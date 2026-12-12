@@ -3,10 +3,15 @@
 # (dotnet-sdk-10.0-source-built-artifacts and dotnet-sdk-11.0-source-built-artifacts).
 # Tests and logs: https://github.com/Nossiffe/dotnet-fedora-feasibility
 
-# Pinta: an unreleased commit before 3.2 (the commit used in all the tests).
-%global pinta_commit 4152e12c0e30be98db5ee2b21e188abde29ad650
+# Pinta: a commit of master after the last release, 3.1.2 (Pinta's configure.ac already says 3.2).
+# It has the commit of Pinta pull request 2417 (3801ccc8): from /usr/share/pinta, Pinta finds its
+# translations in /usr/share/locale.
+%global pinta_commit 3db2e269b8a19bb184c8d66e56037a51c3698f17
 %global pinta_shortcommit %{lua: print(string.sub(rpm.expand("%{pinta_commit}"), 1, 7))}
-%global pinta_date 20261201
+# The date of the commit.
+%global pinta_date 20261212
+# Fedora's Versioning guidelines: a snapshot is <last release>^<date>.<commit>.
+%global pinta_last_release 3.1.2
 
 # The commits recorded in the published NuGet packages that Pinta uses, with two exceptions:
 # gir-files is the submodule commit of gir.core, and Mono.Cecil is the commit of its tag 0.10.1.
@@ -25,12 +30,12 @@
 # Only managed assemblies: there is nothing for debuginfo.
 %global debug_package %{nil}
 
-# The package is noarch: Pinta's folder is /usr/lib/pinta, not %%{_libdir}/pinta (/usr/lib64 on x86_64).
-%global noarch_libdir %{_prefix}/lib
+# The package is noarch: Pinta's folder is /usr/share/pinta, not %%{_libdir}/pinta (/usr/lib64 on x86_64).
+%global pinta_dir %{_datadir}/%{name}
 
 Name:           pinta
-Version:        3.2~%{pinta_date}git%{pinta_shortcommit}
-Release:        6%{?dist}
+Version:        %{pinta_last_release}^%{pinta_date}.%{pinta_shortcommit}
+Release:        1%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt). The icons
@@ -250,8 +255,9 @@ done
 pushd Pinta
 intltoolize --copy --force --automake
 autoreconf --force --install
-# The last --libdir wins: it replaces the %%{_libdir} that %%configure passes.
-%configure --libdir=%{noarch_libdir}
+# Pinta's install puts its assemblies in $libdir/pinta: --libdir=%%{_datadir} puts them in
+# %%{pinta_dir}. The last --libdir wins: it replaces the %%{_libdir} that %%configure passes.
+%configure --libdir=%{_datadir}
 popd
 %make_build -C Pinta
 
@@ -259,9 +265,9 @@ popd
 %install
 %make_install -C Pinta
 # For add-in developers: not needed to run Pinta.
-rm %{buildroot}%{noarch_libdir}/pkgconfig/pinta.pc
+rm %{buildroot}%{_datadir}/pkgconfig/pinta.pc
 # rpmlint: the DLLs that come from the NuGet packages are installed with mode 744.
-find %{buildroot}%{noarch_libdir}/%{name} -name '*.dll' -exec chmod 0644 {} +
+find %{buildroot}%{pinta_dir} -name '*.dll' -exec chmod 0644 {} +
 %find_lang %{name}
 
 
@@ -269,14 +275,14 @@ find %{buildroot}%{noarch_libdir}/%{name} -name '*.dll' -exec chmod 0644 {} +
 desktop-file-validate %{buildroot}%{_datadir}/applications/com.github.PintaProject.Pinta.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/com.github.PintaProject.Pinta.metainfo.xml
 # Pinta reads its command line before it starts GTK: --version needs no display.
-dotnet %{buildroot}%{noarch_libdir}/%{name}/Pinta.dll --version
+dotnet %{buildroot}%{pinta_dir}/Pinta.dll --version
 
 
 %files -f %{name}.lang
 %license Pinta/license-mit.txt Pinta/license-pdn.txt licenses/*
 %doc Pinta/readme.md Pinta/CHANGELOG.md
 %{_bindir}/%{name}
-%{noarch_libdir}/%{name}/
+%{pinta_dir}/
 %{_datadir}/applications/com.github.PintaProject.Pinta.desktop
 %{_metainfodir}/com.github.PintaProject.Pinta.metainfo.xml
 %{_datadir}/icons/hicolor/*/*/*
@@ -284,6 +290,11 @@ dotnet %{buildroot}%{noarch_libdir}/%{name}/Pinta.dll --version
 
 
 %changelog
+* Sat Dec 12 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-1
+- Update to Pinta commit 3db2e26, which has the commit of Pinta pull request 2417
+- Version: a snapshot after the last release of Pinta, 3.1.2 (Fedora's Versioning guidelines)
+- Install the assemblies in /usr/share/pinta
+
 * Thu Dec 10 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.2~20261201git4152e12-6
 - Use an archive of Pinta without the 33 icons from Paint.NET (pinta-generate-tarball.sh)
 - License: remove CC-BY-3.0 (no Fugue icon is left), add CC-BY-SA-2.0 (application icon)

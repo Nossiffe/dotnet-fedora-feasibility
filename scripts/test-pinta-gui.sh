@@ -21,8 +21,9 @@
 #   rpm         : the RPM of step 6 (pinta-rpm/results), installed with dnf
 #
 # Step 9, with 'rpm' only: in which folder can the RPM put Pinta's files?
-#   folder   : /usr/lib/pinta (default, where the RPM puts Pinta, started with 'pinta'), or
-#              /usr/share/pinta or /usr/lib64/pinta: copies of /usr/lib/pinta made in the image
+#   folder   : /usr/lib/pinta, /usr/share/pinta or /usr/lib64/pinta. The folder where the RPM puts
+#              Pinta (the default) is started with 'pinta'. The two others are copies of it, made in
+#              the image, started with 'dotnet <folder>/Pinta.dll'.
 #   language : the LANG of the container, e.g. fr_FR.UTF-8 (the image has the French language pack)
 # Pinta finds its translations from its own folder (Pinta.Core/Managers/SystemManager.cs,
 # GetDataRootDirectory): the menus are French only if Pinta finds /usr/share/locale.
@@ -30,7 +31,7 @@ set -euo pipefail
 
 engine="${1:-podman}"
 build_name="${2:-fedora-only}"
-rpm_folder="${3:-/usr/lib/pinta}"
+rpm_folder="${3:-}"
 language="${4:-}"
 
 files_dir="$(pwd)/pinta-gui-files"
@@ -46,11 +47,7 @@ if [ "$build_name" = rpm ]; then
     image_name="pinta-rpm-gui-test:fedora45"
 
     case "$rpm_folder" in
-        /usr/lib/pinta)
-            pinta_command=(pinta)
-            ;;
-        /usr/share/pinta | /usr/lib64/pinta)
-            pinta_command=(dotnet "$rpm_folder/Pinta.dll")
+        "" | /usr/lib/pinta | /usr/share/pinta | /usr/lib64/pinta)
             ;;
         *)
             echo "ERROR: the folder must be /usr/lib/pinta, /usr/share/pinta or /usr/lib64/pinta."
@@ -97,7 +94,12 @@ FROM registry.fedoraproject.org/fedora:45
 COPY pinta.rpm /tmp/pinta.rpm
 RUN echo "image: $(rpm --eval '%_install_langs')" && rm -f /etc/rpm/macros.image-language-conf
 RUN dnf -y install /tmp/pinta.rpm glibc-langpack-fr && dnf clean all && rm /tmp/pinta.rpm
-RUN cp -a /usr/lib/pinta /usr/share/pinta && cp -a /usr/lib/pinta /usr/lib64/pinta
+# The folder where the RPM puts Pinta: the one in the launcher. The two other folders are copies.
+RUN rpm_folder="$(dirname "$(grep -o '/usr/[^ ]*/Pinta.dll' /usr/bin/pinta)")" \
+    && echo "$rpm_folder" > /etc/pinta-rpm-folder \
+    && for folder in /usr/lib/pinta /usr/share/pinta /usr/lib64/pinta; do \
+           if [ "$folder" != "$rpm_folder" ]; then cp -a "$rpm_folder" "$folder"; fi; \
+       done
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 CONTAINERFILE
 else
@@ -175,7 +177,17 @@ echo "using $x11_socket_dir"
 options+=(-v "$x11_socket_dir:/tmp/.X11-unix:ro")
 
 if [ "$build_name" = rpm ]; then
-    echo "=== Pinta's folder: $rpm_folder, LANG: ${language:-(not set)}"
+    rpm_own_folder="$("$engine" run --rm "$image_name" cat /etc/pinta-rpm-folder)"
+    echo "=== The RPM puts Pinta in $rpm_own_folder"
+
+    if [ -z "$rpm_folder" ] || [ "$rpm_folder" = "$rpm_own_folder" ]; then
+        rpm_folder="$rpm_own_folder"
+        pinta_command=(pinta)
+    else
+        pinta_command=(dotnet "$rpm_folder/Pinta.dll")
+    fi
+
+    echo "=== Pinta's folder: $rpm_folder (started with '${pinta_command[*]}'), LANG: ${language:-(not set)}"
     echo "rpm %_install_langs: $("$engine" run --rm "$image_name" rpm --eval '%_install_langs')"
 
     if ! "$engine" run --rm "$image_name" ls -d "$rpm_folder/Pinta.dll" /usr/share/locale/fr/LC_MESSAGES/pinta.mo; then
