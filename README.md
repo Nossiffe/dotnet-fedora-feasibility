@@ -925,9 +925,15 @@ eight builds work (main lines in [pinta-copr-11479367-summary.log](results/pinta
 
 - The Mono Packaging Guidelines put Mono assemblies in `/usr/lib/PACKAGENAME`
   ([Mono.adoc, line 5](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/Mono.adoc#L5)). I found no rule like this for .NET. Pinta now works
-  from `/usr/lib/pinta` and from `/usr/share/pinta`. On the dotnet-sig list, Tom Deseyn would use
-  `/usr/share`, as rpmlint suggests ([his mail of 14 December](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/4WBCCEV3VZ6UT27IYKLYDIZSKKDY42R2/)). So the package keeps
-  `/usr/share/pinta`.
+  from `/usr/lib/pinta` and from `/usr/share/pinta`. On the dotnet-sig list, on 14 December:
+  - Tom Deseyn would use `/usr/share`, as rpmlint suggests ([his mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/4WBCCEV3VZ6UT27IYKLYDIZSKKDY42R2/)).
+  - Michael Cronenworth is not sure that `/usr/share` would pass the package review, because the
+    assemblies are still binaries, and suggests a ticket to the Packaging Committee
+    ([his mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/HUIADCQSCZ6NQPXWV4FFHLMMCS5HBGXC/)).
+  - Tom then suggests to pick one, and to change it after the feedback of the reviewers
+    ([his mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/OLAEI3ME6IYWKV7BTU73AK6JYA22LFJA/)).
+
+  The spec uses `/usr/share/pinta`. The choice is still open.
 - I tested the user interface by hand, in French, once.
 
 ## What I learned
@@ -969,6 +975,7 @@ On 7 December, the tool only hashed the names of the public methods of the publi
   use D-Bus.
 - When the package moves to a release of Pinta: check the release's OpenPGP signature, in
   `pinta-generate-tarball.sh` ([pinta-source-signatures.md](results/pinta-source-signatures.md)).
+- The folder of Pinta's assemblies: `/usr/share/pinta` or `/usr/lib/pinta` (step 11, limits).
 - Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
   a copy of it. Pinta: asked in [issue 2420](https://github.com/PintaProject/Pinta/issues/2420)
   (14 December 2026). Mono.Addins: not asked yet.
