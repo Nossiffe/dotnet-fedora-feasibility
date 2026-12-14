@@ -925,7 +925,9 @@ eight builds work (main lines in [pinta-copr-11479367-summary.log](results/pinta
 
 - The Mono Packaging Guidelines put Mono assemblies in `/usr/lib/PACKAGENAME`
   ([Mono.adoc, line 5](https://forge.fedoraproject.org/packaging/guidelines/src/commit/0def45366b293792d1d58f906dcd68ecec049d83/guidelines/modules/ROOT/pages/Mono.adoc#L5)). I found no rule like this for .NET. Pinta now works
-  from `/usr/lib/pinta` and from `/usr/share/pinta`: the SIG can choose.
+  from `/usr/lib/pinta` and from `/usr/share/pinta`. On the dotnet-sig list, Tom Deseyn would use
+  `/usr/share`, as rpmlint suggests ([his mail of 14 December](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/4WBCCEV3VZ6UT27IYKLYDIZSKKDY42R2/)). So the package keeps
+  `/usr/share/pinta`.
 - I tested the user interface by hand, in French, once.
 
 ## What I learned
@@ -965,8 +967,6 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 
 - Test more of Pinta's user interface: other tools, effects and file formats, and the features that
   use D-Bus.
-- The folder of a noarch .NET package: `/usr/lib/pinta` or `/usr/share/pinta` (step 11). Pinta
-  works from both.
 - Check if the sources have signatures that `gpgverify` can check (fedora-review's checklist).
 - Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
   a copy of it.
