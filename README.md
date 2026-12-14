@@ -970,7 +970,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 - When the package moves to a release of Pinta: check the release's OpenPGP signature, in
   `pinta-generate-tarball.sh` ([pinta-source-signatures.md](results/pinta-source-signatures.md)).
 - Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
-  a copy of it.
+  a copy of it. Pinta: asked in [issue 2420](https://github.com/PintaProject/Pinta/issues/2420)
+  (14 December 2026). Mono.Addins: not asked yet.
 - A package review request.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
 

@@ -49,7 +49,7 @@ test data of its own tests.
 
 | Item | Answer |
 |---|---|
-| Ask upstream to include missing license texts | Not done yet: Pinta and Mono.Addins only name Apache-2.0 (step 10). |
+| Ask upstream to include missing license texts | Pinta and Mono.Addins only name Apache-2.0 (step 10). Pinta: asked in [issue 2420](https://github.com/PintaProject/Pinta/issues/2420). Mono.Addins: not asked yet. |
 | Provides and Requires are sane | Yes: the 22 `bundled(nuget-…)`, `application()`, `metainfo()`, `mimehandler()`, and the 4 Requires above. |
 | Package functions as described | The user interface works in my tests (steps 5 and 11). More tests: see "Not done yet". |
 | Latest version is packaged | A snapshot after the last release, 3.1.2. Pinta 3.1.2 targets net8.0, with other versions of GirCore, System.CommandLine and Tmds.DBus; this commit has Pinta pull request 2417 ([spec, lines 6-10](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/0d1c40eef3dafae5f0a562c7f9d1e2ff4e080c22/packaging/pinta/pinta.spec#L6-L10)). |
