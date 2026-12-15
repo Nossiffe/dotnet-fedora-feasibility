@@ -981,8 +981,10 @@ On 7 December, the tool only hashed the names of the public methods of the publi
   [ticket 1590](https://forge.fedoraproject.org/packaging/guidelines/issues/1590) (15 December 2026).
 - Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
   a copy of it. Pinta: asked in [issue 2420](https://github.com/PintaProject/Pinta/issues/2420)
-  (14 December 2026). Mono.Addins: not asked yet.
-- A package review request.
+  (14 December 2026). Mono.Addins: it cannot be asked, because its repository is archived and
+  read-only since 4 September 2024 ([mono/mono-addins](https://github.com/mono/mono-addins)).
+- The package review: [bug 2599945](https://bugzilla.redhat.com/show_bug.cgi?id=2599945), opened on
+  15 December 2026 with release 3 of the spec. It waits for a reviewer and a sponsor.
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
 
 ## Run it yourself
