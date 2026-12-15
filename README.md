@@ -933,7 +933,8 @@ eight builds work (main lines in [pinta-copr-11479367-summary.log](results/pinta
   - Tom then suggests to pick one, and to change it after the feedback of the reviewers
     ([his mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/OLAEI3ME6IYWKV7BTU73AK6JYA22LFJA/)).
 
-  The spec uses `/usr/share/pinta`. The choice is still open.
+  The spec uses `/usr/share/pinta`. The choice is still open: on 15 December, I asked the Packaging
+  Committee in [ticket 1590](https://forge.fedoraproject.org/packaging/guidelines/issues/1590).
 - I tested the user interface by hand, in French, once.
 
 ## What I learned
@@ -976,6 +977,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
 - When the package moves to a release of Pinta: check the release's OpenPGP signature, in
   `pinta-generate-tarball.sh` ([pinta-source-signatures.md](results/pinta-source-signatures.md)).
 - The folder of Pinta's assemblies: `/usr/share/pinta` or `/usr/lib/pinta` (step 11, limits).
+  Asked to the Packaging Committee in
+  [ticket 1590](https://forge.fedoraproject.org/packaging/guidelines/issues/1590) (15 December 2026).
 - Ask Pinta and Mono.Addins to ship the text of Apache-2.0 (step 10). Until then, the package ships
   a copy of it. Pinta: asked in [issue 2420](https://github.com/PintaProject/Pinta/issues/2420)
   (14 December 2026). Mono.Addins: not asked yet.
