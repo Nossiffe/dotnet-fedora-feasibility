@@ -1,4 +1,4 @@
-# Feasibility spec: builds Pinta and the NuGet packages it uses from source, without network.
+# This spec builds Pinta and the NuGet packages it uses from source, without network.
 # The only NuGet packages that are not built here come from Fedora's source-built packages
 # (dotnet-sdk-10.0-source-built-artifacts and dotnet-sdk-11.0-source-built-artifacts).
 # Tests and logs: https://github.com/Nossiffe/dotnet-fedora-feasibility
@@ -37,7 +37,7 @@
 
 Name:           pinta
 Version:        %{pinta_last_release}^%{pinta_date}.%{pinta_shortcommit}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt). The icons
@@ -134,6 +134,10 @@ Requires:       libadwaita >= 1.8
 # The icons go into folders that hicolor-icon-theme owns.
 Requires:       hicolor-icon-theme
 
+# Pinta gets these libraries as NuGet packages, and ships their DLLs in its folder.
+# System.CommandLine 3.0.0 comes from Fedora's source-built packages. This spec builds the others
+# from their sources (Source1 to Source8) into a local NuGet feed. The packaging guidelines have
+# no section on .NET libraries yet: https://forge.fedoraproject.org/packaging/guidelines/issues/1193
 Provides:       bundled(nuget-GirCore.Adw-1) = 0.9.0~preview.2
 Provides:       bundled(nuget-GirCore.Cairo-1.0) = 0.9.0~preview.2
 Provides:       bundled(nuget-GirCore.FreeType2-2.0) = 0.9.0~preview.2
@@ -316,6 +320,10 @@ dotnet %{buildroot}%{pinta_dir}/Pinta.dll --version
 
 
 %changelog
+* Tue Dec 15 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-3
+- Comment where the bundled NuGet packages come from
+- Rewrite the first comment of the spec for the package review
+
 * Sat Dec 12 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-2
 - Remove the prebuilt test assemblies of Mono.Cecil and a .DS_Store file in %%prep, and stop
   if a prebuilt file is left
