@@ -40,6 +40,15 @@ pack_properties=("-p:DeterministicTimestamp=${SOURCE_DATE_EPOCH:?is not set: rpm
 # With Fedora's .NET, SharpZipLib's full signing fails with "invalid digest". More:
 # https://github.com/dotnet/roslyn/issues/59880 and https://github.com/dotnet/runtime/issues/65874
 
+# Microsoft.NET.ILLink.Tasks, the package for trimming and AOT, is in the .NET SDK's library-packs
+# folder on x86_64 and aarch64, but not on ppc64le and s390x: there, the build failed with NU1101
+# (Copr build 11543114, https://download.copr.fedorainfracloud.org/results/nossiffe/pinta-from-source/fedora-45-ppc64le/11543114-pinta/builder-live.log.gz).
+# System.CommandLine, Tmds.DBus.Protocol and Serilog ask for it (IsAotCompatible, IsTrimmable and
+# the trim analyzers). They are built without it on every architecture, so that the noarch RPM is
+# the same on all of them. Their DLLs then have no IsTrimmable and IsAotCompatible metadata: only
+# trimmed or AOT-compiled applications use it, and Pinta is neither.
+no_illink_properties="-p:IsAotCompatible=false -p:IsTrimmable=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false -p:EnableSingleFileAnalyzer=false"
+
 # The GIR files of gir.core's scripts/GenerateLibs.fsx, in the same order.
 gir_files=(
     Adw-1.gir cairo-1.0.gir freetype2-2.0.gir Gdk-4.0.gir GdkPixbuf-2.0.gir GdkWayland-4.0.gir
@@ -279,7 +288,7 @@ build_system_commandline() {
     local assembly
 
     echo "=== System.CommandLine 3.0.0"
-    msbuild_arguments Release "-p:GeneratePackageOnBuild=false -p:Version=3.0.0 -p:SignAssembly=true -p:PublicSign=true -p:AssemblyOriginatorKeyFile=../../35MSSharedLib1024.snk"
+    msbuild_arguments Release "-p:GeneratePackageOnBuild=false -p:Version=3.0.0 -p:SignAssembly=true -p:PublicSign=true -p:AssemblyOriginatorKeyFile=../../35MSSharedLib1024.snk $no_illink_properties"
     dotnet build "$project" "${arguments[@]}" "${package_sources[@]}"
     assembly="$(dotnet msbuild "$project" "${arguments[@]}" -getProperty:TargetPath)"
 
@@ -317,7 +326,7 @@ build_pinta_dependencies() {
     pack_project mono-addins/Mono.Addins/Mono.Addins.csproj -p:PublicSign=true
     pack_project mono-addins/Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj -p:PublicSign=true
     pack_project mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj -p:PublicSign=true
-    pack_project tmds-dbus-protocol/src/Tmds.DBus.Protocol/Tmds.DBus.Protocol.csproj -p:Version=0.95.2
+    pack_project tmds-dbus-protocol/src/Tmds.DBus.Protocol/Tmds.DBus.Protocol.csproj "-p:Version=0.95.2 $no_illink_properties"
 
     # The D-Bus generator runs in the C# compiler that builds Pinta: the one of the .NET 10 SDK.
     set_package_version "$top_dir/tmds-dbus-generator/Directory.Packages.props" Microsoft.CodeAnalysis.CSharp "$roslyn_version_10"
@@ -333,7 +342,7 @@ build_girtool() {
     build_and_pack_assembly OneOf/OneOf/OneOf.csproj Release \
         "-p:TreatWarningsAsErrors=false -p:GeneratePackageOnBuild=false" OneOf 3.0.271
     build_and_pack_assembly serilog/src/Serilog/Serilog.csproj Release \
-        "-p:TreatWarningsAsErrors=false -p:PublicSign=true" Serilog 4.3.1
+        "-p:TreatWarningsAsErrors=false -p:PublicSign=true $no_illink_properties" Serilog 4.3.1
     build_and_pack_assembly serilog-sinks-console/src/Serilog.Sinks.Console/Serilog.Sinks.Console.csproj Release \
         "-p:TreatWarningsAsErrors=false -p:PublicSign=true" Serilog.Sinks.Console 6.1.1 Serilog 4.0.0
 

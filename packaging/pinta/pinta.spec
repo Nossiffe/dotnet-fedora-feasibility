@@ -46,7 +46,7 @@
 
 Name:           pinta
 Version:        %{pinta_last_release}^%{pinta_date}.%{pinta_shortcommit}
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt). The icons
@@ -333,6 +333,10 @@ dotnet %{buildroot}%{pinta_dir}/Pinta.dll --version
 
 
 %changelog
+* Thu Dec 17 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-5
+- Build System.CommandLine, Tmds.DBus.Protocol and Serilog without Microsoft.NET.ILLink.Tasks,
+  which the .NET SDKs of ppc64le and s390x do not have, on every architecture
+
 * Thu Dec 17 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-4
 - Build without dotnet-sdk-10.0-source-built-artifacts and dotnet-sdk-11.0-source-built-artifacts
 - Build System.CommandLine 3.0.0 from source (Source12), with the public key of its package on
