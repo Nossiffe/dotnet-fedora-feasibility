@@ -1,0 +1,158 @@
+=== 1. Two builds of release 5, in the same build folder (/buildroot/top), in two containers.
+The second one ran without Microsoft.NET.ILLink.Tasks in the SDK's library-packs folder, like on ppc64le and s390x.
+same list of files: 278
+files with different bytes: 0
+
+=== 2. Release 5 compared with release 3 (built with the two source-built-artifacts packages)
+same list of files: 278
+--- DLLs: number of types, number of methods, IL bytes, public API (scripts/AssemblyShape)
+same       Adw-1.dll  types=1387 methods=10179 il_bytes=225978 public_members=11334 public_surface=037BA6CFE4483737
+same       Clipper.dll  types=28 methods=216 il_bytes=35497 public_members=119 public_surface=C853C454E4B22799
+same       GLib-2.0.dll  types=1224 methods=8601 il_bytes=180491 public_members=10387 public_surface=D7F152137BF20133
+same       GObject-2.0.dll  types=669 methods=3171 il_bytes=77842 public_members=3903 public_surface=753A4FB5877CDBCE
+same       Gdk-4.0.dll  types=597 methods=3610 il_bytes=64421 public_members=6759 public_surface=BAC88FBF71F56FA3
+same       GdkPixbuf-2.0.dll  types=235 methods=1044 il_bytes=28728 public_members=1235 public_surface=C142EEAE962D977A
+same       Gio-2.0.dll  types=3381 methods=17895 il_bytes=350885 public_members=21510 public_surface=C307A49212180D27
+same       Graphene-1.0.dll  types=204 methods=1616 il_bytes=29034 public_members=1762 public_surface=8323792A4578878B
+same       Gsk-4.0.dll  types=328 methods=1566 il_bytes=26759 public_members=1919 public_surface=F0A923A95768DD02
+same       Gtk-4.0.dll  types=4440 methods=30127 il_bytes=614335 public_members=34788 public_surface=6E4B595050113268
+same       HarfBuzz-0.0.dll  types=572 methods=3082 il_bytes=66856 public_members=4424 public_surface=16E7914CBF4EE663
+same       ICSharpCode.SharpZipLib.dll  types=156 methods=1402 il_bytes=94193 public_members=1385 public_surface=3DA8FD194FFA77E3
+same       Mono.Addins.CecilReflector.dll  types=5 methods=52 il_bytes=5170 public_members=27 public_surface=AA5F40AEDAA88ACD
+same       Mono.Addins.Setup.dll  types=72 methods=734 il_bytes=60020 public_members=222 public_surface=3CEA13B6921BD9B2
+same       Mono.Addins.dll  types=193 methods=1895 il_bytes=122917 public_members=873 public_surface=BF52D1FED71D8E81
+same       Mono.Cecil.dll  types=343 methods=3018 il_bytes=141184 public_members=2667 public_surface=0914D8A7B87E4981
+same       Pango-1.0.dll  types=508 methods=3124 il_bytes=66065 public_members=3896 public_surface=54758FC233A327FF
+same       PangoCairo-1.0.dll  types=23 methods=110 il_bytes=2149 public_members=113 public_surface=169D7D9B1ED174B6
+same       Pinta.Core.dll  types=403 methods=2924 il_bytes=161427 public_members=2468 public_surface=22D53B6AE9DF0920
+same       Pinta.Docking.dll  types=18 methods=121 il_bytes=4688 public_members=65 public_surface=6EC0C47917DB36CB
+same       Pinta.Effects.dll  types=202 methods=1797 il_bytes=88960 public_members=1018 public_surface=760FA705E107C909
+same       Pinta.Gui.Addins.dll  types=35 methods=292 il_bytes=15141 public_members=5 public_surface=A8ADAA366BF83241
+same       Pinta.Gui.Widgets.dll  types=95 methods=1056 il_bytes=69205 public_members=285 public_surface=6575D82D15D744F6
+same       Pinta.Resources.dll  types=8 methods=13 il_bytes=1152 public_members=227 public_surface=F9D27BA849B8B4FE
+same       Pinta.Tools.dll  types=101 methods=953 il_bytes=71838 public_members=656 public_surface=5AC802861509E622
+same       Pinta.dll  types=183 methods=915 il_bytes=69591 public_members=245 public_surface=43CBA311FDAB6E95
+different  System.CommandLine.dll
+    release 3: types=169 methods=1053 il_bytes=48602 public_members=311 public_surface=CDF51A35A6F63750
+    release 5: types=149 methods=999 il_bytes=48393 public_members=311 public_surface=CDF51A35A6F63750
+same       Tmds.DBus.Protocol.dll  types=190 methods=1418 il_bytes=85817 public_members=713 public_surface=1FDDB15F76A898A3
+same       cairo-1.0.dll  types=139 methods=819 il_bytes=13304 public_members=1094 public_surface=233D26D6A22D1C16
+same       freetype2-2.0.dll  types=34 methods=111 il_bytes=2729 public_members=120 public_surface=4E5AA315C43E7BE6
+--- System.CommandLine.dll, release 3 (scripts/AssemblyIdentity, without the references)
+name=System.CommandLine version=3.0.0.0 token=31bf3856ad364e35
+metadata_version=v4.0.30319
+mvid=43d24d16-2c0a-49b7-9bdc-f16145b5163a
+TargetFrameworkAttribute=.NETStandard,Version=v2.0
+AssemblyFileVersionAttribute=3.0.26.53018
+AssemblyInformationalVersionAttribute=3.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f
+AssemblyMetadataAttribute=RepositoryUrl:https://github.com/dotnet/dotnet
+--- System.CommandLine.dll, release 5
+name=System.CommandLine version=3.0.0.0 token=31bf3856ad364e35
+metadata_version=v4.0.30319
+mvid=56feda83-a8be-4cbe-b9eb-1586864eb375
+TargetFrameworkAttribute=.NETCoreApp,Version=v10.0
+AssemblyFileVersionAttribute=3.0.0.0
+AssemblyInformationalVersionAttribute=3.0.0
+--- Tmds.DBus.Protocol.dll, release 3 (scripts/AssemblyIdentity, without the references)
+name=Tmds.DBus.Protocol version=0.95.2.0 token=9abd76e9812c1bca
+metadata_version=v4.0.30319
+mvid=e0b142cf-c4d1-42dc-b989-cc97f857aaa0
+TargetFrameworkAttribute=.NETCoreApp,Version=v10.0
+AssemblyMetadataAttribute=IsTrimmable:True
+AssemblyMetadataAttribute=IsAotCompatible:True
+AssemblyFileVersionAttribute=0.95.2.0
+AssemblyInformationalVersionAttribute=0.95.2
+AssemblyMetadataAttribute=RepositoryUrl:
+--- Tmds.DBus.Protocol.dll, release 5
+name=Tmds.DBus.Protocol version=0.95.2.0 token=9abd76e9812c1bca
+metadata_version=v4.0.30319
+mvid=089ce473-09e5-49ef-b7fa-eef4472dae0a
+TargetFrameworkAttribute=.NETCoreApp,Version=v10.0
+AssemblyFileVersionAttribute=0.95.2.0
+AssemblyInformationalVersionAttribute=0.95.2
+AssemblyMetadataAttribute=RepositoryUrl:
+--- Pinta.dll's reference to System.CommandLine, release 3 then release 5
+reference System.CommandLine 3.0.0.0 token=31bf3856ad364e35
+reference System.CommandLine 3.0.0.0 token=31bf3856ad364e35
+--- Pinta.runtimeconfig.json
+identical
+--- Pinta.deps.json without the sha512 lines (< release 3, > release 5)
+252c252
+<           "lib/netstandard2.0/System.CommandLine.dll": {
+---
+>           "lib/net10.0/System.CommandLine.dll": {
+254,295c254
+<             "fileVersion": "3.0.26.53018"
+<           }
+<         },
+<         "resources": {
+<           "lib/netstandard2.0/cs/System.CommandLine.resources.dll": {
+<             "locale": "cs"
+<           },
+<           "lib/netstandard2.0/de/System.CommandLine.resources.dll": {
+<             "locale": "de"
+<           },
+<           "lib/netstandard2.0/es/System.CommandLine.resources.dll": {
+<             "locale": "es"
+<           },
+<           "lib/netstandard2.0/fr/System.CommandLine.resources.dll": {
+<             "locale": "fr"
+<           },
+<           "lib/netstandard2.0/it/System.CommandLine.resources.dll": {
+<             "locale": "it"
+<           },
+<           "lib/netstandard2.0/ja/System.CommandLine.resources.dll": {
+<             "locale": "ja"
+<           },
+<           "lib/netstandard2.0/ko/System.CommandLine.resources.dll": {
+<             "locale": "ko"
+<           },
+<           "lib/netstandard2.0/pl/System.CommandLine.resources.dll": {
+<             "locale": "pl"
+<           },
+<           "lib/netstandard2.0/pt-BR/System.CommandLine.resources.dll": {
+<             "locale": "pt-BR"
+<           },
+<           "lib/netstandard2.0/ru/System.CommandLine.resources.dll": {
+<             "locale": "ru"
+<           },
+<           "lib/netstandard2.0/tr/System.CommandLine.resources.dll": {
+<             "locale": "tr"
+<           },
+<           "lib/netstandard2.0/zh-Hans/System.CommandLine.resources.dll": {
+<             "locale": "zh-Hans"
+<           },
+<           "lib/netstandard2.0/zh-Hant/System.CommandLine.resources.dll": {
+<             "locale": "zh-Hant"
+---
+>             "fileVersion": "3.0.0.0"
+--- Microsoft.CodeAnalysis files in the release 5 RPM
+0
+
+=== 3. System.CommandLine 3.0.0 from nuget.org (https://api.nuget.org/v3-flatcontainer/system.commandline/3.0.0/system.commandline.3.0.0.nupkg)
+--- lib/net10.0
+name=System.CommandLine version=3.0.0.0 token=31bf3856ad364e35
+metadata_version=v4.0.30319
+mvid=3855ef65-c073-4b17-8369-5923fa5b0283
+TargetFrameworkAttribute=.NETCoreApp,Version=v10.0
+AssemblyMetadataAttribute=IsTrimmable:True
+AssemblyMetadataAttribute=IsAotCompatible:True
+AssemblyFileVersionAttribute=3.0.26.53018
+AssemblyInformationalVersionAttribute=3.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f
+AssemblyMetadataAttribute=RepositoryUrl:https://github.com/dotnet/dotnet
+types=149 methods=999 il_bytes=48067 public_members=311 public_surface=CDF51A35A6F63750
+--- lib/netstandard2.0
+name=System.CommandLine version=3.0.0.0 token=31bf3856ad364e35
+metadata_version=v4.0.30319
+mvid=8385dd6f-2f06-4f6b-84e0-8dc3f611ca55
+TargetFrameworkAttribute=.NETStandard,Version=v2.0
+AssemblyFileVersionAttribute=3.0.26.53018
+AssemblyInformationalVersionAttribute=3.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f
+AssemblyMetadataAttribute=RepositoryUrl:https://github.com/dotnet/dotnet
+types=169 methods=1053 il_bytes=48602 public_members=311 public_surface=CDF51A35A6F63750
+--- release 5
+types=149 methods=999 il_bytes=48393 public_members=311 public_surface=CDF51A35A6F63750
+--- strong-name signature (scripts/strong_name_signature.py)
+nuget.org-package/lib/net10.0/System.CommandLine.dll: StrongNameSigned flag True, 128 bytes, not all zeros
+release-3-rpm/usr/share/pinta/System.CommandLine.dll: StrongNameSigned flag True, 128 bytes, all zeros (public signing)
+release-5-rpm/usr/share/pinta/System.CommandLine.dll: StrongNameSigned flag True, 128 bytes, all zeros (public signing)

@@ -1,0 +1,56 @@
+# Lines of pinta-release-5-build-no-illink.log.gz, with their line numbers, made with:
+# zcat pinta-release-5-build-no-illink.log.gz | grep -n -E 'not installed|cannot access|nupkg$|_exit=|C# compiler of the|^=== |Rebuilt feed|: OK$|^3\.2$|^Wrote: |warning NU|NU1101'
+# The full log has 12750 lines, 0 lines with ': error ', 0 lines with 'NU1101'.
+
+3:# First, the checks: the two internal packages are not installed, and what is left in library-packs:
+4:package dotnet-sdk-10.0-source-built-artifacts is not installed
+5:package dotnet-sdk-11.0-source-built-artifacts is not installed
+6:ls: cannot access '/usr/lib64/dotnet/source-built-artifacts': No such file or directory
+7:Microsoft.DotNet.ILCompiler.10.0.15.nupkg
+8:Microsoft.DotNet.ILCompiler.11.0.0.nupkg
+13:Wrote: /buildroot/top/SRPMS/pinta-3.1.2^20261212.3db2e26-5.fc45.src.rpm
+14:srpm_exit=0
+282:C# compiler of the .NET 10 SDK: 5.0.0-2.26529.108, of the .NET 11 SDK: 5.12.0-1.26529.118
+283:=== Microsoft.CodeAnalysis 5.0.0-2.26529.108 from /usr/lib64/dotnet/sdk/10.0.115/Roslyn/bincore (net10.0)
+294:=== Microsoft.CodeAnalysis 5.12.0-1.26529.118 from /usr/lib64/dotnet/sdk/11.0.100/Roslyn/bincore (net11.0)
+305:=== System.CommandLine 3.0.0
+329:=== Mono.Cecil 0.10.1
+346:=== SharpZipLib 1.3.3
+376:=== Clipper
+382:=== Mono.Addins
+391:/usr/lib64/dotnet/sdk/11.0.100/NuGet.Build.Tasks.Pack.targets(232,5): warning NU5125: The 'licenseUrl' element will be deprecated. Consider using the 'license' element instead. [/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/pinta-3.1.2^20261212.3db2e26-build/mono-addins/Mono.Addins/Mono.Addins.csproj::TargetFramework=net10.0]
+394:=== Mono.Addins.CecilReflector
+400:/usr/lib64/dotnet/sdk/11.0.100/NuGet.Build.Tasks.Pack.targets(232,5): warning NU5125: The 'licenseUrl' element will be deprecated. Consider using the 'license' element instead. [/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/pinta-3.1.2^20261212.3db2e26-build/mono-addins/Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj::TargetFramework=net10.0]
+403:=== Mono.Addins.Setup
+411:/usr/lib64/dotnet/sdk/11.0.100/NuGet.Build.Tasks.Pack.targets(232,5): warning NU5125: The 'licenseUrl' element will be deprecated. Consider using the 'license' element instead. [/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/pinta-3.1.2^20261212.3db2e26-build/mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj::TargetFramework=net10.0]
+414:=== Tmds.DBus.Protocol
+420:=== Tmds.DBus.Generator
+480:/usr/lib64/dotnet/sdk/11.0.100/NuGet.Build.Tasks.Pack.targets(232,5): warning NU5128: Some target frameworks declared in the dependencies group of the nuspec and the lib/ref folder do not have exact matches in the other location. Consult the list of actions below: [/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/pinta-3.1.2^20261212.3db2e26-build/tmds-dbus-generator/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj::TargetFramework=net10.0]
+481:/usr/lib64/dotnet/sdk/11.0.100/NuGet.Build.Tasks.Pack.targets(232,5): warning NU5128: - Add lib or ref assemblies for the net10.0 target framework [/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/pinta-3.1.2^20261212.3db2e26-build/tmds-dbus-generator/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj::TargetFramework=net10.0]
+483:=== OneOf 3.0.271
+501:=== Serilog 4.3.1
+516:=== Serilog.Sinks.Console 6.1.1
+518:/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/pinta-3.1.2^20261212.3db2e26-build/serilog-sinks-console/src/Serilog.Sinks.Console/Serilog.Sinks.Console.csproj : warning NU1603: Serilog.Sinks.Console depends on Serilog (>= 4.0.0) but Serilog 4.0.0 was not found. Serilog 4.3.1 was resolved instead.
+520:/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/pinta-3.1.2^20261212.3db2e26-build/serilog-sinks-console/src/Serilog.Sinks.Console/Serilog.Sinks.Console.csproj : warning NU1603: Serilog.Sinks.Console depends on Serilog (>= 4.0.0) but Serilog 4.0.0 was not found. Serilog 4.3.1 was resolved instead. [TargetFramework=net10.0]
+525:/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/pinta-3.1.2^20261212.3db2e26-build/serilog-sinks-console/src/Serilog.Sinks.Console/Serilog.Sinks.Console.csproj : warning NU1603: Serilog.Sinks.Console depends on Serilog (>= 4.0.0) but Serilog 4.0.0 was not found. Serilog 4.3.1 was resolved instead. [TargetFramework=net10.0]
+535:=== GirTool
+552:=== GirCore code generation (29 GIR files)
+6517:=== GLib-2.0
+6590:=== GObject-2.0
+6647:=== Gio-2.0
+7192:=== cairo-1.0
+7202:=== freetype2-2.0
+7212:=== HarfBuzz-0.0
+7233:=== Pango-1.0
+7295:=== PangoCairo-1.0
+7313:=== GdkPixbuf-2.0
+7377:=== Graphene-1.0
+7387:=== Gdk-4.0
+7539:=== Gsk-4.0
+7597:=== Gtk-4.0
+10592:=== Adw-1
+12355:=== Rebuilt feed: 30 packages, missing: 0
+12693:/buildroot/top/BUILD/pinta-3.1.2_20261212.3db2e26-build/BUILDROOT/usr/share/metainfo/com.github.PintaProject.Pinta.metainfo.xml: OK
+12695:3.2
+12740:Wrote: /buildroot/top/RPMS/noarch/pinta-3.1.2^20261212.3db2e26-5.fc45.noarch.rpm
+12750:rpmbuild_exit=0 seconds=256

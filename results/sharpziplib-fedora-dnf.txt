@@ -1,0 +1,36 @@
+# Fedora 45 sharpziplib: what dnf would add, on a system that already has Pinta's requirements. Made on 2026-12-17 in a new fedora:45 container with:
+# dnf -y install --setopt=install_weak_deps=False dotnet-runtime-10.0 gtk4 libadwaita hicolor-icon-theme
+# dnf install --assumeno --setopt=install_weak_deps=False sharpziplib
+
+## dnf repoquery --requires sharpziplib
+mono(System) = 4.0.0.0
+mono(System.Core) = 4.0.0.0
+mono(mscorlib) = 4.0.0.0
+mono-core
+
+## Pinta's requirements installed: exit code 0
+
+## dnf install --assumeno --setopt=install_weak_deps=False sharpziplib
+Last metadata expiration check: 0:00:19 ago on 2026-12-17 22:58:54.
+Package           Arch   Version         Repository      Size
+Installing:
+ sharpziplib      x86_64 0:1.3.3-11.fc45 fedora     215.7 KiB
+Installing dependencies:
+ giflib           x86_64 0:6.1.3-3.fc45  fedora     122.1 KiB
+ libexif          x86_64 0:0.6.26-2.fc45 fedora       2.9 MiB
+ libgdiplus       x86_64 0:6.2-4.fc45    fedora     547.4 KiB
+ mono-core        x86_64 0:6.14.1-5.fc45 fedora      56.6 MiB
+ mono-data        x86_64 0:6.14.1-5.fc45 fedora      16.8 MiB
+ mono-data-sqlite x86_64 0:6.14.1-5.fc45 fedora     206.7 KiB
+ mono-extras      x86_64 0:6.14.1-5.fc45 fedora       1.5 MiB
+ mono-mvc         x86_64 0:6.14.1-5.fc45 fedora       1.6 MiB
+ mono-wcf         x86_64 0:6.14.1-5.fc45 fedora       3.0 MiB
+ mono-web         x86_64 0:6.14.1-5.fc45 fedora       8.5 MiB
+ mono-winforms    x86_64 0:6.14.1-5.fc45 fedora       5.1 MiB
+
+Transaction Summary:
+ Installing:        12 packages
+
+Total size of inbound packages is 29 MiB. Need to download 29 MiB.
+After this operation, 97 MiB extra will be used (install 97 MiB, remove 0 B).
+Operation aborted by the user.

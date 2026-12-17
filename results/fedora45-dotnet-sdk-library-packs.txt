@@ -1,0 +1,34 @@
+# The library-packs folder of Fedora 45's .NET SDK packages, per architecture, made on 2026-12-17 with:
+# dnf repoquery --forcearch=ARCH --arch=ARCH -l dotnet-sdk-10.0 dotnet-sdk-11.0 | grep library-packs/
+
+## x86_64: dotnet-sdk-10.0-10.0.112-1.fc45.x86_64 dotnet-sdk-10.0-10.0.115-1.fc45.x86_64 dotnet-sdk-11.0-11.0.100-1.fc45.x86_64 
+/usr/lib64/dotnet/library-packs/Microsoft.DotNet.ILCompiler.10.0.12.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.DotNet.ILCompiler.10.0.15.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.DotNet.ILCompiler.11.0.0.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.NET.ILLink.Tasks.10.0.12.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.NET.ILLink.Tasks.10.0.15.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.NET.ILLink.Tasks.11.0.0.nupkg
+/usr/lib64/dotnet/sdk/10.0.112/FSharp/library-packs/FSharp.Core.10.0.112.nupkg
+/usr/lib64/dotnet/sdk/10.0.115/FSharp/library-packs/FSharp.Core.10.0.115.nupkg
+/usr/lib64/dotnet/sdk/11.0.100/FSharp/library-packs/FSharp.Core.11.0.101.nupkg
+
+## aarch64: dotnet-sdk-10.0-10.0.112-1.fc45.aarch64 dotnet-sdk-10.0-10.0.115-1.fc45.aarch64 dotnet-sdk-11.0-11.0.100-1.fc45.aarch64 
+/usr/lib64/dotnet/library-packs/Microsoft.DotNet.ILCompiler.10.0.12.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.DotNet.ILCompiler.10.0.15.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.DotNet.ILCompiler.11.0.0.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.NET.ILLink.Tasks.10.0.12.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.NET.ILLink.Tasks.10.0.15.nupkg
+/usr/lib64/dotnet/library-packs/Microsoft.NET.ILLink.Tasks.11.0.0.nupkg
+/usr/lib64/dotnet/sdk/10.0.112/FSharp/library-packs/FSharp.Core.10.0.112.nupkg
+/usr/lib64/dotnet/sdk/10.0.115/FSharp/library-packs/FSharp.Core.10.0.115.nupkg
+/usr/lib64/dotnet/sdk/11.0.100/FSharp/library-packs/FSharp.Core.11.0.101.nupkg
+
+## ppc64le: dotnet-sdk-10.0-10.0.112-1.fc45.ppc64le dotnet-sdk-10.0-10.0.115-1.fc45.ppc64le dotnet-sdk-11.0-11.0.100-1.fc45.ppc64le 
+/usr/lib64/dotnet/sdk/10.0.112/FSharp/library-packs/FSharp.Core.10.0.112.nupkg
+/usr/lib64/dotnet/sdk/10.0.115/FSharp/library-packs/FSharp.Core.10.0.115.nupkg
+/usr/lib64/dotnet/sdk/11.0.100/FSharp/library-packs/FSharp.Core.11.0.101.nupkg
+
+## s390x: dotnet-sdk-10.0-10.0.112-1.fc45.s390x dotnet-sdk-10.0-10.0.115-1.fc45.s390x dotnet-sdk-11.0-11.0.100-1.fc45.s390x 
+/usr/lib64/dotnet/sdk/10.0.112/FSharp/library-packs/FSharp.Core.10.0.112.nupkg
+/usr/lib64/dotnet/sdk/10.0.115/FSharp/library-packs/FSharp.Core.10.0.115.nupkg
+/usr/lib64/dotnet/sdk/11.0.100/FSharp/library-packs/FSharp.Core.11.0.101.nupkg

@@ -1,0 +1,3 @@
+pinta.spec: W: specfile-warning sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+pinta.spec: W: invalid-url Source0: Pinta-3db2e269b8a19bb184c8d66e56037a51c3698f17-clean.tar.gz
+ 2 packages and 0 specfiles checked; 0 errors, 2 warnings, 7 filtered, 0 badness; has taken 1.5 s 

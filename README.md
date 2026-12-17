@@ -30,6 +30,9 @@ and 9 others. I test, in Fedora 45 containers, with the .NET SDKs packaged by Fe
 10. Step 10 (11 December 2026): the license review, with Fedora's rules, and release 6 in Copr.
 11. Step 11 (12 December 2026): Pinta pull request 2417 is merged. A newer commit of Pinta, in
     `/usr/share/pinta`, with Fedora's version format for snapshots, and in Copr.
+12. Step 12 (17 December 2026): can the spec build without Fedora's internal packages
+    `dotnet-sdk-10.0-source-built-artifacts` and `dotnet-sdk-11.0-source-built-artifacts`?
+    Release 4 and release 5 of the spec, and Fedora's sharpziplib.
 
 ## Step 1 (7 December 2026)
 
@@ -937,6 +940,122 @@ eight builds work (main lines in [pinta-copr-11479367-summary.log](results/pinta
   Committee in [ticket 1590](https://forge.fedoraproject.org/packaging/guidelines/issues/1590).
 - I tested the user interface by hand, in French, once.
 
+## Step 12: without Fedora's internal packages (17 December 2026)
+
+Up to release 3, the spec took a few NuGet packages from `dotnet-sdk-10.0-source-built-artifacts`
+and `dotnet-sdk-11.0-source-built-artifacts`. On the dotnet-sig list, Omair Majid wrote that their
+contents are meant for internal use, and that a package that depends on them "might break
+unexpectedly at some point" ([his mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/WTOUL5RKM727Q4YYHQJLWEVAQ3IZHWAM/)).
+Release 4 of the spec does not use them. Release 5 fixes the build on ppc64le and s390x.
+
+The AI assistant ran the local builds, the comparisons, the sharpziplib test and the start test of
+this step in its own workspace, a Linux container. It also made the SDK file lists, the dnf output
+and the comparison of the Copr RPMs there.
+
+### What changes in the spec
+
+Links to the spec and the script of release 5 (commit 145cc1f).
+
+| Change | Why |
+|---|---|
+| System.CommandLine 3.0.0 is built from its source, tag v3.0.0 ([spec, lines 35-36](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/pinta.spec#L35-L36) and [line 87](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/pinta.spec#L87)), without Arcade ([system-commandline-without-arcade.patch](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/system-commandline-without-arcade.patch)) | Release 3 took System.CommandLine 3.0.0 from the internal packages ([list, line 600](results/fedora45-source-built-packages.txt#L600)). Arcade, the build tooling of .NET's repositories, is in these packages too ([list, lines 175-176](results/fedora45-source-built-packages.txt#L175-L176)). |
+| It is public-signed with the public key of the package on nuget.org: Arcade's `35MSSharedLib1024.snk` ([spec, lines 88-90](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/pinta.spec#L88-L90)) | The same identity as in release 3: 3.0.0.0, public key token `31bf3856ad364e35` ([compare, lines 41-76](results/pinta-release-5-compare.txt#L41-L76)) |
+| GirTool uses System.CommandLine 3.0.0 ([girtool-system-commandline-3.0.patch](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/girtool-system-commandline-3.0.patch)) | In release 3, GirTool used System.CommandLine 2.0.15, which also came from the internal packages ([list, line 599](results/fedora45-source-built-packages.txt#L599)). |
+| Microsoft.CodeAnalysis is packed from the C# compiler DLLs of each .NET SDK, `sdk/VERSION/Roslyn/bincore` ([build-dependencies.sh, lines 253-274](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/build-dependencies.sh#L253-L274)) | The source generators and GirTool need it, only during the build. Omair Majid: "This seems like the least-bad choice among the available options" ([his mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/LBB2SBB5LH4HO6OAIN4OF42HQM7WAXST/)) |
+| Tmds.DBus.Protocol does not reference System.IO.Pipelines on net10.0 ([tmds-dbus-protocol-pipelines.patch](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/tmds-dbus-protocol-pipelines.patch)) | System.IO.Pipelines came from the internal packages ([list, line 647](results/fedora45-source-built-packages.txt#L647)), and the .NET 10 shared framework already has it. NuGet said so in release 2, with warning [NU1510](https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1510) ([Copr log of step 11](results/pinta-copr-11479367-fedora-45-x86_64.log.gz), line 4683). |
+| `DeterministicTimestamp` on every `dotnet pack` ([build-dependencies.sh, lines 25-35](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/build-dependencies.sh#L25-L35)) | The sha512 values in `Pinta.deps.json` changed from one build to the next (steps 8 and 11). Omair Majid suggested this property ([his mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/SA37D7PGYUI3HEBAS2SBIY2LIOSMB7RY/)). |
+| `bundled()` names without the `nuget-` prefix ([spec, lines 158-178](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/pinta.spec#L158-L178)) | The [bundling guidelines](https://docs.fedoraproject.org/en-US/packaging-guidelines/#bundling), and Omair Majid ([his first mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/SI2ERMEXHGVCIETCAG6Q67VPTQ5DUV2U/), [his second mail](https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/LBB2SBB5LH4HO6OAIN4OF42HQM7WAXST/)) |
+| Release 5: System.CommandLine, Tmds.DBus.Protocol and Serilog are built without Microsoft.NET.ILLink.Tasks ([build-dependencies.sh, lines 43-50](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/build-dependencies.sh#L43-L50)) | Fedora's .NET SDKs have this package on x86_64 and aarch64, but not on ppc64le and s390x ([file lists](results/fedora45-dotnet-sdk-library-packs.txt)). So release 4 failed there with NU1101 (Copr build 11543114: [ppc64le log](results/pinta-copr-11543114-fedora-45-ppc64le.log.gz), line 2495; [s390x log](results/pinta-copr-11543114-fedora-45-s390x.log.gz), line 2485). The package is left out on every architecture, so that the noarch RPM is the same on all of them. Tmds.DBus.Protocol.dll loses its `IsTrimmable` and `IsAotCompatible` metadata; System.CommandLine.dll had none in release 3 ([compare, lines 41-73](results/pinta-release-5-compare.txt#L41-L73)). As far as I know, only trimming and AOT compilation use this metadata, and Pinta uses neither. |
+
+### Checks
+
+In a Fedora 45 container without network, after `rpm -e --nodeps` of the two internal packages
+([test-pinta-rpm-without-artifacts.sh](scripts/test-pinta-rpm-without-artifacts.sh); main lines of
+the log in [pinta-release-5-build-summary.log](results/pinta-release-5-build-summary.log)):
+
+| Check | Result |
+|---|---|
+| The two internal packages | Not installed ([summary, lines 5-8](results/pinta-release-5-build-summary.log#L5-L8)) |
+| Build | OK in 265 seconds; 30 packages in the rebuilt feed, none missing; `Pinta.dll --version` gives 3.2 in `%check` ([summary, lines 50-54](results/pinta-release-5-build-summary.log#L50-L54)) |
+| A second build in the same build folder, with Microsoft.NET.ILLink.Tasks removed from the SDK, like on ppc64le and s390x ([summary](results/pinta-release-5-build-no-illink-summary.log)) | The same 278 files as the first build, byte for byte ([compare, lines 1-4](results/pinta-release-5-compare.txt#L1-L4)) |
+| Compared with release 3 ([compare-pinta-release-5.sh](scripts/compare-pinta-release-5.sh), with [AssemblyShape](scripts/AssemblyShape/Program.cs) and [AssemblyIdentity](scripts/AssemblyIdentity/Program.cs)) | The same list of 278 files. 29 of the 30 DLLs have the same number of types and methods, the same IL size and the same public API. System.CommandLine.dll has the same public API, but it is a net10.0 build ([compare, lines 6-55](results/pinta-release-5-compare.txt#L6-L55)). Without the sha512 values, `Pinta.deps.json` differs only for System.CommandLine ([lines 79-128](results/pinta-release-5-compare.txt#L79-L128)). |
+| Compared with System.CommandLine 3.0.0 on nuget.org | Its `lib/net10.0` DLL has the same number of types and methods and the same public API. Its strong-name signature is not all zeros; the DLLs of release 3 and release 5 are public-signed, with a signature of zeros ([compare, lines 132-158](results/pinta-release-5-compare.txt#L132-L158), [strong_name_signature.py](scripts/strong_name_signature.py)). |
+| rpmlint | 0 errors, the same 2 warnings ([pinta-release-5-rpmlint.txt](results/pinta-release-5-rpmlint.txt)) |
+| The RPM of Copr build 11543864 (Fedora 45, x86_64), installed with dnf in a new Fedora 45 container | No Mono package and no .NET SDK in the container. Pinta starts and opens an image ([log](results/pinta-release-5-gui.log), [capture](results/pinta-release-5-gui.png), [test-pinta-rpm-start.sh](scripts/test-pinta-rpm-start.sh)). |
+
+### In Copr
+
+[Build 11543864](https://copr.fedorainfracloud.org/coprs/nossiffe/pinta-from-source/build/11543864/)
+builds the source RPM of release 5 in the eight chroots of step 11: Fedora 45 and Rawhide, on x86_64,
+aarch64, ppc64le and s390x, with internet access off. Main lines of the eight logs in
+[pinta-copr-11543864-summary.log](results/pinta-copr-11543864-summary.log):
+
+| Chroot | Network | Internal packages | Rebuilt feed | `Pinta.dll --version` in `%check` | fedora-review |
+|---|---|---|---|---|---|
+| [Fedora 45 x86_64](results/pinta-copr-11543864-fedora-45-x86_64.log.gz) | off ([line 5](results/pinta-copr-11543864-summary.log#L5)) | none ([line 4](results/pinta-copr-11543864-summary.log#L4)) | 30, none missing ([line 12](results/pinta-copr-11543864-summary.log#L12)) | 3.2 ([line 16](results/pinta-copr-11543864-summary.log#L16)) | [review](results/pinta-copr-11543864-fedora-45-x86_64-review.txt) |
+| [Fedora 45 aarch64](results/pinta-copr-11543864-fedora-45-aarch64.log.gz) | off ([line 21](results/pinta-copr-11543864-summary.log#L21)) | none ([line 20](results/pinta-copr-11543864-summary.log#L20)) | 30, none missing ([line 28](results/pinta-copr-11543864-summary.log#L28)) | 3.2 ([line 32](results/pinta-copr-11543864-summary.log#L32)) | [review](results/pinta-copr-11543864-fedora-45-aarch64-review.txt) |
+| [Fedora 45 ppc64le](results/pinta-copr-11543864-fedora-45-ppc64le.log.gz) | off ([line 37](results/pinta-copr-11543864-summary.log#L37)) | none ([line 36](results/pinta-copr-11543864-summary.log#L36)) | 30, none missing ([line 44](results/pinta-copr-11543864-summary.log#L44)) | 3.2 ([line 48](results/pinta-copr-11543864-summary.log#L48)) | [review](results/pinta-copr-11543864-fedora-45-ppc64le-review.txt) |
+| [Fedora 45 s390x](results/pinta-copr-11543864-fedora-45-s390x.log.gz) | off ([line 53](results/pinta-copr-11543864-summary.log#L53)) | none ([line 52](results/pinta-copr-11543864-summary.log#L52)) | 30, none missing ([line 60](results/pinta-copr-11543864-summary.log#L60)) | 3.2 ([line 64](results/pinta-copr-11543864-summary.log#L64)) | [review](results/pinta-copr-11543864-fedora-45-s390x-review.txt) |
+| [Rawhide x86_64](results/pinta-copr-11543864-fedora-rawhide-x86_64.log.gz) | off ([line 69](results/pinta-copr-11543864-summary.log#L69)) | none ([line 68](results/pinta-copr-11543864-summary.log#L68)) | 30, none missing ([line 76](results/pinta-copr-11543864-summary.log#L76)) | 3.2 ([line 80](results/pinta-copr-11543864-summary.log#L80)) | [review](results/pinta-copr-11543864-fedora-rawhide-x86_64-review.txt) |
+| [Rawhide aarch64](results/pinta-copr-11543864-fedora-rawhide-aarch64.log.gz) | off ([line 85](results/pinta-copr-11543864-summary.log#L85)) | none ([line 84](results/pinta-copr-11543864-summary.log#L84)) | 30, none missing ([line 92](results/pinta-copr-11543864-summary.log#L92)) | 3.2 ([line 96](results/pinta-copr-11543864-summary.log#L96)) | [review](results/pinta-copr-11543864-fedora-rawhide-aarch64-review.txt) |
+| [Rawhide ppc64le](results/pinta-copr-11543864-fedora-rawhide-ppc64le.log.gz) | off ([line 101](results/pinta-copr-11543864-summary.log#L101)) | none ([line 100](results/pinta-copr-11543864-summary.log#L100)) | 30, none missing ([line 108](results/pinta-copr-11543864-summary.log#L108)) | 3.2 ([line 112](results/pinta-copr-11543864-summary.log#L112)) | [review](results/pinta-copr-11543864-fedora-rawhide-ppc64le-review.txt) |
+| [Rawhide s390x](results/pinta-copr-11543864-fedora-rawhide-s390x.log.gz) | off ([line 117](results/pinta-copr-11543864-summary.log#L117)) | none ([line 116](results/pinta-copr-11543864-summary.log#L116)) | 30, none missing ([line 124](results/pinta-copr-11543864-summary.log#L124)) | 3.2 ([line 128](results/pinta-copr-11543864-summary.log#L128)) | [review](results/pinta-copr-11543864-fedora-rawhide-s390x-review.txt) |
+
+In every log: 0 lines with `source-built-artifacts`, 0 lines with `nuget.org`, 0 lines with
+`: error `. For every source with a URL, Source12 and Source13 included, fedora-review finds the
+same SHA-256 as upstream ([review, lines 199-239](results/pinta-copr-11543864-fedora-45-x86_64-review.txt#L199-L239)),
+and rpmlint gives 0 errors and 2 warnings
+([line 174](results/pinta-copr-11543864-fedora-45-x86_64-review.txt#L174)).
+
+The RPMs of the eight chroots, compared with the one of Fedora 45 x86_64
+([pinta-copr-11543864-compare.txt](results/pinta-copr-11543864-compare.txt)):
+
+- The 30 DLLs are the same on the four architectures.
+- The RPMs of Fedora 45 and Rawhide built on x86_64 have the same 278 files, byte for byte
+  ([compare, lines 131-137](results/pinta-copr-11543864-compare.txt#L131-L137)).
+- Between architectures, only `Pinta.deps.json` differs: the `sha512` values of 2 of the 30
+  libraries in this file, GirCore.GObject-2.0 and GirCore.Gtk-4.0
+  ([compare, lines 5-45](results/pinta-copr-11543864-compare.txt#L5-L45)). In release 2, the values
+  of 21 libraries differed ([step 11](results/pinta-copr-11479367-compare.txt#L13)). These two are
+  the only libraries in `Pinta.deps.json` with a source generator in `analyzers/` (Tmds.DBus.Generator
+  has one too, but it is not in this file)
+  ([GObject-2.0.csproj, lines 18-20](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/src/Libs/GObject-2.0/GObject-2.0.csproj#L18-L20),
+  [Gtk-4.0.csproj, lines 14-16](https://github.com/gircore/gir.core/blob/7a4bb23b39f3fba529f137e1fec9fcf1446a2af8/src/Libs/Gtk-4.0/Gtk-4.0.csproj#L14-L16)),
+  and the generators build against the Microsoft.CodeAnalysis packages made from the SDK's
+  compiler. In Fedora 45's `dotnet-sdk-10.0` 10.0.115, `Microsoft.CodeAnalysis.dll` and
+  `Microsoft.CodeAnalysis.CSharp.dll` in `Roslyn/bincore` have the same MVID on x86_64 and aarch64,
+  but not the same size ([fedora45-roslyn-bincore-x86_64-aarch64.txt](results/fedora45-roslyn-bincore-x86_64-aarch64.txt)).
+  My guess is that this is the cause; I did not check it further.
+
+### Fedora's sharpziplib
+
+Fedora 45 has `sharpziplib` 1.3.3, the version that Pinta uses, but built with Mono, and it requires
+`mono-core` ([package page](https://packages.fedoraproject.org/pkgs/sharpziplib/sharpziplib/fedora-45.html#dependencies)).
+In Pinta, only Mono.Addins.Setup uses SharpZipLib, for add-in packages ([Pinta.deps.json](results/sharpziplib-in-pinta.txt)). With the build folder and the
+RPM of release 3, I rebuilt Mono.Addins.Setup against Fedora's DLL, then built and installed an
+add-in package with it ([test-sharpziplib-fedora.sh](scripts/test-sharpziplib-fedora.sh),
+[AddinPackageTest](scripts/AddinPackageTest/Program.cs)). The result is the same as with Pinta's own
+copy ([log: set a is Pinta's copy, lines 35-74; set b is Fedora's DLL, lines 75-114](results/sharpziplib-fedora-test.log#L35-L114)).
+But on Fedora 45 with Pinta's requirements already installed, `dnf install sharpziplib` adds 12
+packages without weak dependencies, 8 of them `mono-*` packages: 97 MiB
+([dnf output](results/sharpziplib-fedora-dnf.txt)). Pinta's own copy is 0.2 MiB
+([size](results/sharpziplib-in-pinta.txt)). So Pinta keeps its own copy.
+
+### Limits
+
+- Source12 and Source13 come from GitHub, but the proxy of the assistant's workspace blocks GitHub's
+  archive downloads. The assistant made Source12 with `git archive | gzip -n`, which gives the same
+  SHA-256 as GitHub for the 10 other GitHub sources of the spec, and took Source13 from a clone of
+  dotnet/dotnet at the commit of the spec. In Copr, fedora-review downloads both from GitHub and
+  finds the same SHA-256.
+- The user interface was only tested by starting Pinta and opening an image.
+- Without Arcade, System.CommandLine's messages are not translated (no satellite assemblies). The
+  RPM of release 3 had no translations of these messages either.
+- The first comment of build-dependencies.sh still names the library-packs folder
+  (Microsoft.NET.ILLink.Tasks) as a package source
+  ([lines 6-7](https://github.com/Nossiffe/dotnet-fedora-feasibility/blob/145cc1f77296e3d2b963f22806d52ca24dd3b58b/packaging/pinta/build-dependencies.sh#L6-L7)).
+  Since release 5, no package comes from this folder. I will fix the comment in the next release.
+
 ## What I learned
 
 - Rebuilding SharpZipLib with its strong-name key fails on Fedora 45 (`invalid digest`).
@@ -984,7 +1103,8 @@ On 7 December, the tool only hashed the names of the public methods of the publi
   (14 December 2026). Mono.Addins: it cannot be asked, because its repository is archived and
   read-only since 4 September 2024 ([mono/mono-addins](https://github.com/mono/mono-addins)).
 - The package review: [bug 2599945](https://bugzilla.redhat.com/show_bug.cgi?id=2599945), opened on
-  15 December 2026 with release 3 of the spec. It waits for a reviewer and a sponsor.
+  15 December 2026 with release 3 of the spec. It waits for a reviewer and a sponsor. It does not
+  have release 5 yet (step 12).
 - The net11.0 builds of the GirCore libraries (Pinta does not use them).
 
 ## Run it yourself
@@ -1012,7 +1132,7 @@ You need Docker or Podman on x86_64.
 ./scripts/test-pinta-gui.sh docker 2>&1 | tee pinta-gui.log
 
 # Step 6 needs nothing from the earlier steps. mock needs a privileged container.
-# These scripts build the current spec (step 11).
+# These scripts build the spec in packaging/pinta.
 ./scripts/test-pinta-rpm.sh docker 2>&1 | tee pinta-rpm-mock.log
 ./scripts/test-pinta-rpm-offline.sh docker 2>&1 | tee pinta-rpm-offline.log
 ./scripts/test-pinta-gui.sh docker rpm 2>&1 | tee pinta-rpm-gui.log
@@ -1023,7 +1143,20 @@ You need Docker or Podman on x86_64.
 ./scripts/test-pinta-gui.sh docker rpm /usr/lib/pinta fr_FR.UTF-8
 ./scripts/test-pinta-gui.sh docker rpm /usr/share/pinta fr_FR.UTF-8
 ./scripts/test-pinta-gui.sh docker rpm /usr/lib64/pinta fr_FR.UTF-8
+
+# Step 12. IMAGE: Fedora 45 with rpm-build and the BuildRequires of the spec. TOP: an rpmbuild
+# folder with SPECS/pinta.spec and every Source and Patch in SOURCES/. Then extract the two RPMs,
+# the RPM of release 3 and System.CommandLine 3.0.0 from nuget.org, and compare them.
+./scripts/test-pinta-rpm-without-artifacts.sh docker IMAGE TOP build-a
+./scripts/test-pinta-rpm-without-artifacts.sh docker IMAGE TOP build-b no-illink
+./scripts/compare-pinta-release-5.sh RPM-A-FILES RPM-B-FILES RELEASE-3-FILES NUGET-PACKAGE-FILES
+./scripts/test-pinta-rpm-start.sh docker build-a/top/RPMS/noarch/pinta-*.noarch.rpm pinta-start.png
 ```
+
+On the machine itself, compare-pinta-release-5.sh needs the .NET SDK and Python 3, and
+test-pinta-rpm-start.sh needs Xvfb and ImageMagick (`import`). The sharpziplib test of step 12 runs
+in a container that has the .NET SDKs: its inputs are listed at the top of
+[test-sharpziplib-fedora.sh](scripts/test-sharpziplib-fedora.sh).
 
 For the comparison of the icons, get the sources listed at the top of
 [pinta-icons-compare.txt](results/pinta-icons-compare.txt), then (this needs Pillow):
@@ -1047,6 +1180,8 @@ because the comparison tool needed network. It is fixed now, and I ran the compa
 
 I wrote these scripts and this README with help from an AI assistant. I ran the builds and the
 tests on my computer. For step 10, the assistant also ran ScanCode and the scripts of the license
-review, and made the clean archive a second time, in its own workspace.
+review, and made the clean archive a second time, in its own workspace. For step 12, the assistant
+ran the local builds, the comparisons, the sharpziplib test and the start test in its own workspace,
+and also made the SDK file lists, the dnf output and the comparison of the Copr RPMs there.
 
 License: [MIT](LICENSE).

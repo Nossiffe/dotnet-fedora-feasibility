@@ -1,0 +1,114 @@
+=== 1. SharpZipLib 1.3.3 package from Fedora's DLL
+
+Welcome to .NET 11.0!
+---------------------
+SDK Version: 11.0.100
+
+----------------
+Installed an ASP.NET Core HTTPS development certificate.
+To trust the certificate, run 'dotnet dev-certs https --trust'
+Learn about HTTPS: https://aka.ms/dotnet-https
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+/usr/lib64/dotnet/sdk/11.0.100/NuGet.Build.Tasks.Pack.targets(232,5): warning NU5128: Some target frameworks declared in the dependencies group of the nuspec and the lib/ref folder do not have exact matches in the other location. Consult the list of actions below: [/tmp/szl/packer/Packer.csproj]
+/usr/lib64/dotnet/sdk/11.0.100/NuGet.Build.Tasks.Pack.targets(232,5): warning NU5128: - Add a dependency group for net10.0 to the nuspec [/tmp/szl/packer/Packer.csproj]
+=== 2. Mono.Addins.Setup built against it
+    0 Error(s)
+    7 Warning(s)
+/tmp/szl/mono-addins/Mono.Addins.Setup/Mono.Addins.Setup/DownloadFileRequest.cs(100,27): warning SYSLIB0014: 'WebRequest.Create(string)' is obsolete: 'WebRequest, HttpWebRequest, ServicePoint, and WebClient are obsolete. Use HttpClient instead.' (https://aka.ms/dotnet-warnings/SYSLIB0014) [/tmp/szl/mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj::TargetFramework=net10.0]
+/tmp/szl/mono-addins/Mono.Addins.Setup/Mono.Addins.Setup/SetupService.cs(565,6): warning CA2022: Avoid inexact read with 'System.IO.FileStream.Read(byte[], int, int)' (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022) [/tmp/szl/mono-addins/Mono.Addins.Setup/Mono.Addins.Setup.csproj::TargetFramework=net10.0]
+/tmp/szl/mono-addins/Mono.Addins/Mono.Addins.Localization/GettextDomain.cs(56,17): warning SYSLIB0012: 'Assembly.CodeBase' is obsolete: 'Assembly.CodeBase and Assembly.EscapedCodeBase are only included for .NET Framework compatibility. Use Assembly.Location.' (https://aka.ms/dotnet-warnings/SYSLIB0012) [/tmp/szl/mono-addins/Mono.Addins/Mono.Addins.csproj::TargetFramework=net10.0]
+/tmp/szl/mono-addins/Mono.Addins/Mono.Addins/AddinEngine.cs(286,25): warning SYSLIB0012: 'Assembly.CodeBase' is obsolete: 'Assembly.CodeBase and Assembly.EscapedCodeBase are only included for .NET Framework compatibility. Use Assembly.Location.' (https://aka.ms/dotnet-warnings/SYSLIB0012) [/tmp/szl/mono-addins/Mono.Addins/Mono.Addins.csproj::TargetFramework=net10.0]
+/tmp/szl/mono-addins/Mono.Addins/Mono.Addins/AddinEngine.cs(882,16): warning SYSLIB0012: 'Assembly.CodeBase' is obsolete: 'Assembly.CodeBase and Assembly.EscapedCodeBase are only included for .NET Framework compatibility. Use Assembly.Location.' (https://aka.ms/dotnet-warnings/SYSLIB0012) [/tmp/szl/mono-addins/Mono.Addins/Mono.Addins.csproj::TargetFramework=net10.0]
+/tmp/szl/mono-addins/Mono.Addins/Mono.Addins/AddinManager.cs(860,26): warning SYSLIB0012: 'Assembly.CodeBase' is obsolete: 'Assembly.CodeBase and Assembly.EscapedCodeBase are only included for .NET Framework compatibility. Use Assembly.Location.' (https://aka.ms/dotnet-warnings/SYSLIB0012) [/tmp/szl/mono-addins/Mono.Addins/Mono.Addins.csproj::TargetFramework=net10.0]
+/tmp/szl/mono-addins/Mono.Addins/Mono.Addins/MissingDependencyException.cs(41,83): warning SYSLIB0051: 'Exception.Exception(SerializationInfo, StreamingContext)' is obsolete: 'This API supports obsolete formatter-based serialization. It should not be called or extended by application code.' (https://aka.ms/dotnet-warnings/SYSLIB0051) [/tmp/szl/mono-addins/Mono.Addins/Mono.Addins.csproj::TargetFramework=net10.0]
+Build succeeded.
+-rw-r--r-- 1 root root 172032 Dec 17 23:03 /tmp/szl/mono-addins/bin/net10.0/Mono.Addins.Setup.dll
+=== 3. Test program
+    0 Error(s)
+--- set a: Pinta's own copy (the DLLs of the release 3 RPM)
+Folders checked (26 ms)
+Scanning file: /tmp/szl/run-a/addin-source/TestAddin.addin.xml
+Using assembly reflector: Mono.Addins.CecilReflector.Reflector
+Creating package PintaTest.TestAddin.1.0.mpack
+package: PintaTest.TestAddin.1.0.mpack (274765 bytes)
+Folders checked (0 ms)
+Installing Test add-in v1.0
+Checking: /tmp/szl/run-a/addins
+Checking: /tmp/szl/run-a/addins/PintaTest.TestAddin.1.0
+Folders checked (3 ms)
+Looking for addins
+Checking: /tmp/szl/run-a/addins
+Checking: /tmp/szl/run-a/addins/PintaTest.TestAddin.1.0
+Scanning file: /tmp/szl/run-a/addins/PintaTest.TestAddin.1.0/TestAddin.addin.xml
+Using assembly reflector: Mono.Addins.CecilReflector.Reflector
+Folders scan completed (30 ms)
+Regenerating all add-in relations.
+Generating add-in extension maps
+Addin relation map generated.
+  Addins Updated: 1
+  Extension points: 0
+  Extensions: 0
+  Extension nodes: 0
+  Node sets: 0
+Add-in relations analyzed (7 ms)
+Checking: /tmp/szl/run-a/addins
+Checking: /tmp/szl/run-a/addins/PintaTest.TestAddin.1.0
+Folders checked (0 ms)
+installed: PintaTest.TestAddin,1.0 1.0, data.txt identical (942277 chars)
+loaded: Mono.Addins.Setup 1.0.0.0 from /tmp/szl/set-a/Mono.Addins.Setup.dll
+loaded: ICSharpCode.SharpZipLib 1.3.3.11 from /tmp/szl/set-a/ICSharpCode.SharpZipLib.dll
+PASS
+exit=0
+Done testing
+zip test ok (a)
+File Name                                             Modified             Size
+addin.info                                     2026-12-17 23:03:26          200
+TestAddin.addin.xml                            2026-12-17 23:03:26          158
+data.txt                                       2026-12-17 23:03:26       942277
+--- set b: Fedora's sharpziplib DLL, with Mono.Addins.Setup rebuilt against it
+Folders checked (12 ms)
+Scanning file: /tmp/szl/run-b/addin-source/TestAddin.addin.xml
+Using assembly reflector: Mono.Addins.CecilReflector.Reflector
+Creating package PintaTest.TestAddin.1.0.mpack
+package: PintaTest.TestAddin.1.0.mpack (274765 bytes)
+Folders checked (0 ms)
+Installing Test add-in v1.0
+Checking: /tmp/szl/run-b/addins
+Checking: /tmp/szl/run-b/addins/PintaTest.TestAddin.1.0
+Folders checked (2 ms)
+Looking for addins
+Checking: /tmp/szl/run-b/addins
+Checking: /tmp/szl/run-b/addins/PintaTest.TestAddin.1.0
+Scanning file: /tmp/szl/run-b/addins/PintaTest.TestAddin.1.0/TestAddin.addin.xml
+Using assembly reflector: Mono.Addins.CecilReflector.Reflector
+Folders scan completed (12 ms)
+Regenerating all add-in relations.
+Generating add-in extension maps
+Addin relation map generated.
+  Addins Updated: 1
+  Extension points: 0
+  Extensions: 0
+  Extension nodes: 0
+  Node sets: 0
+Add-in relations analyzed (6 ms)
+Checking: /tmp/szl/run-b/addins
+Checking: /tmp/szl/run-b/addins/PintaTest.TestAddin.1.0
+Folders checked (0 ms)
+installed: PintaTest.TestAddin,1.0 1.0, data.txt identical (942277 chars)
+loaded: Mono.Addins.Setup 1.0.0.0 from /tmp/szl/set-b/Mono.Addins.Setup.dll
+loaded: ICSharpCode.SharpZipLib 1.3.3.0 from /tmp/szl/set-b/ICSharpCode.SharpZipLib.dll
+PASS
+exit=0
+Done testing
+zip test ok (b)
+File Name                                             Modified             Size
+addin.info                                     2026-12-17 23:03:28          200
+TestAddin.addin.xml                            2026-12-17 23:03:28          158
+data.txt                                       2026-12-17 23:03:28       942277

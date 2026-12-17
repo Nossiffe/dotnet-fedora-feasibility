@@ -1,0 +1,20 @@
+# scripts/test-pinta-rpm-start.sh docker <RPM of Copr build 11543864, fedora-45-x86_64> results/pinta-release-5-gui.png
+# RPM: pinta-3.1.2^20261212.3db2e26-5.fc45.noarch, SHA-256 f23b53bd921ff831…
+# In the assistant's workspace, the local fedora:45 image also trusts the certificate of the workspace's proxy, and docker build gets the proxy address.
+=== Image: fedora:45 + pinta-3.1.2-copr-11543864-fc45.noarch.rpm, installed with dnf
+sha256:a76ef281f457957d0a28a90bcc7fe8989b4b74bef97276c8c5cbabe83951d93b
+=== Packages in the image
+pinta-3.1.2^20261212.3db2e26-5.fc45.noarch
+dotnet-runtime-10.0-10.0.15-1.fc45.x86_64
+gtk4-4.24.2-2.fc45.x86_64
+libadwaita-1.10.0-2.fc45.x86_64
+no mono-* package, no .NET SDK
+=== Pinta, started without network, opens /usr/share/icons/hicolor/96x96/apps/com.github.PintaProject.Pinta.png
+container after 25 seconds: Up 25 seconds
+screenshot: pinta-release-5-gui.png
+=== Pinta's output
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(dotnet:1): Gtk-WARNING **: 23:02:28.061: Unable to acquire session bus: Failed to execute child process “dbus-launch” (No such file or directory)
+WARNING: Glycin running without sandbox. Bubblewrap (bwrap) doesn't work in the environment.

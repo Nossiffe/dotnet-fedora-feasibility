@@ -1,0 +1,27 @@
+# The C# compiler DLLs of Fedora 45's dotnet-sdk-10.0 on x86_64 and aarch64.
+# The two RPMs were downloaded with 'dnf download --forcearch=ARCH --arch=ARCH dotnet-sdk-10.0-10.0.115' on 2026-12-17.
+# For each DLL: SHA-256, size in bytes, and the output of scripts/AssemblyIdentity (name, version, public key token, MVID).
+
+## dotnet-sdk-10.0-10.0.115-1.fc45.x86_64.rpm
+--- /usr/lib64/dotnet/sdk/10.0.115/Roslyn/bincore/Microsoft.CodeAnalysis.dll
+sha256=5f97d742af04c92a45170267a39b06e61a7b364b9ea0451347e0a98c95bd7a73 size=8291328
+name=Microsoft.CodeAnalysis version=5.0.0.0 token=31bf3856ad364e35
+metadata_version=v4.0.30319
+mvid=c516ca41-90b6-4a30-b028-807529a27f1e
+--- /usr/lib64/dotnet/sdk/10.0.115/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll
+sha256=23aa64517b01c7ab200e1c1a8674d06823481c23edae6b3341ecfaf3793608ec size=19072512
+name=Microsoft.CodeAnalysis.CSharp version=5.0.0.0 token=31bf3856ad364e35
+metadata_version=v4.0.30319
+mvid=c6b6b39d-94ad-4fd5-9016-1f38338539d4
+
+## dotnet-sdk-10.0-10.0.115-1.fc45.aarch64.rpm
+--- /usr/lib64/dotnet/sdk/10.0.115/Roslyn/bincore/Microsoft.CodeAnalysis.dll
+sha256=d1d10c18e56c91dc99c33e9d2cf71e456fe85f94a11628d5dcb582f3b0d370ff size=9231872
+name=Microsoft.CodeAnalysis version=5.0.0.0 token=31bf3856ad364e35
+metadata_version=v4.0.30319
+mvid=c516ca41-90b6-4a30-b028-807529a27f1e
+--- /usr/lib64/dotnet/sdk/10.0.115/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll
+sha256=f17866ed61d8db70151c9d41728c483d58419fa997316c2d97ddb58d2749d081 size=21316096
+name=Microsoft.CodeAnalysis.CSharp version=5.0.0.0 token=31bf3856ad364e35
+metadata_version=v4.0.30319
+mvid=c6b6b39d-94ad-4fd5-9016-1f38338539d4

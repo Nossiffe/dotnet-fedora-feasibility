@@ -1,0 +1,10 @@
+# SharpZipLib in the RPM of release 5 (pinta-3.1.2^20261212.3db2e26-5.fc45.noarch, local build).
+
+## The libraries of /usr/share/pinta/Pinta.deps.json that depend on SharpZipLib (python3, json):
+.NETCoreApp,Version=v10.0 Mono.Addins.Setup/1.4.2-alpha.4 {'SharpZipLib': '1.3.3'}
+
+## Size of Pinta's own copy, in bytes (stat -c '%s %n'):
+205312 usr/share/pinta/ICSharpCode.SharpZipLib.dll
+
+## Size of the DLL of Fedora's sharpziplib-1.3.3-11.fc45.x86_64:
+216576 usr/lib/mono/gac/ICSharpCode.SharpZipLib/1.3.3.0__1b03e6acf1164f73/ICSharpCode.SharpZipLib.dll
