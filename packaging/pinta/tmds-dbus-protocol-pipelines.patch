@@ -1,0 +1,17 @@
+Do not reference the System.IO.Pipelines package on net10.0: the .NET 10 shared framework has it,
+and NuGet says that the package does not need to be referenced (warning NU1510:
+https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1510).
+
+diff --git a/src/Tmds.DBus.Protocol/Tmds.DBus.Protocol.csproj b/src/Tmds.DBus.Protocol/Tmds.DBus.Protocol.csproj
+index 1f4b5bf..f8430af 100644
+--- a/src/Tmds.DBus.Protocol/Tmds.DBus.Protocol.csproj
++++ b/src/Tmds.DBus.Protocol/Tmds.DBus.Protocol.csproj
+@@ -31,7 +31,7 @@
+     <EmbeddedResource Include="..\..\sign.snk" />
+   </ItemGroup>
+ 
+-  <ItemGroup>
++  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
+     <PackageReference Include="System.IO.Pipelines" />
+   </ItemGroup>
+   <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard'">

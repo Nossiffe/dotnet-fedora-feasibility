@@ -1,6 +1,6 @@
 Remove Microsoft.CodeAnalysis.Analyzers: it only checks the generator's own code while it builds,
 it adds nothing to the output. The generator asks for version 3.11.0 (Directory.Packages.props),
-and Fedora's source-built packages only have 5.0.0-2.26529.108 and 5.12.0-1.26529.118.
+which pinta.spec does not build.
 This patch also adds the missing newline at the end of the file.
 
 diff --git a/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj b/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj

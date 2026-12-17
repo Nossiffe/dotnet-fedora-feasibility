@@ -1,13 +1,16 @@
-# This spec builds Pinta and the NuGet packages it uses from source, without network.
-# The only NuGet packages that are not built here come from Fedora's source-built packages
-# (dotnet-sdk-10.0-source-built-artifacts and dotnet-sdk-11.0-source-built-artifacts).
+# This spec builds Pinta and the NuGet packages it uses from source, without network. For the
+# build only, it also packs Microsoft.CodeAnalysis from the C# compiler DLLs of the .NET SDKs.
+# The build uses no package from Fedora's dotnet-sdk-10.0-source-built-artifacts and
+# dotnet-sdk-11.0-source-built-artifacts: their contents are meant for internal use (Omair Majid on
+# the dotnet-sig list:
+# https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/WTOUL5RKM727Q4YYHQJLWEVAQ3IZHWAM/).
 # Tests and logs: https://github.com/Nossiffe/dotnet-fedora-feasibility
 
 # Pinta: a commit of master after the last release, 3.1.2 (Pinta's configure.ac already says 3.2).
 # It has the commit of Pinta pull request 2417 (3801ccc8): from /usr/share/pinta, Pinta finds its
 # translations in /usr/share/locale. Pinta 3.1.2 targets net8.0, with GirCore 0.7.0,
 # System.CommandLine 2.0.1 and Tmds.DBus 0.22.0. This commit targets net10.0, with the versions
-# that this spec builds or takes from Fedora.
+# that this spec builds.
 %global pinta_commit 3db2e269b8a19bb184c8d66e56037a51c3698f17
 %global pinta_shortcommit %{lua: print(string.sub(rpm.expand("%{pinta_commit}"), 1, 7))}
 # The date of the commit.
@@ -29,6 +32,12 @@
 %global serilog_commit 5625030e8f8fceca2e3180575aba174751ef7add
 %global serilogconsole_commit b3cb1f042f5636161b831fa8816d70d865a5eec4
 
+# System.CommandLine: the commit of its tag v3.0.0.
+%global commandline_commit 8a70ae0bd24c0aca2414c6dda39463ebefbd334e
+# The dotnet/dotnet commit of the Arcade SDK that command-line-api v3.0.0 uses
+# (eng/Version.Details.xml at the tag): Source13 comes from it.
+%global arcade_vmr_commit ca60c43d982bb8e171b66ef8a38a777e004768ba
+
 # Only managed assemblies: there is nothing for debuginfo.
 %global debug_package %{nil}
 
@@ -37,7 +46,7 @@
 
 Name:           pinta
 Version:        %{pinta_last_release}^%{pinta_date}.%{pinta_shortcommit}
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Drawing and image editing program
 
 # Pinta: MIT (license-mit.txt), and MIT for the Paint.NET 3.36 code (license-pdn.txt). The icons
@@ -75,17 +84,20 @@ Source8:        https://github.com/tmds/Tmds.DBus/archive/%{dbusgenerator_commit
 Source9:        https://github.com/mcintyre321/OneOf/archive/%{oneof_commit}/OneOf-%{oneof_commit}.tar.gz
 Source10:       https://github.com/serilog/serilog/archive/%{serilog_commit}/serilog-%{serilog_commit}.tar.gz
 Source11:       https://github.com/serilog/serilog-sinks-console/archive/%{serilogconsole_commit}/serilog-sinks-console-%{serilogconsole_commit}.tar.gz
-# Builds the NuGet packages above, in order, into a local package source.
+Source12:       https://github.com/dotnet/command-line-api/archive/%{commandline_commit}/command-line-api-%{commandline_commit}.tar.gz
+# A public key only (160 bytes), for public signing. System.CommandLine 3.0.0 on nuget.org has
+# this public key (token 31bf3856ad364e35): https://www.nuget.org/packages/System.CommandLine/3.0.0
+Source13:       https://github.com/dotnet/dotnet/raw/%{arcade_vmr_commit}/src/arcade/src/Microsoft.DotNet.Arcade.Sdk/tools/snk/35MSSharedLib1024.snk
+# Builds the NuGet packages from the sources above, and packs Microsoft.CodeAnalysis from the
+# .NET SDKs, into a local package source.
 Source100:      build-dependencies.sh
 # The Clipper archive only has an old .NET Framework project.
 Source101:      Clipper.csproj
 Source102:      pinta-generate-tarball.sh
-# System.CommandLine's NuGet package has no license file. Its license, unchanged since 2019:
-# https://github.com/dotnet/command-line-api/blob/64c271e7aef814426eb4953cbc849befa8dfed4f/LICENSE.md
-Source103:      System.CommandLine-LICENSE.md
 
 # The patches are Fedora-specific and not sent upstream: they only remove or replace NuGet
-# packages that Fedora does not ship, for a build that only has Fedora's packages.
+# packages or build tools that this build does not have. It only has the .NET SDKs and the
+# packages that it builds.
 # Mono.Addins: PackageReferences that net10.0 does not need, and Microsoft.SourceLink.GitHub.
 Patch1:         mono-addins-net10-references.patch
 # SharpZipLib: Microsoft.SourceLink.GitHub (the .NET SDK includes Source Link since .NET 8).
@@ -100,19 +112,24 @@ Patch5:         serilog-polysharp.patch
 Patch6:         serilog-sinks-console-nullable.patch
 # GirTool: StrongInject, replaced with plain code that creates the same objects.
 Patch7:         girtool-replace-stronginject.patch
-# GirTool: from System.CommandLine 2.0.0-beta4 to 2.0.15, the 2.0 version in Fedora's packages.
-Patch8:         girtool-system-commandline-2.0.patch
+# GirTool: from System.CommandLine 2.0.0-beta4 to 3.0.0, the version built here for Pinta.
+Patch8:         girtool-system-commandline-3.0.patch
+# System.CommandLine: without Arcade (Microsoft.DotNet.Arcade.Sdk).
+Patch9:         system-commandline-without-arcade.patch
+# Tmds.DBus.Protocol: no System.IO.Pipelines package on net10.0, whose shared framework has it.
+Patch10:        tmds-dbus-protocol-pipelines.patch
 
 # Like Pinta's own install: .NET assemblies and a shell script, no apphost.
 BuildArch:      noarch
 # The architectures that .NET runs on (%%{dotnet_arches} comes from redhat-rpm-config).
 ExclusiveArch:  %{dotnet_arches} noarch
 
-# Pinta targets net10.0. GirTool targets net11.0.
+# Pinta targets net10.0. GirTool targets net11.0. Each SDK also gives the C# compiler DLLs that
+# build-dependencies.sh packs as Microsoft.CodeAnalysis, for the source generators and GirTool:
+# "This seems like the least-bad choice among the available options" (Omair Majid on the dotnet-sig list:
+# https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/LBB2SBB5LH4HO6OAIN4OF42HQM7WAXST/).
 BuildRequires:  dotnet-sdk-10.0
 BuildRequires:  dotnet-sdk-11.0
-BuildRequires:  dotnet-sdk-10.0-source-built-artifacts
-BuildRequires:  dotnet-sdk-11.0-source-built-artifacts
 # Pinta's autotools build (autogen.sh, configure.ac).
 BuildRequires:  autoconf
 BuildRequires:  autoconf-archive
@@ -134,32 +151,31 @@ Requires:       libadwaita >= 1.8
 # The icons go into folders that hicolor-icon-theme owns.
 Requires:       hicolor-icon-theme
 
-# Pinta gets these libraries as NuGet packages, and ships their DLLs in its folder.
-# System.CommandLine 3.0.0 comes from Fedora's source-built packages. This spec builds the others
-# from their sources (Source1 to Source8) into a local NuGet feed. The packaging guidelines have
-# no section on .NET libraries yet: https://forge.fedoraproject.org/packaging/guidelines/issues/1193
-Provides:       bundled(nuget-GirCore.Adw-1) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.Cairo-1.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.FreeType2-2.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.Gdk-4.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.GdkPixbuf-2.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.Gio-2.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.GLib-2.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.GObject-2.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.Graphene-1.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.Gsk-4.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.Gtk-4.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.HarfBuzz-0.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.Pango-1.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-GirCore.PangoCairo-1.0) = 0.9.0~preview.2
-Provides:       bundled(nuget-Mono.Addins) = 1.4.2~alpha.4
-Provides:       bundled(nuget-Mono.Addins.CecilReflector) = 1.4.2~alpha.4
-Provides:       bundled(nuget-Mono.Addins.Setup) = 1.4.2~alpha.4
-Provides:       bundled(nuget-Mono.Cecil) = 0.10.1
-Provides:       bundled(nuget-ParagonClipper) = 6.4.2
-Provides:       bundled(nuget-SharpZipLib) = 1.3.3
-Provides:       bundled(nuget-System.CommandLine) = 3.0.0
-Provides:       bundled(nuget-Tmds.DBus.Protocol) = 0.95.2
+# Pinta gets these libraries as NuGet packages, and ships their DLLs in its folder. This spec
+# builds them from their sources (Source1 to Source8 and Source12) into a local NuGet feed. The
+# packaging guidelines have no section on .NET libraries yet:
+# https://forge.fedoraproject.org/packaging/guidelines/issues/1193
+# The names, as the bundling guidelines say: the name of the Fedora package when there is one,
+# otherwise a name chosen with the Naming guidelines, without a "nuget-" prefix:
+# https://docs.fedoraproject.org/en-US/packaging-guidelines/#bundling
+# https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/SI2ERMEXHGVCIETCAG6Q67VPTQ5DUV2U/
+# https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/LBB2SBB5LH4HO6OAIN4OF42HQM7WAXST/
+# - gircore (the 14 GirCore libraries), system-commandline, tmds-dbus-protocol: no Fedora package.
+# - mono-addins (its 3 libraries): Fedora has 1.3.3, Pinta uses 1.4.2-alpha.4.
+#   https://packages.fedoraproject.org/pkgs/mono-addins/mono-addins/fedora-45.html
+# - mono-cecil: Fedora has 0.10.4, Pinta uses 0.10.1.
+#   https://packages.fedoraproject.org/pkgs/mono-cecil/mono-cecil/fedora-45.html
+# - polyclipping: Fedora builds the C++ library from the same archive as Source6, which has the
+#   C# file that Pinta uses. https://src.fedoraproject.org/rpms/polyclipping/blob/rawhide/f/polyclipping.spec
+# - sharpziplib: Fedora has the same version, but a Mono build that needs mono-core.
+#   https://packages.fedoraproject.org/pkgs/sharpziplib/sharpziplib/fedora-45.html#dependencies
+Provides:       bundled(gircore) = 0.9.0~preview.2
+Provides:       bundled(mono-addins) = 1.4.2~alpha.4
+Provides:       bundled(mono-cecil) = 0.10.1
+Provides:       bundled(polyclipping) = 6.4.2
+Provides:       bundled(sharpziplib) = 1.3.3
+Provides:       bundled(system-commandline) = 3.0.0
+Provides:       bundled(tmds-dbus-protocol) = 0.95.2
 
 %description
 Pinta is a drawing and image editing program. It has layers, unlimited undo,
@@ -168,7 +184,7 @@ text, gradients, selections and more.
 
 
 %prep
-%setup -q -c -n %{name}-%{version}-build -a 1 -a 2 -a 3 -a 4 -a 5 -a 7 -a 8 -a 9 -a 10 -a 11
+%setup -q -c -n %{name}-%{version}-build -a 1 -a 2 -a 3 -a 4 -a 5 -a 7 -a 8 -a 9 -a 10 -a 11 -a 12
 
 # Short folder names, used by build-dependencies.sh.
 mv Pinta-%{pinta_commit} Pinta
@@ -183,6 +199,7 @@ mv Tmds.DBus-%{dbusgenerator_commit} tmds-dbus-generator
 mv OneOf-%{oneof_commit} OneOf
 mv serilog-%{serilog_commit} serilog
 mv serilog-sinks-console-%{serilogconsole_commit} serilog-sinks-console
+mv command-line-api-%{commandline_commit} command-line-api
 
 # The 33 PNG icons that pinta-generate-tarball.sh removes are the same images as icons of
 # Paint.NET 3.36, whose license puts its PNG files under CC-BY-NC-ND-2.5. 27 of them are also in
@@ -216,6 +233,10 @@ install -m 0755 %{SOURCE100} build-dependencies.sh
 
 # mono-addins pins the .NET 5 SDK.
 rm mono-addins/global.json
+# command-line-api pins a preview of the .NET 11 SDK and the Arcade SDK, and its NuGet.config
+# lists the Azure DevOps package feeds of .NET, and nuget.org for audits.
+rm command-line-api/global.json command-line-api/NuGet.config
+cp -p %{SOURCE13} command-line-api/35MSSharedLib1024.snk
 
 %patch -P 1 -p1 -d mono-addins
 %patch -P 2 -p1 -d SharpZipLib
@@ -225,6 +246,8 @@ rm mono-addins/global.json
 %patch -P 6 -p1 -d serilog-sinks-console
 %patch -P 7 -p1 -d gir.core
 %patch -P 8 -p1 -d gir.core
+%patch -P 9 -p1 -d command-line-api
+%patch -P 10 -p1 -d tmds-dbus-protocol
 
 # The licenses of the bundled libraries.
 mkdir licenses
@@ -234,7 +257,7 @@ cp -p cecil/LICENSE.txt licenses/Mono.Cecil-LICENSE.txt
 cp -p SharpZipLib/LICENSE.txt licenses/SharpZipLib-LICENSE.txt
 cp -p clipper/License.txt licenses/Clipper-License.txt
 cp -p tmds-dbus-protocol/COPYING licenses/Tmds.DBus-COPYING
-cp -p %{SOURCE103} licenses/System.CommandLine-LICENSE.md
+cp -p command-line-api/LICENSE.md licenses/System.CommandLine-LICENSE.md
 # The text of Apache-2.0: WebRequestHelper.cs and the readme of the SVG icons only name it.
 # Serilog's LICENSE file is this text.
 cp -p serilog/LICENSE licenses/Apache-2.0.txt
@@ -250,13 +273,12 @@ cat > Pinta/global.json <<'EOF'
 }
 EOF
 
-# Pinta's only package sources: Fedora's source-built packages and the packages built in %%build.
+# Pinta's only package source: the packages built in %%build.
 cat > nuget.config <<'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
     <clear />
-    <add key="fedora-source-built" value="feeds/fedora" />
     <add key="built-from-source" value="feeds/rebuilt" />
   </packageSources>
 </configuration>
@@ -269,16 +291,7 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPE
 export DOTNET_CLI_USE_MSBUILD_SERVER=0 MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false
 export NUGET_PACKAGES="$PWD/nuget-packages"
 
-# Fedora's source-built NuGet packages, in one flat folder with lower-case names.
-mkdir -p feeds/fedora-archives feeds/fedora
-for archive in $(rpm -ql dotnet-sdk-10.0-source-built-artifacts dotnet-sdk-11.0-source-built-artifacts | grep '\.tar\.gz$'); do
-    tar -xzf "$archive" -C feeds/fedora-archives --wildcards '*.nupkg'
-done
-find feeds/fedora-archives -name '*.nupkg' | while read -r package; do
-    ln -sf "$PWD/$package" "feeds/fedora/$(basename "${package,,}")"
-done
-
-./build-dependencies.sh feeds/fedora feeds/rebuilt
+./build-dependencies.sh feeds/rebuilt
 
 pushd Pinta
 intltoolize --copy --force --automake
@@ -320,6 +333,19 @@ dotnet %{buildroot}%{pinta_dir}/Pinta.dll --version
 
 
 %changelog
+* Thu Dec 17 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-4
+- Build without dotnet-sdk-10.0-source-built-artifacts and dotnet-sdk-11.0-source-built-artifacts
+- Build System.CommandLine 3.0.0 from source (Source12), with the public key of its package on
+  nuget.org (Source13), and port GirTool to it
+- Take System.CommandLine's license from its source archive, and remove Source103
+- Pack Microsoft.CodeAnalysis from the C# compiler DLLs of the .NET SDKs, for the build only
+- Do not reference System.IO.Pipelines in Tmds.DBus.Protocol on net10.0
+- Use fixed file times in the rebuilt NuGet packages (DeterministicTimestamp), for the same
+  Pinta.deps.json in every build
+- Rename the bundled() Provides without the nuget- prefix, following the bundling and Naming
+  guidelines
+- Comment why the libraries use public signing
+
 * Tue Dec 15 2026 Pierre-Eric Tessa <28632064+Nossiffe@users.noreply.github.com> - 3.1.2^20261212.3db2e26-3
 - Comment where the bundled NuGet packages come from
 - Rewrite the first comment of the spec for the package review

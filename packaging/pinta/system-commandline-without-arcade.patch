@@ -1,0 +1,63 @@
+Build System.CommandLine without Arcade (Microsoft.DotNet.Arcade.Sdk). Fedora's
+dotnet-sdk-*-source-built-artifacts packages have Arcade, but pinta.spec does not use them.
+- Directory.Build.props and Directory.Build.targets do not import Arcade's Sdk.props and
+  Sdk.targets. Directory.Build.props keeps LangVersion, and sets NetMinimum, which
+  System.CommandLine.csproj uses for its target frameworks.
+- TreatWarningsAsErrors is not set: this build has CS1591 warnings (missing XML comments).
+- The resource class is generated with MSBuild's StronglyTyped* metadata, instead of Arcade's
+  GenerateSource metadata.
+- Without Arcade, the .xlf translations of the messages are not built: no satellite assemblies.
+
+diff --git a/Directory.Build.props b/Directory.Build.props
+index 6873ee1..3434b44 100644
+--- a/Directory.Build.props
++++ b/Directory.Build.props
+@@ -1,16 +1,8 @@
+ <Project>
+-
+-  <Import Project="Sdk.props" Sdk="Microsoft.DotNet.Arcade.Sdk" />
+-
++  <!-- Fedora: without Arcade (Microsoft.DotNet.Arcade.Sdk). build-dependencies.sh in pinta.spec
++       builds System.CommandLine for net10.0 only. -->
+   <PropertyGroup>
+-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+-    <PackageProjectUrl>https://github.com/dotnet/command-line-api</PackageProjectUrl>
+     <LangVersion>latest</LangVersion>
+-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
++    <NetMinimum>net10.0</NetMinimum>
+   </PropertyGroup>
+-
+-  <PropertyGroup>
+-    <NetFrameworkMinimum>net472</NetFrameworkMinimum>
+-  </PropertyGroup>
+-
+ </Project>
+diff --git a/Directory.Build.targets b/Directory.Build.targets
+index c7dd7d1..058246e 100644
+--- a/Directory.Build.targets
++++ b/Directory.Build.targets
+@@ -1,10 +1 @@
+-<Project>
+-
+-  <Import Project="Sdk.targets" Sdk="Microsoft.DotNet.Arcade.Sdk" />
+-
+-	<Target Name="PublishAfterBuild"
+-         AfterTargets="Build"
+-         DependsOnTargets="Publish"
+-         Condition="'$(PublishAfterBuild)' == 'true'" />
+-
+-</Project>
++<Project />
+diff --git a/src/System.CommandLine/System.CommandLine.csproj b/src/System.CommandLine/System.CommandLine.csproj
+index 7e8f85e..e707e6c 100644
+--- a/src/System.CommandLine/System.CommandLine.csproj
++++ b/src/System.CommandLine/System.CommandLine.csproj
+@@ -29,7 +29,7 @@
+   </ItemGroup>
+ 
+   <ItemGroup>
+-    <EmbeddedResource Update="Properties\Resources.resx" GenerateSource="true" />
++    <EmbeddedResource Update="Properties\Resources.resx" StronglyTypedFileName="$(IntermediateOutputPath)Resources.Designer.cs" StronglyTypedLanguage="CSharp" StronglyTypedNamespace="System.CommandLine.Properties" StronglyTypedClassName="Resources" />
+   </ItemGroup>
+ 
+ </Project>

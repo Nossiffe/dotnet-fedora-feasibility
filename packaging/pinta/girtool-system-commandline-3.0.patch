@@ -1,5 +1,5 @@
-Port GirTool from System.CommandLine 2.0.0-beta4 to 2.0.15, the 2.0 version in Fedora's
-source-built packages. The API changed after 2.0.0-beta4.
+Port GirTool from System.CommandLine 2.0.0-beta4 to 3.0.0, the version that pinta.spec builds
+from source for Pinta. The API changed after 2.0.0-beta4.
 
 diff --git a/src/Generation/GirTool/CleanCommand.cs b/src/Generation/GirTool/CleanCommand.cs
 index f6206fd..0f7f61a 100644
@@ -260,7 +260,7 @@ index bcf9224..684f67f 100644
    
    <ItemGroup>
 -    <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
-+    <PackageReference Include="System.CommandLine" Version="2.0.15" />
++    <PackageReference Include="System.CommandLine" Version="3.0.0" />
      <ProjectReference Include="../Generator/Generator.csproj" />
      <ProjectReference Include="../GirLoader/GirLoader.csproj" />
    </ItemGroup>

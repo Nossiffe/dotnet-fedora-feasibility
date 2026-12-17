@@ -1,22 +1,44 @@
 #!/usr/bin/bash
-# Builds, from their sources, the NuGet packages that Pinta uses and that Fedora does not ship.
+# Makes the NuGet packages that Pinta and its build need: most are built from their sources, and
+# Microsoft.CodeAnalysis is packed from the C# compiler DLLs of the .NET SDKs, for the build only.
 # Called from %build in pinta.spec, in the top build folder (see %prep for the folder layout).
 #
-# There is no network. The only package sources are Fedora's source-built packages (the Fedora
-# feed) and the packages that this script builds (the rebuilt feed). The steps and options are the
-# ones of the feasibility tests: https://github.com/Nossiffe/dotnet-fedora-feasibility
+# There is no network. The package sources are the folder of the packages that this script makes
+# (the rebuilt feed), and the .NET SDK's own library-packs folder (Microsoft.NET.ILLink.Tasks).
+# No package comes from Fedora's dotnet-sdk-*-source-built-artifacts packages (see pinta.spec).
+# The steps and options are the ones of the feasibility tests:
+# https://github.com/Nossiffe/dotnet-fedora-feasibility
 #
-# Usage: build-dependencies.sh <Fedora feed folder> <rebuilt feed folder>
+# Usage: build-dependencies.sh <rebuilt feed folder>
 set -euo pipefail
 
-fedora_feed="$(realpath "$1")"
-rebuilt_feed="$(realpath "$2")"
+mkdir -p "$1"
+rebuilt_feed="$(realpath "$1")"
 top_dir="$PWD"
 packer_dir="$top_dir/packer"
 girtool_dir="$top_dir/girtool"
 gircore_dir="$top_dir/gir.core"
+commandline_dir="$top_dir/command-line-api"
 
-package_sources=(--source "$fedora_feed" --source "$rebuilt_feed")
+package_sources=(--source "$rebuilt_feed")
+
+# Fixed file times in the .nupkg files, so that the sha512 values of the packages in
+# Pinta.deps.json are the same in every build. rpmbuild sets SOURCE_DATE_EPOCH from %changelog.
+# DeterministicTimestamp: https://learn.microsoft.com/en-us/nuget/create-packages/deterministic-packages
+# That page says that SOURCE_DATE_EPOCH alone does the same, but with the .NET 11.0.100 SDK it does
+# not: Omair Majid calls it a documentation bug, on the dotnet-sig list:
+# https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/LBB2SBB5LH4HO6OAIN4OF42HQM7WAXST/
+# The .NET 10 SDK ignores DeterministicTimestamp. All the packs below use the .NET 11 SDK: there is
+# no global.json in the top build folder. In the same mail, Omair Majid warns that with the same
+# time for every file, MSBuild's PreserveNewest cannot tell which file is newer: none of the
+# projects built here uses PreserveNewest.
+pack_properties=("-p:DeterministicTimestamp=${SOURCE_DATE_EPOCH:?is not set: rpmbuild sets it from %changelog}")
+
+# Public signing (PublicSign=true, for several libraries below): full strong-name signing needs
+# RSA+SHA1, which Fedora disables (Omair Majid on the dotnet-sig list:
+# https://lists.fedoraproject.org/archives/list/dotnet-sig@lists.fedoraproject.org/message/LAVQ4DAGOUN4TFFM5ECGRM4EL6S4TEEG/).
+# With Fedora's .NET, SharpZipLib's full signing fails with "invalid digest". More:
+# https://github.com/dotnet/roslyn/issues/59880 and https://github.com/dotnet/runtime/issues/65874
 
 # The GIR files of gir.core's scripts/GenerateLibs.fsx, in the same order.
 gir_files=(
@@ -33,11 +55,11 @@ gircore_libraries=(
     GdkPixbuf-2.0 Graphene-1.0 Gdk-4.0 Gsk-4.0 Gtk-4.0 Adw-1
 )
 
-# The 22 packages that Pinta needs from the rebuilt feed (the 23rd, System.CommandLine 3.0.0, is in Fedora).
+# The 23 packages that Pinta needs from the rebuilt feed.
 expected_packages=(
-    mono.cecil.0.10.1 sharpziplib.1.3.3 paragonclipper.6.4.2 mono.addins.1.4.2-alpha.4
-    mono.addins.cecilreflector.1.4.2-alpha.4 mono.addins.setup.1.4.2-alpha.4 tmds.dbus.protocol.0.95.2
-    tmds.dbus.generator.0.95.3
+    system.commandline.3.0.0 mono.cecil.0.10.1 sharpziplib.1.3.3 paragonclipper.6.4.2
+    mono.addins.1.4.2-alpha.4 mono.addins.cecilreflector.1.4.2-alpha.4 mono.addins.setup.1.4.2-alpha.4
+    tmds.dbus.protocol.0.95.2 tmds.dbus.generator.0.95.3
 )
 
 for library in "${gircore_libraries[@]}"; do
@@ -58,13 +80,12 @@ msbuild_arguments() {
     fi
 }
 
-# The version of the C# compiler of a .NET SDK, for example 5.0.0-2.26529.108 for the .NET 10 SDK.
-# Fedora's source-built packages have the Microsoft.CodeAnalysis packages of this exact version.
-compiler_version_of_sdk() {
+# The folder of the newest .NET SDK of a major version, for example /usr/lib64/dotnet/sdk/10.0.115.
+sdk_folder_of_major() {
     local sdk_major="$1"
     local sdk_line
     local sdk_version
-    local sdk_folder
+    local sdk_root
 
     sdk_line="$(dotnet --list-sdks | grep "^$sdk_major\." | tail -n 1)"
 
@@ -74,9 +95,18 @@ compiler_version_of_sdk() {
     fi
 
     sdk_version="${sdk_line%% *}"
-    sdk_folder="${sdk_line#*\[}"
-    sdk_folder="${sdk_folder%]}"
-    dotnet "$sdk_folder/$sdk_version/Roslyn/bincore/csc.dll" -version | cut -d ' ' -f 1
+    sdk_root="${sdk_line#*\[}"
+    sdk_root="${sdk_root%]}"
+    echo "$sdk_root/$sdk_version"
+}
+
+# The version of the C# compiler of a .NET SDK, for example 5.0.0-2.26529.108 for the .NET 10 SDK.
+# The Microsoft.CodeAnalysis packages that pack_sdk_compiler makes have this version.
+compiler_version_of_sdk() {
+    local sdk_folder
+
+    sdk_folder="$(sdk_folder_of_major "$1")"
+    dotnet "$sdk_folder/Roslyn/bincore/csc.dll" -version | cut -d ' ' -f 1
 }
 
 # Sets the version of a package, in a project file (PackageReference) or in Directory.Packages.props
@@ -107,6 +137,15 @@ create_packer_project() {
   </PropertyGroup>
 </Project>
 PROJECT
+}
+
+# Packs a .nuspec file into the rebuilt feed. The paths in its <files> are relative to base_path.
+pack_nuspec() {
+    local nuspec="$1"
+    local base_path="$2"
+
+    dotnet pack "$packer_dir/Packer.csproj" -p:NuspecFile="$nuspec" -p:NuspecBasePath="$base_path" \
+        "${pack_properties[@]}" -o "$rebuilt_feed" --source "$rebuilt_feed"
 }
 
 # Packs a built assembly with a .nuspec file, for the projects that cannot be packed as they are.
@@ -143,8 +182,7 @@ $dependencies      </group>
 </package>
 NUSPEC
 
-    dotnet pack "$packer_dir/Packer.csproj" -p:NuspecFile="$nuspec" -p:NuspecBasePath="$(dirname "$assembly")" \
-        -o "$rebuilt_feed" --source "$rebuilt_feed"
+    pack_nuspec "$nuspec" "$(dirname "$assembly")"
 }
 
 # Builds a project for net10.0, then packs its assembly with a .nuspec file.
@@ -171,14 +209,108 @@ pack_project() {
 
     echo "=== $(basename "$project" .csproj)"
     msbuild_arguments Release "$extra_properties"
-    dotnet pack "$top_dir/$project" "${arguments[@]}" "${package_sources[@]}" -o "$rebuilt_feed"
+    dotnet pack "$top_dir/$project" "${arguments[@]}" "${pack_properties[@]}" "${package_sources[@]}" -o "$rebuilt_feed"
+}
+
+# Writes the .nuspec file of a Microsoft.CodeAnalysis package made from a compiler DLL.
+write_compiler_nuspec() {
+    local package_id="$1"
+    local version="$2"
+    local assembly="$3"
+    local tfm="$4"
+    local dependency="$5"
+
+    cat > "$packer_dir/$package_id.$version.nuspec" <<NUSPEC
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>$package_id</id>
+    <version>$version</version>
+    <authors>Packed from the Fedora .NET SDK for the Fedora pinta package</authors>
+    <description>$package_id $version, the C# compiler of the Fedora .NET SDK.</description>
+    <dependencies>
+      <group targetFramework="$tfm">
+        $dependency
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="$assembly" target="lib/$tfm" />
+  </files>
+</package>
+NUSPEC
+}
+
+# Microsoft.CodeAnalysis.Common and Microsoft.CodeAnalysis.CSharp, packed from the C# compiler DLLs
+# of a .NET SDK (sdk/<version>/Roslyn/bincore), with the version of this compiler. The source
+# generators and GirTool build against them (see below). They are only used during the build.
+pack_sdk_compiler() {
+    local sdk_major="$1"
+    local tfm="$2"
+    local bincore
+    local compiler_version
+    local package_id
+
+    bincore="$(sdk_folder_of_major "$sdk_major")/Roslyn/bincore"
+    compiler_version="$(compiler_version_of_sdk "$sdk_major")"
+
+    echo "=== Microsoft.CodeAnalysis $compiler_version from $bincore ($tfm)"
+    write_compiler_nuspec Microsoft.CodeAnalysis.Common "$compiler_version" Microsoft.CodeAnalysis.dll "$tfm" ""
+    write_compiler_nuspec Microsoft.CodeAnalysis.CSharp "$compiler_version" Microsoft.CodeAnalysis.CSharp.dll "$tfm" \
+        "<dependency id=\"Microsoft.CodeAnalysis.Common\" version=\"[$compiler_version]\" />"
+
+    for package_id in Microsoft.CodeAnalysis.Common Microsoft.CodeAnalysis.CSharp; do
+        pack_nuspec "$packer_dir/$package_id.$compiler_version.nuspec" "$bincore"
+    done
+}
+
+# System.CommandLine 3.0.0, from tag v3.0.0 of command-line-api, without Arcade (see
+# system-commandline-without-arcade.patch).
+# - The public key of System.CommandLine 3.0.0 on nuget.org (token 31bf3856ad364e35): Arcade's
+#   35MSSharedLib1024.snk (Source13 in pinta.spec), copied into command-line-api in %prep. Public
+#   signing, like the DLL of this version in Fedora's dotnet-sdk-11.0-source-built-artifacts.
+# - Like the package on nuget.org, the .targets file in build/ and buildTransitive/: it adds
+#   System.CommandLine.ExecutableName to the runtimeconfig.json file of the application.
+# The key file path is relative to the project folder: msbuild_arguments splits on spaces.
+build_system_commandline() {
+    local project="$commandline_dir/src/System.CommandLine/System.CommandLine.csproj"
+    local targets="$commandline_dir/src/System.CommandLine/build/System.CommandLine.targets"
+    local nuspec="$packer_dir/System.CommandLine.nuspec"
+    local assembly
+
+    echo "=== System.CommandLine 3.0.0"
+    msbuild_arguments Release "-p:GeneratePackageOnBuild=false -p:Version=3.0.0 -p:SignAssembly=true -p:PublicSign=true -p:AssemblyOriginatorKeyFile=../../35MSSharedLib1024.snk"
+    dotnet build "$project" "${arguments[@]}" "${package_sources[@]}"
+    assembly="$(dotnet msbuild "$project" "${arguments[@]}" -getProperty:TargetPath)"
+
+    cat > "$nuspec" <<NUSPEC
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>System.CommandLine</id>
+    <version>3.0.0</version>
+    <authors>Built from source for the Fedora pinta package</authors>
+    <description>System.CommandLine 3.0.0 built from source with Fedora's packages only.</description>
+    <dependencies>
+      <group targetFramework="net10.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="$(basename "$assembly")" target="lib/net10.0" />
+    <file src="$targets" target="build" />
+    <file src="$targets" target="buildTransitive" />
+  </files>
+</package>
+NUSPEC
+
+    pack_nuspec "$nuspec" "$(dirname "$assembly")"
 }
 
 build_pinta_dependencies() {
     local roslyn_version_10="$1"
 
+    build_system_commandline
     build_and_pack_assembly cecil/Mono.Cecil.csproj netstandard_Release "" Mono.Cecil 0.10.1
-    # Public signing: SharpZipLib's full strong-name signing fails with Fedora's .NET ("invalid digest").
     build_and_pack_assembly SharpZipLib/src/ICSharpCode.SharpZipLib/ICSharpCode.SharpZipLib.csproj Release \
         "-p:PublicSign=true -p:GeneratePackageOnBuild=false" SharpZipLib 1.3.3
     pack_project clipper/Clipper.csproj "-p:PackageId=ParagonClipper -p:Version=6.4.2"
@@ -192,9 +324,9 @@ build_pinta_dependencies() {
     pack_project tmds-dbus-generator/src/Tmds.DBus.Generator/Tmds.DBus.Generator.csproj -p:Version=0.95.3
 }
 
-# GirTool generates most of GirCore's code. It needs OneOf, Serilog and Serilog.Sinks.Console, and
-# targets net11.0: it is built with the .NET 11 SDK. Warnings do not stop these builds
-# (TreatWarningsAsErrors=false), as in the feasibility tests.
+# GirTool generates most of GirCore's code. It needs OneOf, Serilog, Serilog.Sinks.Console and
+# System.CommandLine 3.0.0, and targets net11.0: it is built with the .NET 11 SDK. Warnings do not
+# stop these builds (TreatWarningsAsErrors=false), as in the feasibility tests.
 build_girtool() {
     local roslyn_version_11="$1"
 
@@ -257,8 +389,10 @@ main() {
     roslyn_version_11="$(compiler_version_of_sdk 11)"
     echo "C# compiler of the .NET 10 SDK: $roslyn_version_10, of the .NET 11 SDK: $roslyn_version_11"
 
-    mkdir -p "$rebuilt_feed"
     create_packer_project
+    # The compiler packages for the .NET 10 SDK (source generators) and the .NET 11 SDK (GirTool).
+    pack_sdk_compiler 10 net10.0
+    pack_sdk_compiler 11 net11.0
     build_pinta_dependencies "$roslyn_version_10"
     build_girtool "$roslyn_version_11"
     build_gircore_libraries "$roslyn_version_10"
